@@ -1008,7 +1008,7 @@
       var seq = ++claimCheckSeq;
       var run = async function() {
         try {
-          var response = await fetch(`${API_BASE}/api/claim/check?code=` + encodeURIComponent("RP-" + suffix));
+          var response = await fetch(apiUrl("/api/claim/check") + "?code=" + encodeURIComponent("RP-" + suffix));
           if (seq !== claimCheckSeq) { return; }
           if (!response.ok) { showClaimState(shortNote ? "warn" : "none"); return; }
           var data = await response.json();

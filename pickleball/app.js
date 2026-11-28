@@ -1,4 +1,16 @@
-const API_BASE = "https://pickleball-unlock-worker.roxzone.workers.dev";
+// Same worker as the *.workers.dev origin the watches call, but reached on
+// the apex: *.workers.dev is DNS-poisoned by the Great Firewall, so a
+// mainland-China buyer's checkout request never leaves the browser ("Failed
+// to fetch"). The route is path-scoped (chandigital.in/api/pickleball/*) because
+// the racket workers share one zone, and the worker strips that prefix before
+// routing - so call sites keep using the plain "/api/..." paths and apiUrl()
+// does the mapping.
+const API_BASE = "https://chandigital.in";
+const API_PREFIX = "/api/pickleball";
+
+function apiUrl(path) {
+  return `${API_BASE}${path.replace(/^\/api/, API_PREFIX)}`;
+}
 
 function query(name) {
   const params = new URLSearchParams(window.location.search);
@@ -26,7 +38,7 @@ function setStatus(message, kind) {
 // prices in index.html stay as a fallback.
 async function loadPricing() {
   try {
-    const res = await fetch(`${API_BASE}/api/pricing`);
+    const res = await fetch(apiUrl("/api/pricing"));
     if (!res.ok) {
       return;
     }
@@ -61,7 +73,7 @@ async function loadPricing() {
 }
 
 async function postJson(path, payload) {
-  const response = await fetch(`${API_BASE}${path}`, {
+  const response = await fetch(apiUrl(path), {
     method: "POST",
     headers: {"Content-Type": "application/json"},
     body: JSON.stringify(payload)
