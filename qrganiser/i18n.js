@@ -33,7 +33,11 @@ const LANGUAGES = [
   { code: "ms", label: "Bahasa Melayu" }
 ];
 
-const STORAGE_KEY = "rallypoint-lang";
+// One choice for the whole site: Google's googtrans cookie is site-wide, so a
+// key per app left one app's picker disagreeing with what the page showed.
+const STORAGE_KEY = "cd-lang";
+// Where a choice made before the site-wide key lives; read once, then copied.
+const LEGACY_KEY = "rallypoint-lang";
 const GOOGLE_LANG_CODES = LANGUAGES
   .filter((l) => l.code !== "en")
   .map((l) => l.translateCode || l.code)
@@ -43,24 +47,99 @@ function getLangMeta(code) {
   return LANGUAGES.find((l) => l.code === code) || LANGUAGES[0];
 }
 
-function getStoredLang() {
+function isLang(code) {
+  return Boolean(code) && LANGUAGES.some((l) => l.code === code);
+}
+
+function readStored(key) {
   try {
-    const stored = localStorage.getItem(STORAGE_KEY);
-    if (stored && LANGUAGES.some((l) => l.code === stored)) return stored;
+    return localStorage.getItem(key) || "";
   } catch (e) {
-    // localStorage may be blocked; fall through
+    // localStorage may be blocked
+    return "";
   }
-  return "en";
+}
+
+function getStoredLang() {
+  const stored = readStored(STORAGE_KEY);
+  return isLang(stored) ? stored : "en";
 }
 
 function storeLang(code) {
+  // English is saved too, not cleared: nothing saved means "never chose",
+  // and a first visit with nothing saved follows the browser's language.
   try {
-    if (code === "en") localStorage.removeItem(STORAGE_KEY);
-    else localStorage.setItem(STORAGE_KEY, code);
+    localStorage.setItem(STORAGE_KEY, code);
   } catch (e) {
     // ignore
   }
 }
+
+// One browser language tag ("pt-BR", "zh-Hant-HK", "nb") to a picker code,
+// or "" when the picker doesn't offer it.
+function matchLang(tag) {
+  const lower = String(tag || "").toLowerCase().replace(/_/g, "-");
+  const exact = LANGUAGES.find((l) => l.code.toLowerCase() === lower);
+  if (exact) return exact.code;
+  const base = lower.split("-")[0];
+  if (base === "pt") return "pt-BR";
+  if (base === "zh") return /hant|tw|hk|mo/.test(lower) ? "zh-TW" : "zh-CN";
+  if (base === "nb" || base === "nn") return "no";
+  if (base === "in") return "id";
+  const meta = LANGUAGES.find((l) => l.code === base);
+  return meta ? meta.code : "";
+}
+
+// The first language in the visitor's own list that the picker offers. A
+// list that puts English first (or before any offered language) stays English.
+function detectLang() {
+  const prefs = navigator.languages && navigator.languages.length
+    ? navigator.languages
+    : [navigator.language];
+  for (const tag of prefs) {
+    const code = matchLang(tag);
+    if (code) return code;
+  }
+  return "en";
+}
+
+// First visit, no language chosen yet: start in the browser's language when
+// the picker offers it. Most buyers are outside English-speaking countries,
+// and in-app browsers (Instagram, TikTok) offer no translate bar of their
+// own. Saved as if picked, so every page follows it and choosing English
+// afterwards sticks. Nothing is saved for English. When nothing can be
+// saved, getStoredLang() still says English: a choice that can't be kept
+// must not trap anyone in a translation they can't switch off.
+(function startInVisitorLanguage() {
+  const saved = readStored(STORAGE_KEY);
+  let code = isLang(saved) ? saved : "";
+  if (saved && !code) {
+    // Chosen on a page whose picker offers more languages than this one.
+    // This page stays English; the choice is left alone for those pages.
+    if (/(?:^|;\s*)googtrans=/.test(document.cookie)) clearGoogleTranslateCookie();
+    return;
+  }
+  if (!code) {
+    // A choice made before the site-wide key existed.
+    const legacy = readStored(LEGACY_KEY);
+    if (isLang(legacy)) code = legacy;
+  }
+  const chosen = Boolean(code);
+  if (!code) code = detectLang();
+  if (code === "en") {
+    // Google translates any page that finds its googtrans cookie, whatever
+    // the picker says. Drop a leftover one before Google loads.
+    if (/(?:^|;\s*)googtrans=/.test(document.cookie)) clearGoogleTranslateCookie();
+    if (!chosen) return;
+  }
+  if (saved !== code) {
+    try {
+      localStorage.setItem(STORAGE_KEY, code);
+    } catch (e) {
+      // ignore
+    }
+  }
+})();
 
 function findGoogleSelect() {
   return document.querySelector("select.goog-te-combo");
@@ -83,11 +162,30 @@ async function applyLanguage(code) {
   const targetCode = code === "en" ? "" : meta.translateCode || meta.code;
   let select;
   try {
-    select = await waitFor(findGoogleSelect, 8000);
+    // Google adds its <select> before filling in the languages; setting the
+    // value on the empty list does nothing, and the page stays English.
+    // Without a googtrans cookie (a first visit) nothing else starts it.
+    select = await waitFor(() => {
+      const s = findGoogleSelect();
+      if (!s) return null;
+      if (!targetCode) return s;
+      return Array.prototype.some.call(s.options, (o) => o.value === targetCode) ? s : null;
+    }, 8000);
   } catch (err) {
     return;
   }
-  if (select.value === targetCode) return;
+  if (select.value === targetCode) {
+    // Google's widget pre-selects the language from its googtrans cookie,
+    // but on some page loads it never starts the translation. A change
+    // event with the same value is ignored, so step through "" first.
+    // Nothing to do when the page already shows a translation.
+    const cls = document.documentElement.classList;
+    if (!targetCode) return;
+    if ((cls.contains("translated-ltr") || cls.contains("translated-rtl")) && document.querySelector("font[style]")) return;
+    select.value = "";
+    select.dispatchEvent(new Event("change", { bubbles: true }));
+    await new Promise((resolve) => setTimeout(resolve, 1200));
+  }
   select.value = targetCode;
   select.dispatchEvent(new Event("change", { bubbles: true }));
 }
@@ -283,7 +381,157 @@ function injectGoogleTranslate() {
   document.body.appendChild(script);
 }
 
+// Names Google must leave alone. Left to itself it turns "Drink Water!" into
+// "Buvez de l'eau !" and "Table Tennis Go" into "Tischtennis Go". Longest
+// first, so "Table Tennis Go" is not taken as "Tennis Go". Case-sensitive:
+// "remember to drink water" is a sentence, not the app.
+const SHIELD_NAMES = [
+  "Garmin Connect IQ", "Table Tennis Go", "Earn Your Beer", "Garmin Connect",
+  "Pickleball Go", "Badminton Go", "Chan Digital", "Drink Water!", "Drink Water",
+  "Connect IQ", "Pill Time!", "Pill Time", "Tennis Go", "Squash Go", "QRGANISER",
+  "CamRemote", "LoopFace", "Padel Go", "ROXZONE", "Zepp OS"
+];
+
+function isShielded(el) {
+  return Boolean(el && el.closest && el.closest(".notranslate, [translate='no']"));
+}
+
+function shieldElement(el) {
+  el.classList.add("notranslate");
+  el.setAttribute("translate", "no");
+}
+
+// Runs once, before Google's script is added. Three things:
+//  1. App and brand names are marked notranslate wherever they appear.
+//  2. A bare count like "21+" or "12h" is marked too. Alone, "21+" reads as
+//     an age (German: "Ab 21 Jahren" for the languages count) and "12h" as a
+//     time of day ("12 Uhr" for the trial length).
+//  3. Google drops the space between a shielded word and the text beside it
+//     ("Wähle dieAmericanoFormat"), and a full stop or comma straight after
+//     one ("Chan DigitalAlle Rechte vorbehalten."). The punctuation is
+//     shielded with the word, and an empty marker goes wherever a space sat
+//     next to a shielded word; a rule that applies only on a translated page
+//     makes the marker a space. English pages render exactly as before.
+function shieldForTranslation() {
+  if (!document.body || document.body.dataset.cdShielded) return;
+  document.body.dataset.cdShielded = "1";
+
+  const escaped = SHIELD_NAMES.map((n) => n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+  const nameRe = new RegExp("(?<![A-Za-z0-9])(?:" + escaped.join("|") + ")(?![A-Za-z0-9])", "g");
+  const skipTags = /^(SCRIPT|STYLE|NOSCRIPT|TEXTAREA|SELECT|OPTION|TITLE|CODE|PRE)$/;
+
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  const nodes = [];
+  while (walker.nextNode()) nodes.push(walker.currentNode);
+
+  nodes.forEach((node) => {
+    const parent = node.parentElement;
+    if (!parent || skipTags.test(parent.tagName) || parent.closest("svg") || isShielded(parent)) return;
+    const text = node.nodeValue;
+    const trimmed = text.trim();
+    if (!trimmed) return;
+    const alone = Array.prototype.every.call(
+      parent.childNodes,
+      (c) => c === node || (c.nodeType === 3 && !c.nodeValue.trim())
+    );
+    if (alone && /^\d+[+h]$/.test(trimmed)) {
+      shieldElement(parent);
+      return;
+    }
+    nameRe.lastIndex = 0;
+    if (!nameRe.test(text)) return;
+    // The element holds the name and nothing else: shield the element.
+    if (alone && SHIELD_NAMES.indexOf(trimmed) >= 0) {
+      shieldElement(parent);
+      return;
+    }
+    // Text sitting directly in a flex or grid box: a wrapper there would
+    // become its own item and split the line. Leave those to Google.
+    if (/flex|grid/.test(getComputedStyle(parent).display)) return;
+    const frag = document.createDocumentFragment();
+    let last = 0;
+    nameRe.lastIndex = 0;
+    let m;
+    while ((m = nameRe.exec(text))) {
+      if (m.index > last) frag.appendChild(document.createTextNode(text.slice(last, m.index)));
+      // Not a <span>: page styles target spans by tag, and this must inherit.
+      const el = document.createElement("cd-nt");
+      shieldElement(el);
+      el.textContent = m[0];
+      frag.appendChild(el);
+      last = m.index + m[0].length;
+    }
+    if (last < text.length) frag.appendChild(document.createTextNode(text.slice(last)));
+    parent.replaceChild(frag, node);
+  });
+
+  const isInline = (el) => getComputedStyle(el).display === "inline";
+  const shieldedInline = () =>
+    Array.prototype.filter.call(
+      document.querySelectorAll(".notranslate, [translate='no']"),
+      (el) => !el.closest("svg") && isInline(el)
+    );
+  // The text node beside el in reading order, looking out through inline
+  // parents that el begins (or ends): in "Visit the <a>Padel Go page</a>"
+  // the text before the shielded name sits outside the link. `anchor` is the
+  // element at that level, the one the text is a sibling of.
+  const neighbour = (el, dir) => {
+    let n = el;
+    for (;;) {
+      const sib = dir < 0 ? n.previousSibling : n.nextSibling;
+      if (sib) return sib.nodeType === 3 ? { text: sib, anchor: n } : null;
+      const up = n.parentElement;
+      if (!up || up === document.body || !isInline(up)) return null;
+      n = up;
+    }
+  };
+
+  shieldedInline().forEach((el) => {
+    const nb = neighbour(el, 1);
+    // A possessive goes with the name too: "Garmin Connect's hydration card"
+    // otherwise comes back as "Garmin ConnectDie Trinkkarte".
+    const m = nb && /^(?:['\u2019]s(?![A-Za-z]))?[.,;:!?)\]]*/.exec(nb.text.nodeValue);
+    if (!m || !m[0]) return;
+    const punct = document.createElement("cd-nt");
+    shieldElement(punct);
+    punct.textContent = m[0];
+    nb.text.parentNode.insertBefore(punct, nb.text);
+    nb.text.nodeValue = nb.text.nodeValue.slice(m[0].length);
+  });
+
+  const spacer = () => {
+    const el = document.createElement("cd-nt");
+    el.className = "cd-sp";
+    el.setAttribute("aria-hidden", "true");
+    return el;
+  };
+  shieldedInline().forEach((el) => {
+    const before = neighbour(el, -1);
+    if (before && /\s$/.test(before.text.nodeValue)) {
+      before.anchor.parentNode.insertBefore(spacer(), before.anchor);
+    }
+    const after = neighbour(el, 1);
+    if (after && /^\s/.test(after.text.nodeValue)) {
+      after.text.parentNode.insertBefore(spacer(), after.text);
+    }
+  });
+
+  // Rules for translated pages only. Besides the space marker: translated
+  // button labels are longer ("Unlock full access" is "Schalten Sie den
+  // vollen Zugriff frei") and, unable to wrap, widened the hero past a
+  // phone's edge, so labels may wrap and the hero column may shrink; and on
+  // a phone a heading that becomes one long word hyphenates, not overflows.
+  const style = document.createElement("style");
+  style.textContent =
+    'html[class*="translated-"] .cd-sp::before{content:" "}' +
+    'html[class*="translated-"] .button{white-space:normal;text-align:center;line-height:1.2;padding-block:6px}' +
+    '@media (max-width:980px){html[class*="translated-"] .hero{grid-template-columns:minmax(0,1fr)}}' +
+    '@media (max-width:720px){html[class*="translated-"] :is(h1,h2,h3,h4){hyphens:auto;overflow-wrap:anywhere}}';
+  document.head.appendChild(style);
+}
+
 document.addEventListener("DOMContentLoaded", () => {
+  shieldForTranslation();
   buildLangPicker();
   injectGoogleTranslate();
 });
