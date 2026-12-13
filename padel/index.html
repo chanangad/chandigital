@@ -89,6 +89,23 @@
   }
 }
   </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "name": "Padel Go: score your padel match on your Garmin watch",
+  "description": "How Padel Go works on a Garmin watch: the score, where to stand and who serves, all on one screen. One press or swipe per point, match formats, Standard, Golden, Silver and Star Point deuce rules, Americano rounds, and every match saved to Garmin Connect.",
+  "thumbnailUrl": [
+    "https://chandigital.in/assets/padel-go-video.jpg",
+    "https://i.ytimg.com/vi/7V41DO8tNw0/maxresdefault.jpg"
+  ],
+  "uploadDate": "2026-12-13T10:30:06-08:00",
+  "duration": "PT1M25S",
+  "embedUrl": "https://www.youtube.com/embed/7V41DO8tNw0",
+  "url": "https://www.youtube.com/watch?v=7V41DO8tNw0",
+  "publisher": { "@type": "Organization", "name": "Chan Digital", "url": "https://chandigital.in/" }
+}
+  </script>
 
   <link rel="icon" href="../assets/cd-circle-v2.ico?v=2" sizes="32x32">
   <link rel="icon" href="../assets/cd-circle-v2.svg" type="image/svg+xml">
@@ -257,6 +274,58 @@
     }
     .rp-unlock-card .eyebrow {
       margin-bottom: 16px;
+    }
+    /* How-to video (Garmin). A poster that links to YouTube; nothing loads
+       from YouTube until it is pressed, then the player replaces it. */
+    .rp-video-spot { grid-template-columns: 1fr 1.35fr; }
+    .rp-video {
+      position: relative;
+      display: block;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      border-radius: var(--radius-md);
+      background: #000;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.18);
+    }
+    .rp-video img, .rp-video iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      object-fit: cover;
+    }
+    .rp-video-icon {
+      position: absolute;
+      /* Above centre: the thumbnail's logo sits in the middle. */
+      top: 36%;
+      left: 50%;
+      width: 72px;
+      height: 72px;
+      margin: -36px 0 0 -36px;
+      border-radius: 50%;
+      background: rgba(10, 10, 10, 0.78);
+      display: grid;
+      place-items: center;
+      transition: transform 160ms ease, background 160ms ease;
+    }
+    .rp-video-icon svg { margin-left: 4px; }
+    .rp-video:hover .rp-video-icon,
+    .rp-video:focus-visible .rp-video-icon { transform: scale(1.08); background: #e10600; }
+    .rp-video:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+    .rp-video-time {
+      position: absolute;
+      right: 12px;
+      bottom: 12px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: rgba(10, 10, 10, 0.78);
+      color: #fff;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+    @media (max-width: 860px) {
+      .rp-video-spot { grid-template-columns: 1fr; }
     }
     /* Platform switch (Garmin / Amazfit). Content for one platform only carries
        data-only; the html[data-plat] set in <head> hides the other one. */
@@ -687,6 +756,24 @@
         <span>One-time purchase</span>
       </div>
     </div>
+
+    <!-- How-to video (Garmin only) -->
+    <section class="section rp-spotlight rp-video-spot" id="video" data-only="garmin">
+      <div>
+        <p class="eyebrow">How to use</p>
+        <h2>Padel Go in 85 seconds</h2>
+        <p>
+          The score, where to stand and who serves, all on one screen. One press or one swipe for every point, and BACK to undo. Every match is saved as an activity, with the score, the points and your heart rate.
+        </p>
+      </div>
+      <a class="rp-video" href="https://www.youtube.com/watch?v=7V41DO8tNw0" target="_blank" rel="noreferrer" data-yt="7V41DO8tNw0" aria-label="Play the video: how to use Padel Go, 1 minute 25 seconds">
+        <img src="../assets/padel-go-video.jpg" alt="" width="960" height="540" loading="lazy" decoding="async">
+        <span class="rp-video-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="30" height="30" fill="#fff"><path d="M6 4l15 8-15 8z"/></svg>
+        </span>
+        <span class="rp-video-time" aria-hidden="true">1:25</span>
+      </a>
+    </section>
 
     <!-- Americano spotlight -->
     <section class="section rp-spotlight" id="americano">
@@ -1464,6 +1551,34 @@
             catch (e) { show("Copy failed - " + email); }
             document.body.removeChild(temp);
           }
+        });
+      });
+    })();
+  </script>
+  <script>
+    // The video poster is a plain link to YouTube. Pressed, it swaps itself for
+    // the player from YouTube's privacy-enhanced domain, so nothing is fetched
+    // from YouTube until the visitor asks for the video. Subtitles follow the
+    // site's chosen language when YouTube has them.
+    (function () {
+      document.querySelectorAll(".rp-video[data-yt]").forEach(function (link) {
+        link.addEventListener("click", function (event) {
+          if (event.metaKey || event.ctrlKey || event.shiftKey || event.button === 1) return;
+          event.preventDefault();
+          var lang = "";
+          try { lang = localStorage.getItem("cd-lang") || ""; } catch (e) {}
+          var hl = lang && lang !== "en" ? "&hl=" + encodeURIComponent(lang) + "&cc_lang_pref=" + encodeURIComponent(lang.split("-")[0]) + "&cc_load_policy=1" : "";
+          var frame = document.createElement("iframe");
+          frame.src = "https://www.youtube-nocookie.com/embed/" + link.dataset.yt + "?autoplay=1&rel=0&playsinline=1" + hl;
+          frame.title = "How to use Padel Go";
+          frame.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+          frame.referrerPolicy = "strict-origin-when-cross-origin";
+          frame.allowFullscreen = true;
+          var box = document.createElement("div");
+          box.className = "rp-video";
+          box.appendChild(frame);
+          link.replaceWith(box);
+          frame.focus();
         });
       });
     })();
