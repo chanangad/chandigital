@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Backup &amp; Restore | Fast Time! | Chan Digital</title>
+  <meta name="description" content="Back up the fasting history from Fast Time! on your Garmin watch to your phone, see every fast, and restore it to a new watch.">
+  <meta name="author" content="Chan Digital">
+  <!-- PRE-LAUNCH: noindex until Fast Time! is in the Connect IQ store. -->
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="canonical" href="https://chandigital.in/fasttime/backup/">
+  <link rel="icon" href="../../assets/cd-circle-v2.ico?v=2" sizes="32x32">
+  <link rel="icon" href="../../assets/cd-circle-v2.svg" type="image/svg+xml">
+  <link rel="icon" type="image/png" sizes="192x192" href="../../assets/cd-circle-v2-192.png?v=2">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/cd-mark-180.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../styles.css?v=1801a6f9">
+  <style>
+    .bk { width: min(680px, calc(100% - 40px)); margin: 0 auto 96px; }
+    .bk-card {
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 24px;
+      margin: 0 0 20px;
+      background: #fff;
+    }
+    .bk-card h2 { font-size: 1.15rem; letter-spacing: -0.02em; margin: 0 0 6px; }
+    .bk-step { color: var(--muted); font-size: 0.95rem; line-height: 1.6; margin: 0 0 16px; }
+    .bk-row { display: flex; gap: 10px; flex-wrap: wrap; }
+    .bk-code {
+      flex: 1 1 220px;
+      font: 700 1.25rem/1 ui-monospace, "SF Mono", Menlo, monospace;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 14px 16px;
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      min-width: 0;
+    }
+    .bk-code:focus { outline: none; border-color: var(--ink); }
+    .bk-btn {
+      font: 700 1rem/1 Inter, system-ui, sans-serif;
+      padding: 14px 20px;
+      border-radius: 999px;
+      border: 0;
+      background: var(--ink);
+      color: #fff;
+      cursor: pointer;
+    }
+    .bk-btn[disabled] { opacity: 0.45; cursor: default; }
+    .bk-btn.secondary { background: transparent; color: var(--ink); border: 1.5px solid var(--line); }
+    .bk-status { min-height: 1.4em; margin: 12px 0 0; font-size: 0.95rem; color: var(--muted); }
+    .bk-status.ok { color: #0a7d4b; font-weight: 700; }
+    .bk-status.err { color: #c0392b; font-weight: 700; }
+    .bk-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 0 0 16px; }
+    .bk-stat { background: var(--surface); border-radius: 12px; padding: 12px; text-align: center; }
+    .bk-stat strong { display: block; font-size: 1.25rem; letter-spacing: -0.02em; }
+    .bk-stat span { font-size: 0.8rem; color: var(--muted); }
+    .bk-list { list-style: none; margin: 0; padding: 0; max-height: 420px; overflow: auto; border-top: 1px solid var(--line); }
+    .bk-list li {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      align-items: center;
+      gap: 14px;
+      padding: 11px 2px;
+      border-bottom: 1px solid var(--line);
+      font-size: 0.93rem;
+    }
+    .bk-date { color: var(--muted); }
+    .bk-dur { font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+    .bk-pill {
+      min-width: 78px;
+      text-align: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .bk-pill.met { background: #e3f4ec; color: #0a7d4b; }
+    .bk-pill.short { background: var(--surface); color: var(--muted); }
+    .bk-note { font-size: 0.85rem; color: var(--muted); line-height: 1.6; }
+    .bk-hidden { display: none; }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <button class="nav-toggle" id="nav-toggle" type="button"
+            aria-expanded="false" aria-controls="nav-drawer" aria-label="Open menu">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
+    </button>
+    <a class="brand" href="../../" aria-label="Chan Digital home">
+      <img class="brand-logo" src="../../assets/cd-mark.svg" alt="" width="36" height="36">
+      <span>Chan Digital</span>
+    </a>
+    <nav class="site-nav" aria-label="Page navigation">
+      <a href="../">Fast Time!</a>
+      <a href="../faq/">FAQ</a>
+      <div class="lang-picker" data-lang-picker></div>
+    </nav>
+  </header>
+
+  <nav class="nav-drawer" id="nav-drawer" hidden aria-label="Menu">
+    <a href="../../">Chan Digital</a>
+    <a href="../">Fast Time!</a>
+    <a href="../faq/">FAQ</a>
+  </nav>
+
+  <main>
+    <section class="hero section" style="min-height: unset; padding: 48px 0 28px;">
+      <div class="hero-copy" style="max-width: 640px;">
+        <p class="eyebrow">Fast Time!</p>
+        <h1><cd-nt class="notranslate" translate="no" data-app-term="MenuBackup">Backup &amp; Restore</cd-nt></h1>
+        <p class="hero-lede">Keep your fasting history on your phone, see every fast, and put it back on a new watch.</p>
+      </div>
+    </section>
+
+    <div class="bk">
+
+      <div class="bk-card">
+        <h2>1. Back up from your watch</h2>
+        <p class="bk-step">On the watch, hold the screen or press MENU, open <strong><cd-nt class="notranslate" translate="no" data-app-term="MenuBackup">Backup &amp; Restore</cd-nt></strong> and choose <strong><cd-nt class="notranslate" translate="no" data-app-term="BackupToPhone">Back up to phone</cd-nt></strong>. Type the code it shows:</p>
+        <div class="bk-row">
+          <input class="bk-code notranslate" id="up-code" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX XXXX XXXX" maxlength="16" aria-label="Code from the watch">
+          <button class="bk-btn" id="up-go" type="button">Get my fasts</button>
+        </div>
+        <p class="bk-status" id="up-status" role="status"></p>
+      </div>
+
+      <div class="bk-card bk-hidden" id="history">
+        <h2>Your fasts</h2>
+        <div class="bk-stats">
+          <div class="bk-stat"><strong id="st-count">0</strong><span>fasts</span></div>
+          <div class="bk-stat"><strong id="st-avg">0:00</strong><span>average</span></div>
+          <div class="bk-stat"><strong id="st-best">0:00</strong><span>longest</span></div>
+        </div>
+        <ul class="bk-list" id="list"></ul>
+        <div class="bk-row" style="margin-top: 16px;">
+          <button class="bk-btn secondary" id="save-file" type="button">Save backup file</button>
+          <label class="bk-btn secondary" for="load-file" style="display:inline-block">Open a backup file</label>
+          <input type="file" id="load-file" accept=".fasttime,.txt,text/plain" class="bk-hidden">
+        </div>
+        <p class="bk-note">The backup is kept in this browser on this phone. Save the file too if you might clear your browser or change phones.</p>
+      </div>
+
+      <div class="bk-card">
+        <h2>2. Restore to a watch</h2>
+        <p class="bk-step">On the new watch, open <strong><cd-nt class="notranslate" translate="no" data-app-term="MenuBackup">Backup &amp; Restore</cd-nt></strong>, choose <strong><cd-nt class="notranslate" translate="no" data-app-term="RestoreFromPhone">Restore from phone</cd-nt></strong> and type its code here. Fasts the watch already has are kept; only missing ones are added.</p>
+        <div class="bk-row">
+          <input class="bk-code notranslate" id="down-code" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX XXXX XXXX" maxlength="16" aria-label="Code from the watch">
+          <button class="bk-btn" id="down-go" type="button" disabled>Send to watch</button>
+        </div>
+        <p class="bk-status" id="down-status" role="status">Back up a watch first, or open a backup file.</p>
+      </div>
+
+      <p class="bk-note">Private by design: your history is encrypted on the watch with a key made from the code on its screen, and only your phone can work it out. Our server holds the scrambled parcel for at most 10 minutes and deletes it as soon as it is collected. There are no accounts. Not medical advice.</p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 Chan Digital. All rights reserved.</p>
+    <div class="footer-links">
+      <a href="../../">Chan Digital</a>
+      <a href="../../privacy/">Privacy</a>
+      <a href="../../terms/">Terms</a>
+      <a href="../../refund/">Refund</a>
+    </div>
+    <p class="legal-note">Garmin and Connect IQ are trademarks of Garmin Ltd. Fast Time! is an independent widget not affiliated with or endorsed by Garmin.</p>
+  </footer>
+
+  <script src="../i18n.js"></script>
+  <script src="backup.js"></script>
+  <script>
+    (function () {
+      var F = window.FastBackup;
+      var backup = F.loadSaved();
+      var POLL_MS = 3000;
+      var MAX_POLLS = 200;   // 10 minutes, the relay's own lifetime
+
+      function $(id) { return document.getElementById(id); }
+
+      function status(id, text, kind) {
+        var el = $(id);
+        el.textContent = text;
+        el.className = "bk-status" + (kind ? " " + kind : "");
+      }
+
+      function hm(secs) {
+        var m = Math.round(secs / 60);
+        return Math.floor(m / 60) + ":" + String(m % 60).padStart(2, "0");
+      }
+
+      function dateLabel(epoch) {
+        return new Date(epoch * 1000).toLocaleDateString(undefined, { weekday: "short", day: "numeric", month: "short" });
+      }
+
+      function render() {
+        if (!backup || backup.fasts.length === 0) {
+          $("history").classList.add("bk-hidden");
+          $("down-go").disabled = true;
+          return;
+        }
+        var fasts = backup.fasts;
+        var total = 0;
+        var best = 0;
+        fasts.forEach(function (f) {
+          var d = f.end - f.start;
+          total += d;
+          if (d > best) { best = d; }
+        });
+        $("st-count").textContent = fasts.length + (backup.base[0] || 0);
+        $("st-avg").textContent = hm(total / fasts.length);
+        $("st-best").textContent = hm(Math.max(best, (backup.base[2] || 0) * 60));
+        var list = $("list");
+        list.innerHTML = "";
+        fasts.forEach(function (f) {
+          // Date, the time fasted, and a pill: Goal met (green) or Short.
+          // The goal itself is in the pill's tooltip, not repeated per row.
+          var li = document.createElement("li");
+          var date = document.createElement("span");
+          date.className = "bk-date";
+          date.textContent = dateLabel(f.end);
+          var dur = document.createElement("span");
+          dur.className = "bk-dur";
+          dur.textContent = hm(f.end - f.start);
+          var met = f.end - f.start >= f.goalMin * 60;
+          var pill = document.createElement("span");
+          pill.className = "bk-pill " + (met ? "met" : "short");
+          pill.textContent = met ? "Goal met" : "Short";
+          pill.title = Math.round(f.goalMin / 60) + " h goal";
+          li.appendChild(date);
+          li.appendChild(dur);
+          li.appendChild(pill);
+          list.appendChild(li);
+        });
+        $("history").classList.remove("bk-hidden");
+        $("down-go").disabled = false;
+        if ($("down-status").textContent.indexOf("Back up a watch first") === 0) {
+          status("down-status", "Ready to send " + fasts.length + " fasts.", "");
+        }
+      }
+
+      function friendly(err) {
+        if (err && err.message === "code") { return "That code did not match. Check the watch and try again."; }
+        if (err && err.message === "newer") { return "This backup is from a newer Fast Time!. Update this page (reload) and try again."; }
+        return "Could not reach the server. Check your connection and try again.";
+      }
+
+      // --- back up: collect the parcel the watch parked -------------------
+      $("up-go").addEventListener("click", function () {
+        var code = F.normalizeCode($("up-code").value);
+        if (!code) { status("up-status", "The code is 12 letters and numbers, as shown on the watch.", "err"); return; }
+        var btn = $("up-go");
+        btn.disabled = true;
+        status("up-status", "Looking for your watch's backup…", "");
+        F.upId(code).then(function (id) {
+          var tries = 0;
+          function attempt() {
+            return F.relay("GET", id).then(function (res) {
+              if (res.status === 404) {
+                if (++tries > 20) { throw new Error("missing"); }
+                return new Promise(function (r) { setTimeout(r, POLL_MS); }).then(attempt);
+              }
+              if (!res.ok) { throw new Error("network"); }
+              return res.json();
+            });
+          }
+          return attempt().then(function (parcel) {
+            return F.open(code, parcel).then(function (body) {
+              var got = F.parse(body);
+              if (!got) { throw new Error("code"); }
+              backup = F.merge(backup, got);
+              F.save(backup);
+              // One-shot: the watch sees the parcel gone and says "Saved".
+              F.relay("DELETE", id);
+              status("up-status", "Saved " + got.fasts.length + " fasts on this phone.", "ok");
+              render();
+            });
+          });
+        }).catch(function (err) {
+          if (err && err.message === "missing") {
+            status("up-status", "Nothing yet. Check the watch shows the code and is near your phone, then try again.", "err");
+          } else {
+            status("up-status", friendly(err), "err");
+          }
+        }).then(function () { btn.disabled = false; });
+      });
+
+      // --- restore: send the backup to the watch showing the code ---------
+      $("down-go").addEventListener("click", function () {
+        var code = F.normalizeCode($("down-code").value);
+        if (!code) { status("down-status", "The code is 12 letters and numbers, as shown on the watch.", "err"); return; }
+        if (!backup) { return; }
+        var btn = $("down-go");
+        btn.disabled = true;
+        status("down-status", "Sending…", "");
+        // The watch keeps its last 120 fasts; send the newest that fit.
+        var send = { goalMin: backup.goalMin, base: backup.base, fasts: backup.fasts.slice(0, 120) };
+        Promise.all([F.downId(code), F.seal(code, F.pack(send))]).then(function (r) {
+          var id = r[0];
+          return F.relay("PUT", id, r[1]).then(function (res) {
+            if (!res.ok) { throw new Error("network"); }
+            status("down-status", "Sent. Waiting for the watch to pick it up…", "");
+            var polls = 0;
+            function wait() {
+              return new Promise(function (res2) { setTimeout(res2, POLL_MS); }).then(function () {
+                return F.relay("GET", id);
+              }).then(function (res3) {
+                if (res3.status === 404) { return true; }
+                if (++polls > MAX_POLLS) { return false; }
+                return wait();
+              });
+            }
+            return wait();
+          });
+        }).then(function (arrived) {
+          if (arrived) {
+            status("down-status", "Restored on your watch.", "ok");
+          } else {
+            status("down-status", "The watch did not collect it in time. Open Restore from phone again and resend.", "err");
+          }
+        }).catch(function (err) {
+          status("down-status", friendly(err), "err");
+        }).then(function () { btn.disabled = false; });
+      });
+
+      // --- the file -------------------------------------------------------
+      $("save-file").addEventListener("click", function () {
+        if (!backup) { return; }
+        var blob = new Blob([F.pack(backup)], { type: "text/plain" });
+        var a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "fast-time-backup-" + new Date().toISOString().slice(0, 10) + ".fasttime";
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+      });
+
+      $("load-file").addEventListener("change", function (e) {
+        var file = e.target.files && e.target.files[0];
+        if (!file) { return; }
+        file.text().then(function (text) {
+          var got = F.parse(text.trim());
+          if (!got) { status("up-status", "That file is not a Fast Time! backup.", "err"); return; }
+          backup = F.merge(backup, got);
+          F.save(backup);
+          status("up-status", "Opened " + got.fasts.length + " fasts from the file.", "ok");
+          render();
+        });
+      });
+
+      // Codes are easier to read in groups of four.
+      ["up-code", "down-code"].forEach(function (id) {
+        $(id).addEventListener("input", function () {
+          var raw = this.value.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 12);
+          this.value = raw.replace(/(.{4})(?=.)/g, "$1 ");
+        });
+      });
+
+      render();
+
+      // Mobile menu drawer, as on the other pages.
+      var toggle = $("nav-toggle");
+      var drawer = $("nav-drawer");
+      toggle.addEventListener("click", function (event) {
+        event.stopPropagation();
+        drawer.hidden = !drawer.hidden;
+        toggle.setAttribute("aria-expanded", drawer.hidden ? "false" : "true");
+      });
+      document.addEventListener("click", function (event) {
+        if (!drawer.hidden && !drawer.contains(event.target) && !toggle.contains(event.target)) {
+          drawer.hidden = true;
+          toggle.setAttribute("aria-expanded", "false");
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
