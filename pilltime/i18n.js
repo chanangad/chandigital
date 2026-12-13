@@ -566,6 +566,21 @@ const APP_TERMS = {
     "MenuUnlock": "Desbloquear",
     "TakenEarlier": "Tomado mais cedo"
   },
+  "ro": {
+    "ActLate": "L-am luat târziu",
+    "ActSkip": "Omite",
+    "ActSnooze": "Amână",
+    "ActTaken": "Luat",
+    "ChangeTime": "Schimbă ora",
+    "MedLogNow": "Înregistrează o doză acum",
+    "MedRefilled": "Stoc refăcut",
+    "MenuMeds": "Medicamentele mele",
+    "MenuReminders": "Mementouri",
+    "MenuSync": "Adaugă sau actualizează",
+    "MenuToday": "Azi",
+    "MenuUnlock": "Deblochează",
+    "TakenEarlier": "Luat mai devreme"
+  },
   "sk": {
     "ActLate": "Užité neskôr",
     "ActSkip": "Vynechať",
