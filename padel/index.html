@@ -764,7 +764,7 @@
         <h2>See how it works</h2>
         <p>Scoring, serve and where to stand, in 85 seconds.</p>
       </div>
-      <a class="rp-video" href="https://www.youtube.com/watch?v=7V41DO8tNw0" target="_blank" rel="noreferrer" data-yt="7V41DO8tNw0" aria-label="Play the video: how to use Padel Go, 1 minute 25 seconds">
+      <a class="rp-video" href="https://www.youtube.com/watch?v=7V41DO8tNw0" target="_blank" rel="noreferrer" data-yt="7V41DO8tNw0" data-yt-title="How to use Padel Go" aria-label="Play the video: how to use Padel Go, 1 minute 25 seconds">
         <img src="../assets/padel-go-video.jpg" alt="" width="960" height="540" loading="lazy" decoding="async">
         <span class="rp-video-icon" aria-hidden="true">
           <svg viewBox="0 0 24 24" width="30" height="30" fill="#fff"><path d="M6 4l15 8-15 8z"/></svg>
@@ -1568,7 +1568,7 @@
           var hl = lang && lang !== "en" ? "&hl=" + encodeURIComponent(lang) + "&cc_lang_pref=" + encodeURIComponent(lang.split("-")[0]) + "&cc_load_policy=1" : "";
           var frame = document.createElement("iframe");
           frame.src = "https://www.youtube-nocookie.com/embed/" + link.dataset.yt + "?autoplay=1&rel=0&playsinline=1" + hl;
-          frame.title = "How to use Padel Go";
+          frame.title = link.dataset.ytTitle || "Video";
           frame.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
           frame.referrerPolicy = "strict-origin-when-cross-origin";
           frame.allowFullscreen = true;

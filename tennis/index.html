@@ -87,6 +87,23 @@
   }
 }
   </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "name": "Tennis Go: score your tennis match on your Garmin watch",
+  "description": "How Tennis Go works on a Garmin watch: the score, where to stand and who serves, all on one screen. One press or swipe per point, match formats with six-game or four-game sets, Advantage or No-Ad deuce, and every match saved to Garmin Connect.",
+  "thumbnailUrl": [
+    "https://chandigital.in/assets/tennis-go-video.jpg",
+    "https://i.ytimg.com/vi/5v5gTrApFCo/maxresdefault.jpg"
+  ],
+  "uploadDate": "2026-12-13T10:53:22-08:00",
+  "duration": "PT1M17S",
+  "embedUrl": "https://www.youtube.com/embed/5v5gTrApFCo",
+  "url": "https://www.youtube.com/watch?v=5v5gTrApFCo",
+  "publisher": { "@type": "Organization", "name": "Chan Digital", "url": "https://chandigital.in/" }
+}
+  </script>
 
   <link rel="icon" href="../assets/cd-circle-v2.ico?v=2" sizes="32x32">
   <link rel="icon" href="../assets/cd-circle-v2.svg" type="image/svg+xml">
@@ -532,6 +549,74 @@
     @media (prefers-reduced-motion: reduce) { .rp-code-spin { animation: none; } }
     #claim-code-note { margin: 6px 0 0; }
     #claim-code-note:empty { display: none; }
+    .rp-spotlight {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 40px;
+      align-items: center;
+      padding: 40px;
+      margin-bottom: 96px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      background: var(--surface);
+    }
+    .rp-spotlight h2 { margin: 6px 0 12px; }
+    .rp-spotlight p { margin: 0; color: var(--muted); line-height: 1.6; max-width: 46ch; }
+    @media (max-width: 860px) {
+      .rp-spotlight { grid-template-columns: 1fr; padding: 28px 22px; gap: 24px; }
+    }
+    /* How-to video. A poster that links to YouTube; nothing loads
+       from YouTube until it is pressed, then the player replaces it. */
+    .rp-video-spot { grid-template-columns: 1fr 1.35fr; }
+    .rp-video {
+      position: relative;
+      display: block;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      border-radius: var(--radius-md);
+      background: #000;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.18);
+    }
+    .rp-video img, .rp-video iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      object-fit: cover;
+    }
+    .rp-video-icon {
+      position: absolute;
+      /* Above centre: the thumbnail's logo sits in the middle. */
+      top: 36%;
+      left: 50%;
+      width: 72px;
+      height: 72px;
+      margin: -36px 0 0 -36px;
+      border-radius: 50%;
+      background: rgba(10, 10, 10, 0.78);
+      display: grid;
+      place-items: center;
+      transition: transform 160ms ease, background 160ms ease;
+    }
+    .rp-video-icon svg { margin-left: 4px; }
+    .rp-video:hover .rp-video-icon,
+    .rp-video:focus-visible .rp-video-icon { transform: scale(1.08); background: #e10600; }
+    .rp-video:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+    .rp-video-time {
+      position: absolute;
+      right: 12px;
+      bottom: 12px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: rgba(10, 10, 10, 0.78);
+      color: #fff;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+    @media (max-width: 860px) {
+      .rp-video-spot { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
@@ -606,6 +691,22 @@
         <span>One-time purchase</span>
       </div>
     </div>
+
+    <!-- How-to video -->
+    <section class="section rp-spotlight rp-video-spot" id="video">
+      <div>
+        <p class="eyebrow">Video</p>
+        <h2>See how it works</h2>
+        <p>Scoring, serve and where to stand, in 77 seconds.</p>
+      </div>
+      <a class="rp-video" href="https://www.youtube.com/watch?v=5v5gTrApFCo" target="_blank" rel="noreferrer" data-yt="5v5gTrApFCo" data-yt-title="How to use Tennis Go" aria-label="Play the video: how to use Tennis Go, 1 minute 17 seconds">
+        <img src="../assets/tennis-go-video.jpg" alt="" width="960" height="540" loading="lazy" decoding="async">
+        <span class="rp-video-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="30" height="30" fill="#fff"><path d="M6 4l15 8-15 8z"/></svg>
+        </span>
+        <span class="rp-video-time" aria-hidden="true">1:17</span>
+      </a>
+    </section>
 
     <!-- Features -->
     <section class="section" id="features">
@@ -1277,6 +1378,34 @@
             catch (e) { show("Copy failed - " + email); }
             document.body.removeChild(temp);
           }
+        });
+      });
+    })();
+  </script>
+  <script>
+    // The video poster is a plain link to YouTube. Pressed, it swaps itself for
+    // the player from YouTube's privacy-enhanced domain, so nothing is fetched
+    // from YouTube until the visitor asks for the video. Subtitles follow the
+    // site's chosen language when YouTube has them.
+    (function () {
+      document.querySelectorAll(".rp-video[data-yt]").forEach(function (link) {
+        link.addEventListener("click", function (event) {
+          if (event.metaKey || event.ctrlKey || event.shiftKey || event.button === 1) return;
+          event.preventDefault();
+          var lang = "";
+          try { lang = localStorage.getItem("cd-lang") || ""; } catch (e) {}
+          var hl = lang && lang !== "en" ? "&hl=" + encodeURIComponent(lang) + "&cc_lang_pref=" + encodeURIComponent(lang.split("-")[0]) + "&cc_load_policy=1" : "";
+          var frame = document.createElement("iframe");
+          frame.src = "https://www.youtube-nocookie.com/embed/" + link.dataset.yt + "?autoplay=1&rel=0&playsinline=1" + hl;
+          frame.title = link.dataset.ytTitle || "Video";
+          frame.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+          frame.referrerPolicy = "strict-origin-when-cross-origin";
+          frame.allowFullscreen = true;
+          var box = document.createElement("div");
+          box.className = "rp-video";
+          box.appendChild(frame);
+          link.replaceWith(box);
+          frame.focus();
         });
       });
     })();
