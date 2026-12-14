@@ -1,4 +1,4 @@
-// Fast Time! backup and restore, in the browser. Must match the watch's
+// FasTime backup and restore, in the browser. Must match the watch's
 // FastBackup.mc exactly:
 //
 //   key  = SHA-256("fasttime-v1|" + code)[0..15]      (AES-128-CBC, PKCS#7)
