@@ -149,7 +149,7 @@
       padding: 48px 0 48px;
     }
     .hero-visual {
-      max-width: 640px;
+      max-width: 380px;
       width: 100%;
     }
 
@@ -159,13 +159,13 @@
       overflow: visible;
     }
 
-    /* The wide 2:1 cover: the shared CSS's 420px minimum height would make
-       it 840px wide and overflow the column. */
-    .hero-visual .preview.cover {
-      aspect-ratio: 2 / 1;
-      min-height: 0;
-      height: auto;
+    /* The 2:1 banner above Privacy, across the content width. */
+    .cover-band img {
+      display: block;
       width: 100%;
+      height: auto;
+      aspect-ratio: 2 / 1;
+      border-radius: var(--radius-md);
     }
 
     .hero-visual .preview img {
@@ -644,9 +644,9 @@
         </div>
       </div>
 
-      <div class="hero-visual" style="grid-template-columns: minmax(0, 1fr); max-width: 640px; justify-self: center;">
-        <div class="preview cover">
-          <img src="../assets/frolic-cover.jpg" alt="Frolic on a Garmin fenix worn at golden hour: a knight leaps toward a roast chicken under a bright day sky, next to the pixel-art Frolic logo" width="1440" height="720">
+      <div class="hero-visual" style="grid-template-columns: minmax(0, 1fr); max-width: 380px; justify-self: center;">
+        <div class="preview">
+          <img src="../assets/w-frolic.jpg" alt="Frolic on a Garmin fenix: a knight leaps toward a roast chicken under a bright day sky, with the Frolic logo below" width="800" height="800">
         </div>
       </div>
     </section>
@@ -840,6 +840,11 @@
           <span>AMOLED watches get a dim always-on face that shifts slightly every minute; MIP watches keep the full face on.</span>
         </div>
       </div>
+    </section>
+
+    <!-- Cover -->
+    <section class="section cover-band" aria-label="Frolic on the wrist">
+      <img src="../assets/frolic-cover.jpg" alt="Frolic on a Garmin fenix worn at golden hour: a knight leaps toward a roast chicken under a bright day sky, next to the pixel-art Frolic logo" width="1440" height="720" loading="lazy">
     </section>
 
     <!-- Privacy -->
