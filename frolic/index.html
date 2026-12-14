@@ -159,8 +159,13 @@
       overflow: visible;
     }
 
+    /* The wide 2:1 cover: the shared CSS's 420px minimum height would make
+       it 840px wide and overflow the column. */
     .hero-visual .preview.cover {
       aspect-ratio: 2 / 1;
+      min-height: 0;
+      height: auto;
+      width: 100%;
     }
 
     .hero-visual .preview img {
@@ -639,7 +644,7 @@
         </div>
       </div>
 
-      <div class="hero-visual" style="grid-template-columns: 1fr; max-width: 640px; justify-self: center;">
+      <div class="hero-visual" style="grid-template-columns: minmax(0, 1fr); max-width: 640px; justify-self: center;">
         <div class="preview cover">
           <img src="../assets/frolic-cover.jpg" alt="Frolic on a Garmin fenix worn at golden hour: a knight leaps toward a roast chicken under a bright day sky, next to the pixel-art Frolic logo" width="1440" height="720">
         </div>
