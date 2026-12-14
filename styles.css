@@ -681,6 +681,27 @@ button:focus-visible,
   line-height: 1.45;
 }
 
+/* Connect IQ rating under the name: star, average, review count. Written by
+   chandigital-ops/site-catalog.py, never by hand. */
+.product-copy .product-rating {
+  display: block;
+  margin: 0 0 5px;
+  color: var(--ink);
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.3;
+  font-variant-numeric: tabular-nums;
+}
+
+.product-copy .product-rating::first-letter {
+  color: var(--lav-deep);
+}
+
+.product-rating cd-nt {
+  color: var(--muted);
+  font-weight: 500;
+}
+
 /* Stretched-link pattern: the title link's ::after covers the whole tile
    (its nearest positioned ancestor is .product-card), so clicking anywhere
    on it opens the product page. */
@@ -1536,6 +1557,12 @@ body { top: 0 !important; }
     -webkit-line-clamp: 2;
     font-size: 0.85rem;
     line-height: 1.4;
+  }
+
+  .home .product-copy .product-rating {
+    margin-bottom: 3px;
+    font-size: 0.8rem;
+    line-height: 1.3;
   }
 
   /* In a row the launch badge is a quiet word above the name. */
