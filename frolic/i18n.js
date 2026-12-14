@@ -203,10 +203,10 @@ function clearGoogleTranslateCookie() {
 const APP_TERMS = {
   "en": {
     "MenuUnlock": "Unlock",
-    "SettingCharacter": "Character",
-    "SettingSlotBottom": "Bottom data",
-    "SettingSlotLeft": "Left data",
-    "SettingSlotRight": "Right data",
+    "SettingCharacter": "Hero",
+    "SettingSlotBottom": "Bottom Slot",
+    "SettingSlotLeft": "Left Slot",
+    "SettingSlotRight": "Right Slot",
     "SettingTreasure": "Treasure",
     "TrialEnded": "Free trial ended"
   }
