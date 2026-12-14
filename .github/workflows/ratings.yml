@@ -1,0 +1,44 @@
+# Daily ratings refresh. Fetches each product's Connect IQ rating and writes
+# it into the home-page tiles and the product pages, then commits only if a
+# number changed. If the store cannot be reached the run fails and nothing is
+# written. Run it by hand from the Actions tab ("Run workflow") at any time.
+name: Refresh ratings
+
+on:
+  schedule:
+    - cron: '30 1 * * *'   # 07:00 India time, every day
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: ratings
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch ratings and update the pages
+        run: python3 .github/scripts/site-catalog.py ratings --apply
+
+      - name: Commit and publish if anything changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet; then
+            echo "No rating changed."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Ratings: daily refresh from Connect IQ"
+          git pull --rebase
+          git push
+          # A push made by a workflow does not always start a Pages build.
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" --silent
