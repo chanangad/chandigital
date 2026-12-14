@@ -40,7 +40,7 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     >
-    <link rel="stylesheet" href="styles.css?v=1801a6f9">
+    <link rel="stylesheet" href="styles.css?v=bcc2980d">
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -273,297 +273,142 @@
           <h2>Maximizing your <span class="rotator" data-words="Fenix,Forerunner,Venu,Epix,Instinct,vivoactive,MARQ,Device"><span class="rotator-word">Device</span></span></h2>
         </div>
 
-        <div class="product-grid">
-          <article class="product-card">
-            <img
-              class="product-shot"
-              src="assets/w-frolic.jpg?v=2"
-              alt="Frolic watch face on a Garmin watch: a knight leaps toward a roast chicken under a bright day sky, the Frolic logo below"
-              width="800"
-              height="800"
-              loading="lazy"
-              decoding="async"
-            >
-            <div class="product-copy">
-              <p class="product-kicker">Watch face</p>
-              <h3><a class="product-card-link" href="./frolic/">Frolic</a></h3>
-              <p>
-                A pixel-art world that follows your day and your weather: pick your hero and your treasure, with the time, date and three data slots. Free 36-hour trial.
-              </p>
-              <a class="button button-secondary card-cta" href="https://apps.garmin.com/apps/6615a504-ffcb-4c29-a895-d39735b9c191" target="_blank" rel="noreferrer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>Get watch face</a>
-            </div>
-          </article>
+        <!-- Product catalogue. Products sit in groups as compact tiles:
+             picture, name, one line. To add one, copy a tile into its group
+             (newest first) and give a launch <p class="product-new">New</p>.
+             The tabs and their counts are filled in by the script below, so
+             nothing else needs touching. -->
+        <div class="catalog-tabs" role="group" aria-label="Show" hidden>
+          <button type="button" class="catalog-tab" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" class="catalog-tab" data-filter="sport" aria-pressed="false">Sport apps</button>
+          <button type="button" class="catalog-tab" data-filter="widgets" aria-pressed="false">Widgets</button>
+          <button type="button" class="catalog-tab" data-filter="faces" aria-pressed="false">Watch faces</button>
+        </div>
 
-          <article class="product-card">
-            <img
-              class="product-shot"
-              src="assets/w-goalrings.jpg?v=2"
-              alt="Goal Rings on a Garmin fenix: four coloured rings over the time, with the Goal Rings name below"
-              width="800"
-              height="800"
-              loading="lazy"
-              decoding="async"
-            >
-            <div class="product-copy">
-              <p class="product-kicker">Watch face</p>
-              <h3><a class="product-card-link" href="./goalrings/">Goal Rings</a></h3>
-              <p>
-                Four rings for your daily goals, each tracking what you choose: steps, calories, Intensity Minutes, floors, Body Battery, stress or battery. Twelve colour themes. Free 36-hour trial.
-              </p>
-              <a class="button button-secondary card-cta" href="https://apps.garmin.com/apps/6a554c05-30f4-4209-8659-3523cef1520a" target="_blank" rel="noreferrer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>Get watch face</a>
-            </div>
-          </article>
+        <div class="catalog-group" id="sport-apps" data-group="sport">
+          <h3 class="catalog-title">Sport apps</h3>
+          <div class="product-grid">
+            <article class="product-card">
+              <img src="assets/w-roxzone-garmin.jpg" alt="ROXZONE app running on a Garmin watch" width="900" height="900" loading="lazy" decoding="async">
+              <div class="product-copy">
+                <h4><a class="product-card-link" href="https://roxzone.app/" target="_blank" rel="noreferrer">ROXZONE</a></h4>
+                <p>HYROX race mode, custom simulations and GPS pacing.</p>
+              </div>
+            </article>
+            <article class="product-card">
+              <img src="assets/w-padel-go.jpg" alt="Padel Go app running on a Garmin watch" width="900" height="900" loading="lazy" decoding="async">
+              <div class="product-copy">
+                <h4><a class="product-card-link" href="./padel/">Padel Go</a></h4>
+                <p>Padel scoring with Golden Point and serve tracking.</p>
+              </div>
+            </article>
+            <article class="product-card">
+              <img src="assets/w-squash-go.jpg" alt="Squash Go app running on a Garmin watch" width="900" height="900" loading="lazy" decoding="async">
+              <div class="product-copy">
+                <h4><a class="product-card-link" href="./squash/">Squash Go</a></h4>
+                <p>PAR or English scoring with service box tracking.</p>
+              </div>
+            </article>
+            <article class="product-card">
+              <img src="assets/w-tennis-go.jpg" alt="Tennis Go app running on a Garmin watch" width="900" height="900" loading="lazy" decoding="async">
+              <div class="product-copy">
+                <h4><a class="product-card-link" href="./tennis/">Tennis Go</a></h4>
+                <p>Points, games, sets and tiebreaks, singles or doubles.</p>
+              </div>
+            </article>
+            <article class="product-card">
+              <img src="assets/w-pickleball-go.jpg" alt="Pickleball Go app running on a Garmin watch" width="900" height="900" loading="lazy" decoding="async">
+              <div class="product-copy">
+                <h4><a class="product-card-link" href="./pickleball/">Pickleball Go</a></h4>
+                <p>Side-out scoring with the two-server sequence handled.</p>
+              </div>
+            </article>
+            <article class="product-card">
+              <img src="assets/w-badminton-go.jpg" alt="Badminton Go app running on a Garmin watch" width="900" height="900" loading="lazy" decoding="async">
+              <div class="product-copy">
+                <h4><a class="product-card-link" href="./badmintongo/">Badminton Go</a></h4>
+                <p>Rally-point scoring with service-court indicators.</p>
+              </div>
+            </article>
+            <article class="product-card">
+              <img src="assets/w-tabletennis-go.jpg" alt="Table Tennis Go app running on a Garmin watch" width="900" height="900" loading="lazy" decoding="async">
+              <div class="product-copy">
+                <h4><a class="product-card-link" href="./tabletennisgo/">Table Tennis Go</a></h4>
+                <p>Games to 11, with the serve switching itself.</p>
+              </div>
+            </article>
+          </div>
+        </div>
 
-          <article class="product-card">
-            <img
-              class="product-shot"
-              src="assets/w-fasttime.jpg"
-              alt="FasTime app icon: a bowl under a rising sun"
-              width="800"
-              height="800"
-              loading="lazy"
-              decoding="async"
-            >
-            <div class="product-copy">
-              <p class="product-kicker">Widget</p>
-              <h3><a class="product-card-link" href="./fasttime/">FasTime</a></h3>
-              <p>
-                Intermittent fasting on your wrist: one press to start or end a fast, fix a forgotten start time, goal alerts, fasting stages and streaks. Free 3-day trial.
-              </p>
-              <a class="button button-secondary card-cta" href="https://apps.garmin.com/apps/13958c39-ae81-4137-af38-08d10a07a72e" target="_blank" rel="noreferrer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>Get widget</a>
-            </div>
-          </article>
+        <div class="catalog-group" id="widgets" data-group="widgets">
+          <h3 class="catalog-title">Widgets</h3>
+          <div class="product-grid">
+            <article class="product-card">
+              <img src="assets/w-fasttime.jpg" alt="FasTime app icon: a bowl under a rising sun" width="800" height="800" loading="lazy" decoding="async">
+              <div class="product-copy">
+                <p class="product-new">New</p>
+                <h4><a class="product-card-link" href="./fasttime/">FasTime</a></h4>
+                <p>Intermittent fasting: one press to start or end a fast.</p>
+              </div>
+            </article>
+            <article class="product-card">
+              <img src="assets/w-drink-water-v2.jpg" alt="Drink Water! hydration widget running on a Garmin watch" width="800" height="800" loading="lazy" decoding="async">
+              <div class="product-copy">
+                <h4><a class="product-card-link" href="./drinkwater/">Drink Water!</a></h4>
+                <p>Log a glass in two taps, with reminders when you fall behind.</p>
+              </div>
+            </article>
+            <article class="product-card">
+              <img src="assets/w-earnyourbeer.jpg" alt="Earn Your Beer, a Garmin widget that turns calories burned into beers earned" width="800" height="800" loading="lazy" decoding="async">
+              <div class="product-copy">
+                <h4><a class="product-card-link" href="./earnyourbeer/">Earn Your Beer</a></h4>
+                <p>Turns the calories you burn into beers earned.</p>
+              </div>
+            </article>
+            <article class="product-card">
+              <img src="assets/w-qrganiser-v2.jpg" alt="QRGANISER app icon: colourful QR code cards in a blue folder" width="800" height="800" loading="lazy" decoding="async">
+              <div class="product-copy">
+                <h4><a class="product-card-link" href="./qrganiser/">QRGANISER</a></h4>
+                <p>Your QR codes and barcodes, ready at the till.</p>
+              </div>
+            </article>
+            <article class="product-card">
+              <img src="assets/w-pilltime.jpg" alt="Pill Time! medicine reminder widget on a Garmin watch" width="800" height="800" loading="lazy" decoding="async">
+              <div class="product-copy">
+                <h4><a class="product-card-link" href="./pilltime/">Pill Time!</a></h4>
+                <p>Medicine reminders at every dose, one press to log.</p>
+              </div>
+            </article>
+          </div>
+        </div>
 
-          <article class="product-card">
-            <img
-              src="assets/w-roxzone-garmin.jpg"
-              alt="ROXZONE app running on a Garmin watch"
-              width="900"
-              height="900"
-              loading="lazy"
-              decoding="async"
-            >
-            <div class="product-copy">
-              <p class="product-kicker">Device app</p>
-              <h3><a class="product-card-link" href="https://roxzone.app/" target="_blank" rel="noreferrer">ROXZONE</a></h3>
-              <p>
-                An app for HYROX athletes with race mode, custom simulations, Roxzone tracking, GPS pacing, and clean lap data.
-              </p>
-              <a class="button button-secondary card-cta" href="https://apps.garmin.com/apps/95ff2e3b-7417-4bcf-8ced-7e4b70113616" target="_blank" rel="noreferrer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>Get app</a>
-            </div>
-          </article>
-
-          <article class="product-card">
-            <img
-              class="product-shot"
-              src="assets/w-drink-water-v2.jpg"
-              alt="Drink Water! hydration widget running on a Garmin watch"
-              width="800"
-              height="800"
-              loading="lazy"
-              decoding="async"
-            >
-            <div class="product-copy">
-              <p class="product-kicker">Widget</p>
-              <h3><a class="product-card-link" href="./drinkwater/">Drink Water!</a></h3>
-              <p>
-                A hydration widget that logs a glass in two taps, with a ring that turns green at your goal, history charts, and reminders only when you fall behind. Free 36-hour trial.
-              </p>
-              <a class="button button-secondary card-cta" href="https://apps.garmin.com/apps/f7ca63e4-4f0e-4e89-b28b-599b81f0237b" target="_blank" rel="noreferrer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>Get widget</a>
-            </div>
-          </article>
-
-          <article class="product-card">
-            <img
-              class="product-shot"
-              src="assets/w-earnyourbeer.jpg"
-              alt="Earn Your Beer, a Garmin widget that turns calories burned into beers earned"
-              width="800"
-              height="800"
-              loading="lazy"
-              decoding="async"
-            >
-            <div class="product-copy">
-              <p class="product-kicker">Widget</p>
-              <h3><a class="product-card-link" href="./earnyourbeer/">Earn Your Beer</a></h3>
-              <p>
-                Turns the calories you burn into beers earned, or swap the beer for champagne, a negroni or truffle fries. A glass that fills as you move, and a sticker to share. Free 24-hour trial.
-              </p>
-              <a class="button button-secondary card-cta" href="https://apps.garmin.com/apps/4d3c35ad-1c2a-49dc-a9d0-5779c168c82f" target="_blank" rel="noreferrer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>Get widget</a>
-            </div>
-          </article>
-
-          <article class="product-card">
-            <img
-              class="product-shot"
-              src="assets/w-qrganiser-v2.jpg"
-              alt="QRGANISER app icon: colourful QR code cards in a blue folder"
-              width="800"
-              height="800"
-              loading="lazy"
-              decoding="async"
-            >
-            <div class="product-copy">
-              <p class="product-kicker">Widget</p>
-              <h3><a class="product-card-link" href="./qrganiser/">QRGANISER</a></h3>
-              <p>
-                QR codes and barcodes on your wrist. Scan your cards with your phone, show them at the till.
-              </p>
-              <a class="button button-secondary card-cta" href="https://apps.garmin.com/apps/6237b782-54a1-4fb0-9755-517a360eda17" target="_blank" rel="noreferrer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>Get widget</a>
-            </div>
-          </article>
-
-          <article class="product-card">
-            <img
-              class="product-shot"
-              src="assets/w-pilltime.jpg"
-              alt="Pill Time! medicine reminder widget on a Garmin watch"
-              width="800"
-              height="800"
-              loading="lazy"
-              decoding="async"
-            >
-            <div class="product-copy">
-              <p class="product-kicker">Widget</p>
-              <h3><a class="product-card-link" href="./pilltime/">Pill Time!</a></h3>
-              <p>
-                Medicine reminders on your wrist at every dose, one press to log it, with courses, refill warnings and a clear history. Free 24-hour trial.
-              </p>
-              <a class="button button-secondary card-cta" href="https://apps.garmin.com/apps/58883c09-b43b-4531-bed3-a2a85208dddb" target="_blank" rel="noreferrer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>Get widget</a>
-            </div>
-          </article>
-
-          <article class="product-card">
-            <img
-              src="assets/w-padel-go.jpg"
-              alt="Padel Go app running on a Garmin watch"
-              width="900"
-              height="900"
-              loading="lazy"
-              decoding="async"
-            >
-            <div class="product-copy">
-              <p class="product-kicker">Device app</p>
-              <h3><a class="product-card-link" href="./padel/">Padel Go</a></h3>
-              <p>
-                An app for padel players with tennis-style scoring, an optional Golden Point, serve and side tracking for doubles, and activity recording.
-              </p>
-              <a class="button button-secondary card-cta" href="https://apps.garmin.com/apps/3f718124-ae33-4086-a695-06ed70efd676" target="_blank" rel="noreferrer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>Get app</a>
-            </div>
-          </article>
-
-          <article class="product-card">
-            <img
-              src="assets/w-squash-go.jpg"
-              alt="Squash Go app running on a Garmin watch"
-              width="900"
-              height="900"
-              loading="lazy"
-              decoding="async"
-            >
-            <div class="product-copy">
-              <p class="product-kicker">Device app</p>
-              <h3><a class="product-card-link" href="./squash/">Squash Go</a></h3>
-              <p>
-                An app for squash players with PAR or English scoring, service box tracking, game ball and match ball calls, and activity recording.
-              </p>
-              <a class="button button-secondary card-cta" href="https://apps.garmin.com/apps/d7b2e447-49fa-4b8d-aeca-29335cc0c5ba" target="_blank" rel="noreferrer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>Get app</a>
-            </div>
-          </article>
-
-          <article class="product-card">
-            <img
-              src="assets/w-tennis-go.jpg"
-              alt="Tennis Go app running on a Garmin watch"
-              width="900"
-              height="900"
-              loading="lazy"
-              decoding="async"
-            >
-            <div class="product-copy">
-              <p class="product-kicker">Device app</p>
-              <h3><a class="product-card-link" href="./tennis/">Tennis Go</a></h3>
-              <p>
-                An app for tennis players with full point/game/set scoring, tiebreaks, deuce &amp; advantage, serve tracking, singles &amp; doubles, and activity recording.
-              </p>
-              <a class="button button-secondary card-cta" href="https://apps.garmin.com/apps/c4e0d92b-5e7b-4dde-940d-0f54ebd69922" target="_blank" rel="noreferrer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>Get app</a>
-            </div>
-          </article>
-
-          <article class="product-card">
-            <img
-              src="assets/w-pickleball-go.jpg"
-              alt="Pickleball Go app running on a Garmin watch"
-              width="900"
-              height="900"
-              loading="lazy"
-              decoding="async"
-            >
-            <div class="product-copy">
-              <p class="product-kicker">Device app</p>
-              <h3><a class="product-card-link" href="./pickleball/">Pickleball Go</a></h3>
-              <p>
-                An app for pickleball players with side-out scoring, the two-server sequence handled for you, serve-side tracking, and activity recording.
-              </p>
-              <a class="button button-secondary card-cta" href="https://apps.garmin.com/apps/3664a87d-6d4e-4d39-9257-efb877f2db3f" target="_blank" rel="noreferrer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>Get app</a>
-            </div>
-          </article>
-
-          <article class="product-card">
-            <img
-              src="assets/w-badminton-go.jpg"
-              alt="Badminton Go app running on a Garmin watch"
-              width="900"
-              height="900"
-              loading="lazy"
-              decoding="async"
-            >
-            <div class="product-copy">
-              <p class="product-kicker">Device app</p>
-              <h3><a class="product-card-link" href="./badmintongo/">Badminton Go</a></h3>
-              <p>
-                An app for badminton players with rally-point scoring, service-court indicators, one-gesture scoring, singles &amp; doubles, and activity recording.
-              </p>
-              <a class="button button-secondary card-cta" href="https://apps.garmin.com/apps/58a3a8cc-b48d-431e-8575-3e06cc450cb6" target="_blank" rel="noreferrer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>Get app</a>
-            </div>
-          </article>
-
-          <article class="product-card">
-            <img
-              src="assets/w-tabletennis-go.jpg"
-              alt="Table Tennis Go app running on a Garmin watch"
-              width="900"
-              height="900"
-              loading="lazy"
-              decoding="async"
-            >
-            <div class="product-copy">
-              <p class="product-kicker">Device app</p>
-              <h3><a class="product-card-link" href="./tabletennisgo/">Table Tennis Go</a></h3>
-              <p>
-                An app for table tennis players with games to 11, the serve switching itself every two points, one-gesture scoring, singles &amp; doubles, and activity recording.
-              </p>
-              <a class="button button-secondary card-cta" href="https://apps.garmin.com/apps/1d31283c-0efc-4c5a-8550-26a199a5dc8f" target="_blank" rel="noreferrer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>Get app</a>
-            </div>
-          </article>
-          <article class="product-card">
-            <img
-              src="assets/w-loopface-garmin.jpg"
-              alt="LoopFace watch face running on a Garmin watch"
-              width="900"
-              height="900"
-              loading="lazy"
-              decoding="async"
-            >
-            <div class="product-copy">
-              <p class="product-kicker">Watch face</p>
-              <h3><a class="product-card-link" href="https://loopface.app/" target="_blank" rel="noreferrer">LoopFace</a></h3>
-              <p>
-                A watch face for xDrip+, AAPS, Spike, and Nightscout users, built around glanceable glucose data.
-              </p>
-              <a class="button button-secondary card-cta" href="https://apps.garmin.com/apps/df1d472a-ffc8-4890-8820-12cee16da2db" target="_blank" rel="noreferrer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>Get watchface</a>
-            </div>
-          </article>
+        <div class="catalog-group" id="watch-faces" data-group="faces">
+          <h3 class="catalog-title">Watch faces</h3>
+          <div class="product-grid">
+            <article class="product-card">
+              <img src="assets/w-frolic.jpg?v=2" alt="Frolic watch face on a Garmin watch: a knight leaps toward a roast chicken under a bright day sky, the Frolic logo below" width="800" height="800" loading="lazy" decoding="async">
+              <div class="product-copy">
+                <p class="product-new">New</p>
+                <h4><a class="product-card-link" href="./frolic/">Frolic</a></h4>
+                <p>A pixel-art world that follows your day and your weather.</p>
+              </div>
+            </article>
+            <article class="product-card">
+              <img src="assets/w-goalrings.jpg?v=2" alt="Goal Rings on a Garmin fenix: four coloured rings over the time, with the Goal Rings name below" width="800" height="800" loading="lazy" decoding="async">
+              <div class="product-copy">
+                <p class="product-new">New</p>
+                <h4><a class="product-card-link" href="./goalrings/">Goal Rings</a></h4>
+                <p>Four rings for the daily goals you choose.</p>
+              </div>
+            </article>
+            <article class="product-card">
+              <img src="assets/w-loopface-garmin.jpg" alt="LoopFace watch face running on a Garmin watch" width="900" height="900" loading="lazy" decoding="async">
+              <div class="product-copy">
+                <h4><a class="product-card-link" href="https://loopface.app/" target="_blank" rel="noreferrer">LoopFace</a></h4>
+                <p>Glucose at a glance for xDrip+, AAPS, Spike and Nightscout.</p>
+              </div>
+            </article>
+          </div>
         </div>
       </section>
 
@@ -673,6 +518,9 @@
         var next = words[i];
         word.classList.add("is-leaving");
         setTimeout(function () {
+          // Watch family names stay as they are on a translated page (Google
+          // turned "Forerunner" into "Précurseur"); only "Device" translates.
+          word.classList.toggle("notranslate", next !== "Device");
           word.textContent = next;
           rot.style.width = (Math.ceil(widthOf(next)) + 2) + "px";
           word.classList.remove("is-leaving");
@@ -681,6 +529,11 @@
             requestAnimationFrame(function () { word.classList.remove("is-entering"); });
           });
         }, 260);
+        // A translated "Device" ("Appareil") is wider than the word the slot
+        // was sized for: size it again from the word as it now stands.
+        if (next === "Device") {
+          setTimeout(function () { rot.style.width = (word.offsetWidth + 2) + "px"; }, 1200);
+        }
         setTimeout(swap, next === "Device" ? 3400 : 1900);
       }
       setTimeout(swap, 2600);
@@ -911,6 +764,40 @@
     })();
   </script>
   <script>
+    // Product catalogue tabs. Each tab shows one group; "All" shows every
+    // group under its own title. Counts are read off the tiles, so adding a
+    // product never means editing a number. The bar stays hidden without
+    // scripts, where every group simply shows.
+    (function () {
+      var section = document.getElementById("products");
+      var bar = section && section.querySelector(".catalog-tabs");
+      if (!bar) { return; }
+      var tabs = bar.querySelectorAll(".catalog-tab");
+      var groups = section.querySelectorAll(".catalog-group");
+      var total = 0;
+      groups.forEach(function (group) {
+        var n = group.querySelectorAll(".product-card").length;
+        var tab = bar.querySelector('[data-filter="' + group.getAttribute("data-group") + '"]');
+        total += n;
+        if (tab) { tab.setAttribute("data-count", n); }
+      });
+      bar.querySelector('[data-filter="all"]').setAttribute("data-count", total);
+      function show(filter) {
+        section.setAttribute("data-filter", filter);
+        groups.forEach(function (group) {
+          group.hidden = filter !== "all" && group.getAttribute("data-group") !== filter;
+        });
+        tabs.forEach(function (tab) {
+          tab.setAttribute("aria-pressed", tab.getAttribute("data-filter") === filter ? "true" : "false");
+        });
+      }
+      tabs.forEach(function (tab) {
+        tab.addEventListener("click", function () { show(tab.getAttribute("data-filter")); });
+      });
+      bar.hidden = false;
+    })();
+  </script>
+  <script>
     // Editorial scroll reveal: sections and cards fade up as they enter the
     // viewport. Classes are added by JS, so nothing is hidden when scripts
     // are unavailable. Skipped entirely for reduced-motion users.
@@ -918,7 +805,7 @@
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { return; }
       if (!("IntersectionObserver" in window)) { return; }
       var targets = document.querySelectorAll(
-        ".hero-clock-wrap, .section-heading, .product-card, .studio-story, .contact-band"
+        ".hero-clock-wrap, .section-heading, .catalog-tabs, .product-card, .studio-story, .contact-band"
       );
       var observer = new IntersectionObserver(function (entries) {
         entries.forEach(function (entry) {

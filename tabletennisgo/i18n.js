@@ -684,7 +684,8 @@ const SHIELD_NAMES = [
   "Garmin Connect IQ", "Table Tennis Go", "Earn Your Beer", "Garmin Connect",
   "Pickleball Go", "Badminton Go", "Chan Digital", "Drink Water!", "Drink Water",
   "Connect IQ", "Pill Time!", "Pill Time", "Tennis Go", "Squash Go", "QRGANISER",
-  "CamRemote", "LoopFace", "Padel Go", "ROXZONE", "Zepp OS"
+  "CamRemote", "LoopFace", "Padel Go", "ROXZONE", "Zepp OS",
+  "Goal Rings", "FasTime", "Frolic"
 ];
 
 function isShielded(el) {
