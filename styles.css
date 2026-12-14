@@ -553,8 +553,8 @@ button:focus-visible,
   margin-bottom: 10px;
 }
 
-/* Product catalogue (homepage). Products sit in groups - watch faces,
-   widgets, sport apps - as compact tiles: picture, name, one line. The tabs
+/* Product catalogue (homepage). Products sit in groups - sport apps,
+   widgets, watch faces - as compact tiles: picture, name, one line. The tabs
    above show one group at a time; their counts come from the tiles. */
 .catalog-tabs {
   display: flex;
