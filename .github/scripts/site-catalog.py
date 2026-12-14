@@ -34,7 +34,7 @@ STORE = 'https://apps.garmin.com/api/appsLibraryExternalServices/api/asw/apps/'
 UA = ('Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 '
       '(KHTML, like Gecko) Chrome/126.0 Safari/537.36')
 RAIL_SIZE, SAME_GROUP_MAX, NEW_MAX = 6, 4, 2
-MIN_REVIEWS = 5
+MIN_REVIEWS = 2
 
 # Home-page order: sport apps, widgets, watch faces. `page` is the folder on chandigital.in, or
 # a full URL for the two products with their own site. `near` ranks a product inside its group
