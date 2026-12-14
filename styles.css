@@ -802,7 +802,7 @@ button:focus-visible,
 }
 
 /* The story is a manifesto in two registers revealed by one scroll:
-   every word starts as the same ghost and inks in reading order, but
+   the text starts as the same ghost and inks in reading order, but
    statement lines settle at ink 600 while the passages between settle
    at muted 400. The emphasis structure develops as you read - it is
    not pre-printed - and the settled page keeps a BOLD/calm rhythm.
@@ -818,17 +818,30 @@ button:focus-visible,
   font-weight: 600;
 }
 
-.studio-story .w {
-  color: #cdccd4;
-  transition: color 260ms ease;
+/* The ink: one inline wrapper per paragraph (added by script), its text
+   painted by a background whose edge sits at --fill (0 to 1) along the
+   paragraph. An inline box's background continues from line to line, so the
+   edge travels in reading order, with a short soft front. Children added
+   later - Google Translate's wrappers, shielded names - inherit the clip. */
+.studio-story .story-ink {
+  --fill: 0;
+  --lit: var(--muted);
+  --front: 56px;
+  background-image: linear-gradient(
+    90deg,
+    var(--lit) calc(var(--fill) * (100% + var(--front)) - var(--front)),
+    #cdccd4 calc(var(--fill) * (100% + var(--front)))
+  );
+  background-repeat: no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  -webkit-box-decoration-break: slice;
+  box-decoration-break: slice;
 }
 
-.studio-story .w.lit {
-  color: var(--muted);
-}
-
-.studio-story .story-key .w.lit {
-  color: var(--ink);
+.studio-story .story-key .story-ink {
+  --lit: var(--ink);
 }
 
 /* The working style under the studio paragraphs: an intro line, then the
