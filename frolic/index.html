@@ -118,10 +118,10 @@
        gated here too: leaving them to JS meant the wrong currency could show
        until the script ran, which is worse than a late button. */
     #intl-pay-group, #india-pay-group, #unlock-state-row,
-    #price-intl, #price-inr, #stat-price-intl, #stat-price-inr { display: none; }
-    [data-geo="india"] #price-inr, [data-geo="india"] #stat-price-inr,
-    [data-geo="intl"]  #price-intl, [data-geo="intl"] #stat-price-intl,
-    [data-geo="china"] #price-intl, [data-geo="china"] #stat-price-intl { display: block; }
+    #price-intl, #price-inr { display: none; }
+    [data-geo="india"] #price-inr,
+    [data-geo="intl"]  #price-intl,
+    [data-geo="china"] #price-intl { display: block; }
     [data-geo="india"] #india-pay-group,
     [data-geo="india"] #unlock-state-row,
     [data-geo="intl"]  #intl-pay-group,
@@ -650,30 +650,6 @@
         </div>
       </div>
     </section>
-
-    <!-- Stats strip -->
-    <div class="trust-strip section" style="margin-top: 0; margin-bottom: 96px;">
-      <div>
-        <strong>4 scenes</strong>
-        <span>Morning to night</span>
-      </div>
-      <div>
-        <strong>105</strong>
-        <span>Garmin watches</span>
-      </div>
-      <div id="stat-price-intl">
-        <strong>$4.99</strong>
-        <span>+ tax, one-time</span>
-      </div>
-      <div id="stat-price-inr">
-        <strong>199</strong>
-        <span>One-time purchase</span>
-      </div>
-      <div>
-        <strong>36 hours</strong>
-        <span>Free trial</span>
-      </div>
-    </div>
 
     <!-- Checkout -->
     <section class="section" id="unlock">
