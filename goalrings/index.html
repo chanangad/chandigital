@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Goal Rings | Fitness Goal Rings Watch Face for Garmin</title>
-  <meta name="description" content="Goal Rings is a watch face for Garmin watches with four colourful rings that fill toward your daily goals - steps, calories, Intensity Minutes, floors, Body Battery, stress or watch battery, your choice on each ring - around a big, clear time with heart rate, the date and one more stat. Free for 36 hours, then a one-time unlock - no subscription.">
+  <meta name="description" content="Goal Rings is a watch face for Garmin watches with four colourful rings that fill toward your daily goals - steps, calories, Intensity Minutes, floors, Body Battery, stress or watch battery, your choice on each ring - around a big, clear time with heart rate, the date and one more stat, in twelve colour themes. Free for 36 hours, then a one-time unlock - no subscription.">
   <meta name="keywords" content="Garmin watch face, goal rings watch face, fitness rings watch face, Garmin step goal watch face, Connect IQ watch face, Garmin Body Battery watch face, Intensity Minutes watch face, Garmin AMOLED watch face">
   <meta name="author" content="Chan Digital">
   <!-- PRE-LAUNCH: noindex, and not linked from the home page, the sitemap or
@@ -30,9 +30,9 @@
   <meta property="og:description" content="Four rings that fill toward your daily goals - steps, calories, Intensity Minutes and more, your choice - around a big, clear time. Free for 36 hours, one-time unlock.">
   <meta property="og:url" content="https://chandigital.in/goalrings/">
   <meta property="og:image" content="https://chandigital.in/assets/goalrings-cover.jpg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="600">
-  <meta property="og:image:alt" content="Goal Rings on four Garmin watches: the rings filling from morning to evening until the goals are hit">
+  <meta property="og:image:width" content="1440">
+  <meta property="og:image:height" content="720">
+  <meta property="og:image:alt" content="Goal Rings on a Garmin fenix beside its name and the line Watch your day fill up">
   <meta property="og:locale" content="en_US">
 
   <meta name="twitter:card" content="summary_large_image">
@@ -77,6 +77,7 @@
     "Four rings that fill toward your daily goals, each one your choice: Steps, Calories, Intensity Minutes, Floors Climbed, Body Battery, Stress or Watch Battery",
     "Goals from Garmin Connect: your step goal, floors goal and weekly Intensity Minutes goal; a calorie goal you set",
     "Each ring's icon at the top of the ring",
+    "Twelve colour themes: Rainbow, Sunset, Ocean, Forest, Berry, Fire, Ice, Neon, Pastel, Retro, Gold and Mono, each tuned for AMOLED and MIP screens",
     "Big, clear time with heart rate and the date either side",
     "One more stat above the time: Altitude, Body Battery, VO2 Max, Steps, Heart Rate or Floors Climbed",
     "Watch battery, phone connection and notifications along the top",
@@ -119,10 +120,10 @@
        gated here too: leaving them to JS meant the wrong currency could show
        until the script ran, which is worse than a late button. */
     #intl-pay-group, #india-pay-group, #unlock-state-row,
-    #price-intl, #price-inr, #stat-price-intl, #stat-price-inr { display: none; }
-    [data-geo="india"] #price-inr, [data-geo="india"] #stat-price-inr,
-    [data-geo="intl"]  #price-intl, [data-geo="intl"] #stat-price-intl,
-    [data-geo="china"] #price-intl, [data-geo="china"] #stat-price-intl { display: block; }
+    #price-intl, #price-inr { display: none; }
+    [data-geo="india"] #price-inr,
+    [data-geo="intl"]  #price-intl,
+    [data-geo="china"] #price-intl { display: block; }
     [data-geo="india"] #india-pay-group,
     [data-geo="india"] #unlock-state-row,
     [data-geo="intl"]  #intl-pay-group,
@@ -158,6 +159,15 @@
       aspect-ratio: 1 / 1;
       width: 100%;
       overflow: visible;
+    }
+
+    /* The 2:1 banner above Privacy, across the content width. */
+    .cover-band img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 2 / 1;
+      border-radius: var(--radius-md);
     }
 
     .hero-visual .preview img {
@@ -636,36 +646,12 @@
         </div>
       </div>
 
-      <div class="hero-visual" style="grid-template-columns: 1fr; max-width: 320px; justify-self: center;">
+      <div class="hero-visual" style="grid-template-columns: minmax(0, 1fr); max-width: 380px; justify-self: center;">
         <div class="preview">
-          <img src="../assets/w-goalrings.jpg" alt="Goal Rings on a Garmin watch: four coloured rings for steps, calories, Intensity Minutes and Body Battery over the time, with heart rate, the date, altitude and the watch battery" width="800" height="800">
+          <img src="../assets/w-goalrings.jpg?v=2" alt="Goal Rings on a Garmin fenix: four coloured rings for steps, calories, Intensity Minutes and Body Battery over the time, with the Goal Rings name below" width="800" height="800">
         </div>
       </div>
     </section>
-
-    <!-- Stats strip -->
-    <div class="trust-strip section" style="margin-top: 0; margin-bottom: 96px;">
-      <div>
-        <strong>4 rings</strong>
-        <span>Your goals, your choice</span>
-      </div>
-      <div>
-        <strong>105</strong>
-        <span>Garmin watches</span>
-      </div>
-      <div id="stat-price-intl">
-        <strong>$4.99</strong>
-        <span>+ tax, one-time</span>
-      </div>
-      <div id="stat-price-inr">
-        <strong>199</strong>
-        <span>One-time purchase</span>
-      </div>
-      <div>
-        <strong>36 hours</strong>
-        <span>Free trial</span>
-      </div>
-    </div>
 
     <!-- Checkout -->
     <section class="section" id="unlock">
@@ -809,7 +795,7 @@
         </li>
         <li class="qg-step">
           <strong>Choose your rings</strong>
-          <span>Pick what the <cd-nt class="notranslate" translate="no" data-app-term="SettingRing1">Outer ring</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="SettingRing2">Second ring</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="SettingRing3">Third ring</cd-nt> and <cd-nt class="notranslate" translate="no" data-app-term="SettingRing4">Inner ring</cd-nt> track, and what <cd-nt class="notranslate" translate="no" data-app-term="SettingDataTop">Data above time</cd-nt> and <cd-nt class="notranslate" translate="no" data-app-term="SettingDataLeft">Left data</cd-nt> show, in Goal Rings' settings in the Connect IQ app or in the watch face's settings on the watch.</span>
+          <span>Pick what the <cd-nt class="notranslate" translate="no" data-app-term="SettingRing1">Outer ring</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="SettingRing2">Second ring</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="SettingRing3">Third ring</cd-nt> and <cd-nt class="notranslate" translate="no" data-app-term="SettingRing4">Inner ring</cd-nt> track, and what <cd-nt class="notranslate" translate="no" data-app-term="SettingDataTop">Data above time</cd-nt> and <cd-nt class="notranslate" translate="no" data-app-term="SettingDataLeft">Left data</cd-nt> show, and the theme under <cd-nt class="notranslate" translate="no" data-app-term="SettingTheme">Colours</cd-nt>, in Goal Rings' settings in the Connect IQ app or in the watch face's settings on the watch.</span>
         </li>
         <li class="qg-step">
           <strong>Watch them fill</strong>
@@ -844,18 +830,23 @@
           <span>A big, clear time, with heart rate on one side and the date on the other.</span>
         </div>
         <div class="rp-feature">
-          <strong>One more stat</strong>
-          <span><cd-nt class="notranslate" translate="no" data-app-term="Field_altitude">Altitude</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Ring_body_battery">Body Battery</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Field_vo2">VO2 Max</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Ring_steps">Steps</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Field_heart">Heart Rate</cd-nt> or <cd-nt class="notranslate" translate="no" data-app-term="Ring_floors">Floors Climbed</cd-nt> above the time, and any of them in place of heart rate.</span>
+          <strong>Twelve colour themes</strong>
+          <span><cd-nt class="notranslate" translate="no" data-app-term="Theme_rainbow">Rainbow</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Theme_sunset">Sunset</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Theme_ocean">Ocean</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Theme_forest">Forest</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Theme_berry">Berry</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Theme_fire">Fire</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Theme_ice">Ice</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Theme_neon">Neon</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Theme_pastel">Pastel</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Theme_retro">Retro</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Theme_gold">Gold</cd-nt> or <cd-nt class="notranslate" translate="no" data-app-term="Theme_mono">Mono</cd-nt>. Every theme is tuned for both AMOLED and MIP screens.</span>
         </div>
         <div class="rp-feature">
-          <strong>Status on top</strong>
-          <span>Watch battery, phone connection and unread notifications along the top edge.</span>
+          <strong>More at a glance</strong>
+          <span>One more stat above the time (<cd-nt class="notranslate" translate="no" data-app-term="Field_altitude">Altitude</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Ring_body_battery">Body Battery</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Field_vo2">VO2 Max</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Ring_steps">Steps</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Field_heart">Heart Rate</cd-nt> or <cd-nt class="notranslate" translate="no" data-app-term="Ring_floors">Floors Climbed</cd-nt>), with watch battery, phone connection and notifications along the top.</span>
         </div>
         <div class="rp-feature">
           <strong>Kind to your screen</strong>
           <span>AMOLED watches get a dim always-on time and date that shift slightly every minute; MIP watches keep the full face on.</span>
         </div>
       </div>
+    </section>
+
+    <!-- Cover -->
+    <section class="section cover-band" aria-label="Goal Rings on the wrist">
+      <img src="../assets/goalrings-cover.jpg?v=2" alt="Goal Rings on a Garmin fenix beside its name and the line Watch your day fill up, with icons for the seven things a ring can track" width="1440" height="720" loading="lazy">
     </section>
 
     <!-- Privacy -->
