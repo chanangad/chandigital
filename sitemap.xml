@@ -210,4 +210,18 @@
     <priority>0.7</priority>
   </url>
 
+  <url>
+    <loc>https://chandigital.in/glucoseface/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://chandigital.in/glucoseface/faq/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+
 </urlset>
