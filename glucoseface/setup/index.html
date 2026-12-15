@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Set Up Beautiful Sugar: AAPS, xDrip+, Spike &amp; Nightscout on Garmin</title>
+  <meta name="description" content="Step-by-step setup for Beautiful Sugar, the Garmin glucose watch face: connect AAPS, xDrip+, Spike or Nightscout (Loop, Trio), test the connection and fix common problems.">
+  <meta name="author" content="Chan Digital">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="canonical" href="https://chandigital.in/glucoseface/setup/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Chan Digital">
+  <meta property="og:title" content="Set up Beautiful Sugar: AAPS, xDrip+, Spike or Nightscout on your Garmin">
+  <meta property="og:description" content="Step-by-step setup for Beautiful Sugar, the Garmin glucose watch face: connect AAPS, xDrip+, Spike or Nightscout (Loop, Trio), test the connection and fix common problems.">
+  <meta property="og:url" content="https://chandigital.in/glucoseface/setup/">
+  <meta property="og:image" content="https://chandigital.in/assets/glucoseface-cover.jpg?v=9f0b4aad">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://chandigital.in/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Beautiful Sugar",
+      "item": "https://chandigital.in/glucoseface/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Setup guide",
+      "item": "https://chandigital.in/glucoseface/setup/"
+    }
+  ]
+}
+  </script>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "Set up Beautiful Sugar with AAPS, xDrip+, Spike or Nightscout",
+  "description": "Step-by-step setup for Beautiful Sugar, the Garmin glucose watch face: connect AAPS, xDrip+, Spike or Nightscout (Loop, Trio), test the connection and fix common problems.",
+  "totalTime": "PT10M",
+  "tool": [
+    {
+      "@type": "HowToTool",
+      "name": "A Garmin watch that Beautiful Sugar supports"
+    },
+    {
+      "@type": "HowToTool",
+      "name": "The Connect IQ app on your phone"
+    },
+    {
+      "@type": "HowToTool",
+      "name": "AAPS, xDrip+, Spike or a Nightscout site"
+    }
+  ],
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "name": "Install Beautiful Sugar on your watch",
+      "text": "In the Connect IQ app on your phone, search for Beautiful Sugar, install it, and choose it as your watch face.",
+      "url": "https://chandigital.in/glucoseface/setup/#step-1"
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "name": "Set up your phone app",
+      "text": "AAPS: turn on the Garmin plugin and its local HTTP server. xDrip+: turn on xDrip Web Service. Spike: turn on the internal HTTP server. Nightscout: have your site's address ready, with a read token if it needs one.",
+      "url": "https://chandigital.in/glucoseface/setup/#step-2"
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "name": "Choose the data source",
+      "text": "In Beautiful Sugar's settings in the Connect IQ app, set Data source to your app and, for Nightscout, enter your site's address. Set your units and limits, then save.",
+      "url": "https://chandigital.in/glucoseface/setup/#step-3"
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "name": "Check your watch",
+      "text": "Keep your phone nearby with Garmin Connect running. The first reading arrives within about 5 minutes.",
+      "url": "https://chandigital.in/glucoseface/setup/#step-4"
+    }
+  ]
+}
+  </script>
+  <link rel="icon" href="../../assets/cd-circle-v2.ico?v=2" sizes="32x32">
+  <link rel="icon" href="../../assets/cd-circle-v2.svg" type="image/svg+xml">
+  <link rel="icon" type="image/png" sizes="192x192" href="../../assets/cd-circle-v2-192.png?v=2">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/cd-circle-v2-32.png?v=2">
+  <link rel="icon" type="image/png" sizes="16x16" href="../../assets/cd-circle-v2-16.png?v=2">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/cd-mark-180.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../styles.css?v=51bfd631">
+  <style>
+    .faq-list { width: min(720px, calc(100% - 40px)); margin: 0 auto 96px; }
+    .faq-item {
+      border-bottom: 1px solid var(--line);
+      padding: 28px 0;
+    }
+    .faq-item:first-child { border-top: 1px solid var(--line); }
+    .faq-q {
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      margin: 0 0 10px;
+    }
+    .faq-a {
+      font-size: 0.95rem;
+      color: var(--muted);
+      line-height: 1.65;
+      margin: 0;
+    }
+    .faq-a a { font-weight: 700; text-decoration: underline; }
+    .faq-a code {
+      font-family: ui-monospace, "SF Mono", "Cascadia Code", Menlo, monospace;
+      font-size: 0.88em;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      padding: 1px 5px;
+    }
+  
+    /* Answers that carry a list use a div; scope so plain <p class="faq-a"> answers are untouched */
+    .faq-a p { margin: 0 0 8px; }
+    .faq-a p:last-child { margin-bottom: 0; }
+    .faq-a ul { margin: 0 0 10px; padding-left: 20px; }
+    .faq-a li { margin: 4px 0; }
+
+    .guide { width: min(720px, calc(100% - 40px)); margin: 0 auto 96px; }
+    .guide h2 { font-size: 1.35rem; letter-spacing: -0.02em; margin: 48px 0 12px; }
+    .guide h3 { font-size: 1.05rem; letter-spacing: -0.01em; margin: 28px 0 8px; }
+    .guide p, .guide li { color: var(--muted); line-height: 1.65; font-size: 0.97rem; }
+    .guide ol, .guide ul { padding-left: 22px; }
+    .guide li { margin: 6px 0; }
+    .guide a { font-weight: 700; text-decoration: underline; }
+    .guide code {
+      font-family: ui-monospace, "SF Mono", "Cascadia Code", Menlo, monospace;
+      font-size: 0.86em; background: var(--surface); border: 1px solid var(--line);
+      border-radius: 4px; padding: 1px 5px; overflow-wrap: anywhere;
+    }
+    .guide .test { border-left: 3px solid var(--line); padding: 4px 0 4px 14px; margin: 12px 0; }
+    .guide .toc { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 12px 0; }
+    .guide .toc a { font-weight: 600; text-decoration: none; }
+    .guide .note { font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <button class="nav-toggle" id="nav-toggle" type="button"
+            aria-expanded="false" aria-controls="nav-drawer" aria-label="Open menu">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
+    </button>
+    <a class="brand" href="../../" aria-label="Chan Digital home">
+      <img class="brand-logo" src="../../assets/cd-mark.svg" alt="" width="36" height="36">
+      <span>Chan Digital</span>
+    </a>
+    <nav class="site-nav" aria-label="Page navigation">
+      <a href="../">Beautiful Sugar</a>
+      <a href="../faq/">FAQ</a>
+      <a href="../#unlock">Unlock</a>
+      <div class="lang-picker" data-lang-picker></div>
+    </nav>
+  </header>
+
+    <nav class="nav-drawer" id="nav-drawer" hidden aria-label="Menu">
+      <a href="../../">Chan Digital</a>
+      <a href="../">Beautiful Sugar</a>
+      <a href="../faq/">FAQ</a>
+      <a href="../#unlock">Unlock</a>
+    </nav>
+
+  <main>
+
+    <section class="hero section" style="min-height: unset; padding: 48px 0;">
+      <div class="hero-copy" style="max-width: 640px;">
+        <p class="eyebrow">Setup guide</p>
+        <h1>Set up Beautiful Sugar</h1>
+        <p class="hero-lede">Connect <cd-nt class="notranslate" translate="no" data-app-term="Source_aaps">AAPS</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Source_xdrip">xDrip+</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Source_spike">Spike</cd-nt> or <cd-nt class="notranslate" translate="no" data-app-term="Source_nightscout">Nightscout</cd-nt> to Beautiful Sugar on your Garmin watch. It takes about 5 to 10 minutes, and <cd-nt class="notranslate" translate="no" data-app-term="Source_aaps">AAPS</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Source_xdrip">xDrip+</cd-nt> and <cd-nt class="notranslate" translate="no" data-app-term="Source_spike">Spike</cd-nt> work without internet: the readings go from your phone to your watch over Bluetooth.</p>
+      </div>
+    </section>
+
+    <div class="guide">
+      <p class="toc">
+        <a href="#step-1">1. Install on your watch</a> &nbsp;·&nbsp; <a href="#step-2">2. Set up your phone app</a> &nbsp;·&nbsp;
+        <a href="#step-3">3. Choose the data source</a> &nbsp;·&nbsp; <a href="#step-4">4. Check your watch</a> &nbsp;·&nbsp; <a href="#help">Troubleshooting</a>
+      </p>
+
+      <h2 id="step-1">1. Install Beautiful Sugar on your watch</h2>
+      <ol>
+        <li>Open the Connect IQ app on your phone, with your watch paired and Bluetooth on.</li>
+        <li>Search for Beautiful Sugar and install it. It reaches your watch within a few minutes.</li>
+        <li>Choose it as your watch face: on the watch, hold the button that opens the watch face list, or pick it in the Connect IQ app.</li>
+      </ol>
+      <p>Everything is on for the first 24 hours, free. After that you unlock it once; see <a href="../#unlock">Unlock</a>.</p>
+
+      <h2 id="step-2">2. Set up your phone app</h2>
+      <p>Beautiful Sugar reads the app that already has your glucose. Set up the one you use; the others can be skipped.</p>
+
+      <h3 id="aaps">AAPS (Android)</h3>
+      <ol>
+        <li>In AAPS, open Config Builder, then Synchronization, and turn on the Garmin plugin.</li>
+        <li>In the plugin's settings, turn on its local HTTP server. It answers on port 28891.</li>
+      </ol>
+      <p class="test">Test it: open <code>http://127.0.0.1:28891/sgv.json?count=12&amp;brief_mode=true</code> in your phone's browser. A list of readings means AAPS is ready.</p>
+      <p>AAPS also shares <cd-nt class="notranslate" translate="no" data-app-term="Field_iob">Insulin on Board</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Field_cob">Carbs on Board</cd-nt> and <cd-nt class="notranslate" translate="no" data-app-term="Field_tbr">Basal Rate</cd-nt>.</p>
+
+      <h3 id="xdrip">xDrip+ (Android)</h3>
+      <ol>
+        <li>In xDrip+, open Settings, then Inter-app settings.</li>
+        <li>Turn on xDrip Web Service, and leave its secret blank. It answers on port 17580.</li>
+      </ol>
+      <p class="test">Test it: open <code>http://127.0.0.1:17580/sgv.json?count=12</code> in your phone's browser.</p>
+      <p>xDrip+ shares glucose only, so <cd-nt class="notranslate" translate="no" data-app-term="Field_iob">Insulin on Board</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Field_cob">Carbs on Board</cd-nt> and <cd-nt class="notranslate" translate="no" data-app-term="Field_tbr">Basal Rate</cd-nt> stay blank with it: put other data in those spots.</p>
+
+      <h3 id="spike">Spike (iPhone)</h3>
+      <ol>
+        <li>In Spike, open Settings, then Integration, and turn on Internal HTTP Server. It answers on port 1979.</li>
+        <li>In the iPhone's Settings, keep Background App Refresh on for Spike, so the server keeps running.</li>
+      </ol>
+      <p class="test">Test it: open <code>http://127.0.0.1:1979/sgv.json?count=5</code> in Safari.</p>
+      <p>Spike also shares <cd-nt class="notranslate" translate="no" data-app-term="Field_iob">Insulin on Board</cd-nt> and <cd-nt class="notranslate" translate="no" data-app-term="Field_cob">Carbs on Board</cd-nt>.</p>
+
+      <h3 id="nightscout">Nightscout (Loop, Trio and other systems)</h3>
+      <p>Use this if your loop or CGM app uploads to your own Nightscout site, as Loop, Trio and iAPS on iPhone can. Your phone needs internet to reach the site.</p>
+      <ol>
+        <li>If anyone can read your site, you only need its address, for example <code>https://my-site.example.com</code>.</li>
+        <li>If your site asks for a login to read, make a read token: open your site's Admin Tools (the lock icon, or <code>/admin/</code> after your address), sign in with your API secret, add a new subject named beautifulsugar with the role readable, save, and copy the token that appears.</li>
+        <li>You will enter the address with the token on the end: <code>https://my-site.example.com?token=beautifulsugar-abc123</code>. The full <code>/api/v1/entries/sgv.json</code> address works too.</li>
+      </ol>
+      <p class="test">Test it: open <code>https://my-site.example.com/api/v1/entries/sgv.json?count=5</code> in your phone's browser, adding <code>&amp;token=...</code> if your site needs one.</p>
+      <p><cd-nt class="notranslate" translate="no" data-app-term="Field_iob">Insulin on Board</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Field_cob">Carbs on Board</cd-nt> and <cd-nt class="notranslate" translate="no" data-app-term="Field_tbr">Basal Rate</cd-nt> appear when your loop uploads them to the site.</p>
+
+      <h2 id="step-3">3. Choose the data source</h2>
+      <ol>
+        <li>In the Connect IQ app on your phone, open Beautiful Sugar's settings. (They are also on the watch, in the watch face's settings.)</li>
+        <li>Set <cd-nt class="notranslate" translate="no" data-app-term="SettingSource">Data source</cd-nt> to <cd-nt class="notranslate" translate="no" data-app-term="Source_aaps">AAPS</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Source_xdrip">xDrip+</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Source_spike">Spike</cd-nt> or <cd-nt class="notranslate" translate="no" data-app-term="Source_nightscout">Nightscout</cd-nt>.</li>
+        <li>For <cd-nt class="notranslate" translate="no" data-app-term="Source_nightscout">Nightscout</cd-nt>, type your site's address in <cd-nt class="notranslate" translate="no" data-app-term="SettingNightscoutUrl">Nightscout site (add ?token=... if it needs one)</cd-nt>.</li>
+        <li>Set your units and limits: <cd-nt class="notranslate" translate="no" data-app-term="SettingUnits">Glucose units</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="SettingHigh">High above (mg/dL or mmol/L)</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="SettingLow">Low below (mg/dL or mmol/L)</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="SettingUrgentHigh">Urgent high above</cd-nt> and <cd-nt class="notranslate" translate="no" data-app-term="SettingUrgentLow">Urgent low below</cd-nt>.</li>
+        <li>Save. The settings reach the watch over Bluetooth within a minute or two.</li>
+      </ol>
+      <p class="note">If your app answers on a different address, type it in that app's address setting (blank means the usual one), or choose <cd-nt class="notranslate" translate="no" data-app-term="Source_custom">Custom URL</cd-nt> and enter it.</p>
+
+      <h2 id="step-4">4. Check your watch</h2>
+      <ol>
+        <li>Keep your phone nearby, with Bluetooth on and Garmin Connect running (in the background is fine).</li>
+        <li>Wait up to 5 minutes. Garmin lets a watch face fetch data about every 5 minutes, so the first reading can take that long.</li>
+        <li>You should see your glucose with its trend arrow and change, the graph, and your four spots.</li>
+      </ol>
+
+      <h2 id="help">Troubleshooting</h2>
+      <h3>"<cd-nt class="notranslate" translate="no" data-app-term="StatusWaiting">Waiting for data</cd-nt>"</h3>
+      <p>No reading has arrived yet. Give it 5 minutes after saving the settings, and check the phone is nearby with Garmin Connect running.</p>
+      <h3>"<cd-nt class="notranslate" translate="no" data-app-term="StatusNoPhone">Phone not connected</cd-nt>"</h3>
+      <p>The watch can't reach your phone. Turn Bluetooth on, open Garmin Connect, and bring the phone closer.</p>
+      <h3>"<cd-nt class="notranslate" translate="no" data-app-term="StatusNoData">No data</cd-nt> (404)" or another code</h3>
+      <p>The address answered with an error, usually because <cd-nt class="notranslate" translate="no" data-app-term="SettingSource">Data source</cd-nt> doesn't match the app that is running, or the app's server is off. Run the test address for your app in step 2; if it doesn't show readings, turn the server on again, then restart the app and Garmin Connect. For Nightscout, check the address and the token.</p>
+      <h3>Insulin, carbs or basal show --</h3>
+      <p>Your source isn't sharing them: xDrip+ never does, and Nightscout only does when your loop uploads them. They also blank out when the latest reading is old, so an out-of-date dose never looks current.</p>
+      <h3>The reading is a few minutes behind my CGM app</h3>
+      <p>That is expected: Garmin allows one fetch about every 5 minutes, and your sensor reports on its own schedule. Put <cd-nt class="notranslate" translate="no" data-app-term="Field_age">Reading Age</cd-nt> in a spot to see exactly how old the reading is. Once it is older than your setting, it turns grey and struck through.</p>
+
+      <p class="note">Beautiful Sugar is not a medical device and does not sound alarms. Keep your CGM app's alerts on, and check your CGM app or a meter before you treat. Not affiliated with <cd-nt class="notranslate" translate="no" data-app-term="Source_aaps">AAPS</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Source_xdrip">xDrip+</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Source_spike">Spike</cd-nt> or <cd-nt class="notranslate" translate="no" data-app-term="Source_nightscout">Nightscout</cd-nt>. Still stuck? Email <a href="mailto:contact@chandigital.in">contact@chandigital.in</a> and say which app and watch you use. More answers are in the <a href="../faq/">FAQ</a>.</p>
+    </div>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 Chan Digital. All rights reserved.</p>
+    <div class="footer-links">
+      <a href="../../">Chan Digital</a>
+      <a href="../privacy/">Privacy</a>
+      <a href="../../terms/">Terms</a>
+      <a href="../../refund/">Refund</a>
+    </div>
+    <p class="legal-note">Garmin and Connect IQ are trademarks of Garmin Ltd. Beautiful Sugar is an independent watch face not affiliated with or endorsed by Garmin, <cd-nt class="notranslate" translate="no" data-app-term="Source_aaps">AAPS</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Source_xdrip">xDrip+</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Source_spike">Spike</cd-nt> or <cd-nt class="notranslate" translate="no" data-app-term="Source_nightscout">Nightscout</cd-nt>. It is not a medical device and must not be used to make treatment decisions.</p>
+  </footer>
+
+  <script src="../i18n-terms.js?v=08f16730"></script>
+  <script src="../../assets/i18n.js?v=53891d20"></script>
+  <script>
+    // Mobile menu drawer. Desktop hides the button and drawer via CSS.
+    (function () {
+      var toggle = document.getElementById("nav-toggle");
+      var drawer = document.getElementById("nav-drawer");
+      if (!toggle || !drawer) { return; }
+
+      function setOpen(open) {
+        drawer.hidden = !open;
+        toggle.setAttribute("aria-expanded", open ? "true" : "false");
+        toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+      }
+
+      toggle.addEventListener("click", function (event) {
+        event.stopPropagation();
+        setOpen(drawer.hidden);
+      });
+
+      drawer.addEventListener("click", function (event) {
+        if (event.target.tagName === "A") { setOpen(false); }
+      });
+
+      document.addEventListener("click", function (event) {
+        if (drawer.hidden) { return; }
+        if (!drawer.contains(event.target) && !toggle.contains(event.target)) { setOpen(false); }
+      });
+
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" && !drawer.hidden) { setOpen(false); toggle.focus(); }
+      });
+
+      window.addEventListener("resize", function () {
+        if (window.innerWidth > 720 && !drawer.hidden) { setOpen(false); }
+      });
+    })();
+  </script>
+  <script>
+    // Email is always copied to the clipboard, never handed to a mail app,
+    // so the behaviour is identical everywhere it appears.
+    (function () {
+      var nodes = document.querySelectorAll(".copy-email-btn");
+      if (!nodes.length) { return; }
+      nodes.forEach(function (btn) {
+        var resetTimer = null;
+        btn.addEventListener("click", function () {
+          var email = btn.getAttribute("data-email");
+          var label = btn.getAttribute("data-label") || btn.textContent;
+          var show = function (text) {
+            clearTimeout(resetTimer);
+            btn.textContent = text;
+            resetTimer = setTimeout(function () { btn.textContent = label; }, 1800);
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(email).then(
+              function () { show("Copied " + email); },
+              function () { show("Copy failed - " + email); }
+            );
+          } else {
+            var temp = document.createElement("textarea");
+            temp.value = email;
+            temp.setAttribute("readonly", "");
+            temp.style.position = "absolute";
+            temp.style.left = "-9999px";
+            document.body.appendChild(temp);
+            temp.select();
+            try { document.execCommand("copy"); show("Copied " + email); }
+            catch (e) { show("Copy failed - " + email); }
+            document.body.removeChild(temp);
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
