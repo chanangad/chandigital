@@ -1,0 +1,1237 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Glucose Face | CGM Glucose Watch Face for Garmin: AAPS, xDrip+, Nightscout</title>
+  <meta name="description" content="Glucose Face is a Garmin watch face for people with type 1 diabetes: your CGM glucose with its trend arrow, change and a glucose graph, plus insulin on board, carbs on board and basal rate from AAPS, xDrip+, Spike or Nightscout, around a big, clear time. Your own high, low and urgent limits in mg/dL or mmol/L, seven colour themes and eight time fonts. Free for 36 hours, then a one-time unlock - no subscription.">
+  <meta name="keywords" content="Garmin glucose watch face, CGM watch face Garmin, AAPS Garmin watch face, xDrip Garmin watch face, Nightscout Garmin watch face, type 1 diabetes watch face, T1D Garmin, Loop Garmin watch face, blood sugar watch face, Connect IQ watch face">
+  <meta name="author" content="Chan Digital">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="canonical" href="https://chandigital.in/glucoseface/">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://chandigital.in/"},
+      {"@type": "ListItem", "position": 2, "name": "Glucose Face", "item": "https://chandigital.in/glucoseface/"}
+    ]
+  }
+  </script>
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Chan Digital">
+  <meta property="og:title" content="Glucose Face: a CGM glucose watch face for Garmin">
+  <meta property="og:description" content="Your glucose, trend and graph, with insulin, carbs and basal from AAPS, xDrip+, Spike or Nightscout, around a big, clear time. Free for 36 hours, one-time unlock.">
+  <meta property="og:url" content="https://chandigital.in/glucoseface/">
+  <meta property="og:image" content="https://chandigital.in/assets/glucoseface-cover.jpg">
+  <meta property="og:image:width" content="1440">
+  <meta property="og:image:height" content="720">
+  <meta property="og:image:alt" content="Glucose Face on a Garmin fenix beside its name, the line Your glucose, at a glance, and AAPS, xDrip+, Spike and Nightscout">
+  <meta property="og:locale" content="en_US">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Glucose Face: a CGM glucose watch face for Garmin">
+  <meta name="twitter:description" content="Your glucose, trend and graph, with insulin, carbs and basal from AAPS, xDrip+, Spike or Nightscout, around a big, clear time. Free for 36 hours, one-time unlock.">
+  <meta name="twitter:image" content="https://chandigital.in/assets/glucoseface-cover.jpg">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Glucose Face",
+  "alternateName": "Glucose Face Watch Face",
+  "description": "Watch face for Garmin smartwatches that shows CGM glucose from AAPS, xDrip+, Spike or Nightscout: the reading with its trend arrow and change, a glucose graph coloured by range, and four data spots for Basal Rate, Insulin on Board, Carbs on Board, Reading Age, Heart Rate, Steps, Body Battery, Altitude, Floors Climbed or VO2 Max, around a big time with the date and watch battery.",
+  "url": "https://chandigital.in/glucoseface/",
+  "applicationCategory": "HealthApplication",
+  "applicationSubCategory": "Watch face",
+  "operatingSystem": "Garmin Connect IQ",
+  "offers": [
+    {
+      "@type": "Offer",
+      "price": "4.99",
+      "priceCurrency": "USD",
+      "availability": "https://schema.org/InStock"
+    },
+    {
+      "@type": "Offer",
+      "price": "199",
+      "priceCurrency": "INR",
+      "availability": "https://schema.org/InStock",
+      "areaServed": "IN"
+    }
+  ],
+  "author": {
+    "@type": "Organization",
+    "name": "Chan Digital",
+    "url": "https://chandigital.in"
+  },
+  "screenshot": "https://chandigital.in/assets/glucoseface-cover.jpg",
+  "image": "https://chandigital.in/assets/w-glucoseface.jpg",
+  "featureList": [
+    "Glucose from AAPS, xDrip+, Spike or Nightscout, with its trend arrow and change since the last reading",
+    "A 2-hour or 1-hour glucose graph, coloured by range, with dashed lines at your limits",
+    "Your own high, low, urgent high and urgent low limits, in mg/dL or mmol/L",
+    "Urgent readings on a solid red or amber block",
+    "Old readings turn grey and struck through, with their age, after 10, 15, 20 or 30 minutes",
+    "Four data spots, each your choice: Basal Rate, Insulin on Board, Carbs on Board, Reading Age, Heart Rate, Steps, Body Battery, Altitude, Floors Climbed or VO2 Max",
+    "Seven colour themes: Blue, Aqua, Mint, Lime, Violet, Indigo and Mono, each tuned for AMOLED and MIP screens",
+    "Glucose colours: Theme + alerts, Traffic light or Theme only; minutes in white, the theme colour or following your glucose",
+    "Eight time fonts: Classic, Bold, Easy read, Rounded, Condensed, Tech, Slab and Mono",
+    "Dim always-on time, date and glucose on AMOLED watches; MIP watches keep the full face on",
+    "67 round Garmin watches"
+  ]
+}
+</script>
+
+  <link rel="icon" href="../assets/cd-circle-v2.ico?v=2" sizes="32x32">
+  <link rel="icon" href="../assets/cd-circle-v2.svg" type="image/svg+xml">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/cd-circle-v2-32.png?v=2">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/cd-mark-180.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css?v=51bfd631">
+
+  <script>
+    // Geo decision before the body paints. Both regions' payment groups live in
+    // the markup, so deciding in JS after load leaves a window where both are
+    // on screen. CSS gates them off this attribute instead.
+    (function () {
+      var geo = "intl";
+      try {
+        var tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+        if (tz === "Asia/Kolkata" || tz === "Asia/Calcutta") { geo = "india"; }
+        else if (tz === "Asia/Shanghai" || tz === "Asia/Urumqi"
+              || tz === "Asia/Chongqing" || tz === "Asia/Harbin"
+              || tz === "Asia/Hong_Kong" || tz === "Asia/Macau") { geo = "china"; }
+      } catch (e) {}
+      document.documentElement.setAttribute("data-geo", geo);
+    })();
+  </script>
+  <style>
+
+    /* Region gating, keyed off the data-geo attribute set in <head>. Prices are
+       gated here too: leaving them to JS meant the wrong currency could show
+       until the script ran, which is worse than a late button. */
+    #intl-pay-group, #india-pay-group, #unlock-state-row,
+    #price-intl, #price-inr { display: none; }
+    [data-geo="india"] #price-inr,
+    [data-geo="intl"]  #price-intl,
+    [data-geo="china"] #price-intl { display: block; }
+    [data-geo="india"] #india-pay-group,
+    [data-geo="india"] #unlock-state-row,
+    [data-geo="intl"]  #intl-pay-group,
+    [data-geo="china"] #intl-pay-group { display: block; }
+
+    /* Mainland-China payment note. WeChat Pay is available but invisible until
+       the Dodo checkout page, so from here it looks card-only and buyers with
+       no foreign card give up. Bilingual because the language picker runs on
+       Google Translate, which is blocked in China. */
+    .china-note { display: none; }
+    [data-geo="china"] .china-note {
+      display: grid;
+      gap: 8px;
+      margin-top: 14px;
+      padding: 14px 16px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+    }
+    .china-note p { margin: 0; font-size: 14px; line-height: 1.6; color: var(--muted); }
+    .china-note__zh { color: var(--ink); }
+    /* Override the full-viewport-height hero from chandigital's shared CSS */
+    .hero {
+      min-height: unset;
+      padding: 48px 0 48px;
+    }
+    .hero-visual {
+      max-width: 380px;
+      width: 100%;
+    }
+
+    .hero-visual .preview {
+      aspect-ratio: 1 / 1;
+      width: 100%;
+      overflow: visible;
+    }
+
+    /* The 2:1 banner above Privacy, across the content width. */
+    .cover-band img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 2 / 1;
+      border-radius: var(--radius-md);
+    }
+
+    .hero-visual .preview img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: var(--radius-md);
+      display: block;
+    } 
+    /* Page additions (shared with QRGANISER) - unlock form, feature grid, set-up steps */
+    .rp-features {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      background: var(--line);
+      margin-bottom: 96px;
+    }
+    .rp-feature {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 28px 28px 30px;
+      background: var(--paper);
+    }
+    .rp-feature strong {
+      font-size: 0.98rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    .rp-feature span {
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    /* Unlock panel */
+    .rp-unlock {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      align-items: start;
+      margin-bottom: 96px;
+    }
+    .rp-unlock-card {
+      padding: 32px;
+      border: 1.5px solid var(--ink);
+      border-radius: var(--radius-md);
+      background: var(--paper);
+      box-shadow: var(--shadow);
+    }
+    .rp-unlock-card h3 {
+      margin-bottom: 6px;
+    }
+    .rp-unlock-card .eyebrow {
+      margin-bottom: 16px;
+    }
+    .rp-panel { display: none; }
+    .rp-panel--active { display: block; }
+    .rp-field {
+      margin-bottom: 16px;
+    }
+    .rp-field label {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .rp-prefix-wrap {
+      display: flex;
+      align-items: center;
+      border: 1.5px solid var(--line);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      transition: border-color 150ms;
+    }
+    .rp-prefix-wrap:focus-within {
+      border-color: var(--ink);
+    }
+    .rp-prefix {
+      padding: 0 10px;
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 700;
+      border-right: 1.5px solid var(--line);
+      line-height: 44px;
+      user-select: none;
+    }
+    .rp-field input {
+      flex: 1;
+      min-width: 0;
+      height: 44px;
+      padding: 0 12px;
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--ink);
+      outline: none;
+    }
+    .rp-field input:not(.rp-prefix-wrap input) {
+      height: 44px;
+      padding: 0 12px;
+      border: 1.5px solid var(--line);
+      border-radius: var(--radius-sm);
+      width: 100%;
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--ink);
+      transition: border-color 150ms;
+    }
+    .rp-field input:not(.rp-prefix-wrap input):focus {
+      border-color: var(--ink);
+      outline: none;
+    }
+    .rp-field-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .rp-pay-group {
+      margin-top: 20px;
+    }
+    .rp-pay-label {
+      margin: 0 0 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .rp-pay-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .rp-pay-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 46px;
+      border: 1.5px solid var(--line);
+      border-radius: var(--radius-pill);
+      background: var(--paper);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: border-color 150ms, background 150ms, transform 150ms, box-shadow 150ms;
+    }
+    .rp-pay-btn:hover {
+      border-color: var(--ink);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+    }
+    .rp-pay-btn--primary {
+      border-color: var(--ink);
+      background: var(--ink);
+      color: var(--paper);
+    }
+    .rp-pay-btn--primary:hover {
+      box-shadow: 0 8px 24px rgba(0,0,0,0.18);
+    }
+    .rp-status {
+      margin-top: 12px;
+      font-size: 0.88rem;
+      color: var(--muted);
+      min-height: 20px;
+    }
+    .rp-status--warn { color: #c0392b; }
+    .rp-status--ok   { color: #1a7a3c; }
+    .rp-guarantee {
+      display: flex;
+      gap: 10px;
+      margin-top: 16px;
+      padding: 14px 16px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      font-size: 0.84rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .rp-guarantee a { font-weight: 700; text-decoration: underline; }
+
+    .rp-field select {
+      width: 100%;
+      height: 44px;
+      padding: 0 36px 0 12px;
+      border: 1.5px solid var(--line);
+      border-radius: var(--radius-sm);
+      background-color: var(--paper);
+      background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%235c5c5c' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--ink);
+      appearance: none;
+      -webkit-appearance: none;
+      cursor: pointer;
+      transition: border-color 150ms;
+    }
+    .rp-field select:focus {
+      border-color: var(--ink);
+      outline: none;
+    }
+    /* Grey until a real state is chosen, matching input placeholder colour. */
+    .rp-field select.is-placeholder {
+      color: var(--muted);
+    }
+    .rp-field-hint {
+      margin: 6px 0 0;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    /* Pricing info card */
+    .rp-price-card {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      padding: 32px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      background: var(--surface);
+    }
+    .rp-price-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+    .rp-price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+    }
+    .rp-price-amount {
+      font-size: 2.4rem;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      color: var(--ink);
+      line-height: 1;
+    }
+    /* A quiet chip beside the amount, in this site's own label vocabulary:
+       eyebrow typography (muted, 700, wide tracking, uppercase) on a soft
+       neutral fill, like the page's other chips - not the thin outlined pill
+       the Roxzone site uses. */
+    .rp-price-tax {
+      display: inline-block;
+      margin-left: 10px;
+      vertical-align: 0.5em;
+      padding: 5px 10px;
+      border-radius: var(--radius-pill);
+      background: rgba(0, 0, 0, 0.05);
+      color: var(--muted);
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      line-height: 1;
+      text-transform: uppercase;
+    }
+    .rp-price-region {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .rp-cta-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* "More from Chan Digital" as a horizontal rail. Overrides the grid in the
+       shared stylesheet (which the four sibling product pages still use), so
+       the row scrolls instead of wrapping as the app count grows. Snap points
+       land each card at the left edge; the arrows scroll by exactly one card. */
+    .rp-siblings-rail { position: relative; }
+    .rp-siblings {
+      display: flex;
+      grid-template-columns: none;
+      gap: 20px;
+      overflow-x: auto;
+      scroll-snap-type: x proximity;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+      scroll-padding-left: 2px;
+      /* Room for the card's lift-on-hover shadow, which an overflow container
+         would otherwise clip. */
+      padding: 2px 2px 14px;
+      scrollbar-width: thin;
+      scrollbar-color: var(--line) transparent;
+    }
+    .rp-siblings::-webkit-scrollbar { height: 6px; }
+    .rp-siblings::-webkit-scrollbar-track { background: transparent; }
+    .rp-siblings::-webkit-scrollbar-thumb {
+      background: var(--line);
+      border-radius: var(--radius-pill);
+    }
+    .rp-siblings:hover::-webkit-scrollbar-thumb { background: var(--muted); }
+    .rp-siblings > .rp-sibling {
+      flex: 0 0 clamp(220px, 30%, 280px);
+      scroll-snap-align: start;
+    }
+    .rp-sibling-kicker {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .rp-rail-btn {
+      position: absolute;
+      top: calc(50% - 20px);
+      z-index: 2;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border: 1.5px solid var(--line);
+      border-radius: 50%;
+      background: var(--paper);
+      color: var(--ink);
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.10);
+      transition: border-color 150ms, transform 150ms, opacity 150ms;
+    }
+    .rp-rail-btn:hover { border-color: var(--ink); transform: scale(1.06); }
+    .rp-rail-btn[hidden] { display: none; }
+    .rp-rail-btn--prev { left: -20px; }
+    .rp-rail-btn--next { right: -20px; }
+    /* Pointer-coarse devices swipe; the arrows are for mouse users only. */
+    @media (hover: hover) and (pointer: fine) {
+      .rp-rail-btn { display: flex; }
+    }
+
+    @media (max-width: 980px) {
+      .rp-features { grid-template-columns: repeat(2, 1fr); }
+      .rp-unlock { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 720px) {
+      .rp-features { grid-template-columns: 1fr; margin-bottom: 64px; }
+      .rp-unlock { margin-bottom: 64px; }
+      .rp-field-row { grid-template-columns: 1fr; }
+      .rp-unlock-card { padding: 24px 20px; }
+    }
+
+
+    /* Left-aligned like every other section: the page has one content edge
+       and a centred block breaks it. */
+    .qg-note {
+      max-width: 720px;
+      margin: 0 0 20px;
+      color: var(--muted);
+      font-size: 1.05rem;
+      line-height: 1.75;
+    }
+    .qg-note:last-child { margin-bottom: 96px; }
+
+    /* "How adding works" - three numbered steps in the same hairline grid as
+       the feature list, so it reads as part of the page rather than a banner. */
+    .qg-steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      background: var(--line);
+      margin: 0 0 20px;
+      padding: 0;
+      list-style: none;
+      counter-reset: qg-step;
+    }
+    .qg-step {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 28px 28px 30px;
+      background: var(--paper);
+      counter-increment: qg-step;
+    }
+    .qg-step::before {
+      content: counter(qg-step);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      margin-bottom: 4px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: var(--paper);
+      font-size: 0.85rem;
+      font-weight: 800;
+    }
+    .qg-step strong {
+      font-size: 0.98rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    .qg-step span {
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .qg-steps-cta {
+      margin: 0 0 96px;
+    }
+    @media (max-width: 720px) {
+      .qg-steps { grid-template-columns: 1fr; }
+      .qg-steps-cta { margin-bottom: 64px; }
+      .qg-note:last-child { margin-bottom: 64px; }
+    }
+      /* Live claim-code check: a spinner while the server is asked, a green tick
+       when a watch has reported the typed code, a grey mark when none has. */
+    .rp-code-check { flex-shrink: 0; display: flex; align-items: center; padding: 0 12px 0 4px; color: #1a7a3c; pointer-events: none; }
+    .rp-code-check[hidden] { display: none; }
+    .rp-code-check--verify { color: var(--muted); }
+    .rp-code-spin { flex-shrink: 0; width: 16px; height: 16px; margin: 0 14px 0 4px; border-radius: 50%; border: 2px solid var(--line); border-top-color: var(--muted); animation: rp-claim-spin 0.8s linear infinite; }
+    .rp-code-spin[hidden] { display: none; }
+    @keyframes rp-claim-spin { to { transform: rotate(360deg); } }
+    @media (prefers-reduced-motion: reduce) { .rp-code-spin { animation: none; } }
+    #claim-code-note { margin: 6px 0 0; }
+    #claim-code-note:empty { display: none; }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <button class="nav-toggle" id="nav-toggle" type="button"
+            aria-expanded="false" aria-controls="nav-drawer" aria-label="Open menu">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
+    </button>
+    <a class="brand" href="../" aria-label="Chan Digital home">
+      <img class="brand-logo" src="../assets/cd-mark.svg" alt="" width="36" height="36">
+      <span>Chan Digital</span>
+    </a>
+    <nav class="site-nav" aria-label="Page navigation">
+      <a href="#features">Features</a>
+      <a href="#unlock">Unlock</a>
+      <a href="./faq/">FAQ</a>
+      <div class="lang-picker" data-lang-picker></div>
+    </nav>
+  </header>
+
+    <nav class="nav-drawer" id="nav-drawer" hidden aria-label="Menu">
+      <a href="../">Chan Digital</a>
+      <a href="#features">Features</a>
+      <a href="#unlock">Unlock</a>
+      <a href="./faq/">FAQ</a>
+    </nav>
+
+  <main id="top">
+
+    <!-- Hero -->
+    <section class="hero section">
+      <div class="hero-copy">
+        <p class="eyebrow">Watch face</p>
+        <h1>Glucose Face</h1>
+        <p class="hero-lede">
+          Your CGM glucose on your Garmin watch, with its trend, a graph, and your insulin, carbs and basal from <cd-nt class="notranslate" translate="no" data-app-term="Source_aaps">AAPS</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Source_xdrip">xDrip+</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Source_spike">Spike</cd-nt> or <cd-nt class="notranslate" translate="no" data-app-term="Source_nightscout">Nightscout</cd-nt>, around a big, clear time. Set your own limits in <cd-nt class="notranslate" translate="no" data-app-term="Unit_mgdl">mg/dL</cd-nt> or <cd-nt class="notranslate" translate="no" data-app-term="Unit_mmol">mmol/L</cd-nt>, and see at a glance when a reading is high, low or old.
+        </p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#unlock">Unlock full access</a>
+          <a class="button button-secondary" href="./faq/">FAQ</a>
+        </div>
+      </div>
+
+      <div class="hero-visual" style="grid-template-columns: minmax(0, 1fr); max-width: 380px; justify-self: center;">
+        <div class="preview">
+          <img src="../assets/w-glucoseface.jpg" alt="Glucose Face on a Garmin fenix: glucose 145 with its trend and graph, basal, heart rate, insulin and carbs around the time, with the Glucose Face name below" width="800" height="800">
+        </div>
+      </div>
+    </section>
+
+    <!-- Checkout -->
+    <section class="section" id="unlock">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">License</p>
+          <h2>One-time unlock</h2>
+        </div>
+      </div>
+
+      <div class="rp-unlock">
+
+        <div class="rp-unlock-card">
+          <p class="eyebrow">Checkout</p>
+          <h3>Unlock Glucose Face</h3>
+          <!-- Purchase panel -->
+          <div class="rp-panel rp-panel--active" id="panel-unlock" role="tabpanel" aria-labelledby="tab-unlock">
+            <form id="unlock-form">
+              <div class="rp-field">
+                <label for="claim-code-input">Claim code from watch</label>
+                <div class="rp-prefix-wrap">
+                  <span class="rp-prefix" aria-hidden="true">GF-</span>
+                  <input id="claim-code-input" name="claim-code" type="text" required placeholder="4839 2017 5264" autocomplete="off" spellcheck="false"
+                         inputmode="numeric" pattern="[0-9 \-]*">
+                  <span id="claim-code-spin" class="rp-code-spin" role="img" aria-label="Checking the code" hidden></span>
+                  <span id="claim-code-check" class="rp-code-check" role="img" aria-label="Watch found" hidden><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                  <span id="claim-code-warn" class="rp-code-check rp-code-check--verify" role="img" aria-label="Please verify this code" hidden><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="8.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="10" cy="6.4" r="1.2" fill="currentColor"/><path d="M10 9.2v5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span>
+                </div>
+                <p id="claim-code-note" class="rp-status" role="status" aria-live="polite"></p>
+              </div>
+              <div class="rp-field-row">
+                <div class="rp-field">
+                  <label for="unlock-name">Name</label>
+                  <input id="unlock-name" name="name" type="text" required placeholder="Jane Smith" autocomplete="name">
+                </div>
+                <div class="rp-field">
+                  <label for="unlock-email">Email</label>
+                  <input id="unlock-email" name="email" type="email" required placeholder="you@example.com">
+                </div>
+              </div>
+                          <div class="rp-field" id="unlock-state-row">
+                <label for="unlock-state">State</label>
+                <select id="unlock-state" name="state" class="is-placeholder">
+            <option value="">Select your state</option>
+            <option value="37">Andhra Pradesh</option>
+            <option value="35">Andaman and Nicobar Islands</option>
+            <option value="12">Arunachal Pradesh</option>
+            <option value="18">Assam</option>
+            <option value="10">Bihar</option>
+            <option value="04">Chandigarh</option>
+            <option value="22">Chhattisgarh</option>
+            <option value="26">Dadra and Nagar Haveli and Daman and Diu</option>
+            <option value="07">Delhi</option>
+            <option value="30">Goa</option>
+            <option value="24">Gujarat</option>
+            <option value="06">Haryana</option>
+            <option value="02">Himachal Pradesh</option>
+            <option value="01">Jammu and Kashmir</option>
+            <option value="20">Jharkhand</option>
+            <option value="29">Karnataka</option>
+            <option value="32">Kerala</option>
+            <option value="38">Ladakh</option>
+            <option value="31">Lakshadweep</option>
+            <option value="23">Madhya Pradesh</option>
+            <option value="27">Maharashtra</option>
+            <option value="14">Manipur</option>
+            <option value="17">Meghalaya</option>
+            <option value="15">Mizoram</option>
+            <option value="13">Nagaland</option>
+            <option value="21">Odisha</option>
+            <option value="34">Puducherry</option>
+            <option value="03">Punjab</option>
+            <option value="08">Rajasthan</option>
+            <option value="11">Sikkim</option>
+            <option value="33">Tamil Nadu</option>
+            <option value="36">Telangana</option>
+            <option value="16">Tripura</option>
+            <option value="09">Uttar Pradesh</option>
+            <option value="05">Uttarakhand</option>
+            <option value="19">West Bengal</option>
+            <option value="97">Other Territory</option>
+                </select>
+                <p class="rp-field-hint">Required for your GST invoice.</p>
+              </div>
+</form>
+
+            <div id="intl-pay-group" class="rp-pay-group">
+              <div class="rp-pay-buttons">
+                <button type="button" id="dodo-button" class="rp-pay-btn rp-pay-btn--primary">Card or Wallet</button>
+              </div>
+              <div class="china-note">
+                <p class="china-note__zh"><strong>中国用户：支持微信支付，无需国外信用卡。</strong>点击上方 “Card or Wallet”，在结算页面选择 <strong>WeChat</strong> 完成付款。请用 Safari 或 Chrome 打开，不要在微信内置浏览器中打开。</p>
+                <p class="china-note__en">WeChat Pay is supported, no foreign card needed. Tap “Card or Wallet” above, then choose <strong>WeChat</strong> on the checkout page. Open it in Safari or Chrome rather than WeChat's built-in browser.</p>
+              </div>
+            </div>
+
+            <div id="india-pay-group" class="rp-pay-group">
+              <div class="rp-pay-buttons">
+                <button type="button" id="razorpay-button" class="rp-pay-btn rp-pay-btn--primary">Pay with Razorpay</button>
+              </div>
+            </div>
+
+<p id="unlock-status" class="rp-status"></p>
+          </div>
+
+        </div>
+
+        <!-- Pricing info -->
+        <div class="rp-price-card">
+          <div>
+            <p class="eyebrow" style="margin-bottom:12px">Pricing</p>
+            <div id="price-intl" class="rp-price-row">
+              <span class="rp-price-amount"><span class="rp-price-num">$4.99</span> <span class="rp-price-tax">+ tax</span></span>
+            </div>
+            <div id="price-inr" class="rp-price-row">
+              <span class="rp-price-amount"><span class="rp-price-num">₹199</span></span>
+            </div>
+          </div>
+          <p>Every install starts with a free 36-hour trial with everything included - no code, no card. When it ends, the face keeps showing the time, with this page's address and your claim code, until you unlock. This one-time unlock brings your glucose, graph and data spots back for good. No subscription.</p>
+          <div class="rp-cta-group">
+            <a class="button button-secondary" href="./faq/">FAQ</a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="section" id="how-it-works">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">How it works</p>
+          <h2>Set it up once, then just glance</h2>
+        </div>
+      </div>
+
+      <ol class="qg-steps">
+        <li class="qg-step">
+          <strong>Put it on your watch</strong>
+          <span>Install Glucose Face from the Connect IQ store and choose it as your watch face. The first 36 hours are free, with everything on.</span>
+        </li>
+        <li class="qg-step">
+          <strong>Point it at your data</strong>
+          <span>In Glucose Face's settings in the Connect IQ app, pick your <cd-nt class="notranslate" translate="no" data-app-term="SettingSource">Data source</cd-nt>: <cd-nt class="notranslate" translate="no" data-app-term="Source_aaps">AAPS</cd-nt> (turn on its Garmin plugin and Local HTTP Server), <cd-nt class="notranslate" translate="no" data-app-term="Source_xdrip">xDrip+</cd-nt> (turn on xDrip Web Service under Inter-app settings), <cd-nt class="notranslate" translate="no" data-app-term="Source_spike">Spike</cd-nt>, or <cd-nt class="notranslate" translate="no" data-app-term="Source_nightscout">Nightscout</cd-nt> with your site's address.</span>
+        </li>
+        <li class="qg-step">
+          <strong>Set your limits</strong>
+          <span>Type <cd-nt class="notranslate" translate="no" data-app-term="SettingHigh">High above (mg/dL or mmol/L)</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="SettingLow">Low below (mg/dL or mmol/L)</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="SettingUrgentHigh">Urgent high above</cd-nt> and <cd-nt class="notranslate" translate="no" data-app-term="SettingUrgentLow">Urgent low below</cd-nt> in either unit, and choose what the four spots show. The face fetches a new reading every 5 minutes through your phone.</span>
+        </li>
+      </ol>
+      <p class="qg-note">
+        Glucose Face shows what your CGM app or Nightscout site already has; it doesn't connect to a sensor itself, and it doesn't sound alarms. It is not a medical device: check your CGM app or meter before you treat.
+      </p>
+    </section>
+
+    <!-- Features -->
+    <section class="section" id="features">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Features</p>
+          <h2>Everything you check, in one glance</h2>
+        </div>
+      </div>
+
+      <div class="rp-features">
+        <div class="rp-feature">
+          <strong>Glucose, trend and graph</strong>
+          <span>The reading with its trend arrow and change since the last one, over a 2-hour or 1-hour graph coloured by range, with dashed lines at your limits.</span>
+        </div>
+        <div class="rp-feature">
+          <strong>Your limits, your units</strong>
+          <span>High, low and urgent limits in <cd-nt class="notranslate" translate="no" data-app-term="Unit_mgdl">mg/dL</cd-nt> or <cd-nt class="notranslate" translate="no" data-app-term="Unit_mmol">mmol/L</cd-nt>. An urgent reading sits on a solid red or amber block, so it stands out.</span>
+        </div>
+        <div class="rp-feature">
+          <strong>Clear about old readings</strong>
+          <span>Once a reading is older than you choose (10 to 30 minutes), it turns grey and struck through, with its age beside it, so it never passes for a fresh one.</span>
+        </div>
+        <div class="rp-feature">
+          <strong>Loop data and more</strong>
+          <span>Four spots, each your choice: <cd-nt class="notranslate" translate="no" data-app-term="Field_tbr">Basal Rate</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Field_iob">Insulin on Board</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Field_cob">Carbs on Board</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Field_age">Reading Age</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Field_heart">Heart Rate</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Field_steps">Steps</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Field_body_battery">Body Battery</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Field_altitude">Altitude</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Field_floors">Floors Climbed</cd-nt> or <cd-nt class="notranslate" translate="no" data-app-term="Field_vo2">VO2 Max</cd-nt>.</span>
+        </div>
+        <div class="rp-feature">
+          <strong>Colours and fonts</strong>
+          <span>Seven themes (<cd-nt class="notranslate" translate="no" data-app-term="Theme_blue">Blue</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Theme_aqua">Aqua</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Theme_mint">Mint</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Theme_lime">Lime</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Theme_violet">Violet</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Theme_indigo">Indigo</cd-nt> and <cd-nt class="notranslate" translate="no" data-app-term="Theme_mono">Mono</cd-nt>), glucose in theme or traffic-light colours, minutes that can follow your glucose, and eight time fonts.</span>
+        </div>
+        <div class="rp-feature">
+          <strong>Kind to your screen</strong>
+          <span>AMOLED watches get a dim always-on time, date and glucose that shift slightly every minute; MIP watches keep the full face on.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cover -->
+    <section class="section cover-band" aria-label="Glucose Face on the wrist">
+      <img src="../assets/glucoseface-cover.jpg" alt="Glucose Face on a Garmin fenix beside its name, the line Your glucose, at a glance, and AAPS, xDrip+, Spike and Nightscout" width="1440" height="720" loading="lazy">
+    </section>
+
+    <!-- Privacy -->
+    <section class="section" id="privacy">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Privacy</p>
+          <h2>Your readings never reach us</h2>
+        </div>
+      </div>
+      <p class="qg-note">
+        There are no accounts. Glucose Face fetches your readings from your own phone app (<cd-nt class="notranslate" translate="no" data-app-term="Source_aaps">AAPS</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Source_xdrip">xDrip+</cd-nt> or <cd-nt class="notranslate" translate="no" data-app-term="Source_spike">Spike</cd-nt>) or your own Nightscout site, through Garmin Connect on your phone, and draws them on the watch. Chan Digital never sees them. The only thing Glucose Face sends to us is its claim code, to chandigital.in, to check whether it is unlocked. <a href="./privacy/">Privacy policy</a>.
+      </p>
+    </section>
+
+    <!-- Everything else Chan Digital makes -->
+    <section class="section" id="more-apps">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Apps &amp; watch faces</p>
+          <h2>Other apps from Chan Digital</h2>
+        </div>
+        <a class="text-link" href="../#products">See all apps</a>
+      </div>
+      <div class="rp-siblings-rail">
+        <button type="button" class="rp-rail-btn rp-rail-btn--prev" data-rail-prev aria-label="Scroll to previous apps" hidden>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+        </button>
+        <div class="rp-siblings" data-rail>
+        <a class="rp-sibling" href="../goalrings/">
+          <img src="../assets/w-goalrings.jpg?v=2" alt="Goal Rings on a Garmin fenix: four coloured rings over the time, with the Goal Rings name below"
+               width="800" height="800" loading="lazy" decoding="async">
+          <span class="rp-sibling-kicker">Watch face</span>
+          <strong>Goal Rings</strong>
+          <span>Four rings that fill toward your daily goals, in twelve colour themes.</span>
+        </a>
+        <a class="rp-sibling" href="../frolic/">
+          <img src="../assets/w-frolic.jpg?v=2" alt="Frolic watch face on a Garmin watch: a knight leaps toward a roast chicken"
+               width="800" height="800" loading="lazy" decoding="async">
+          <span class="rp-sibling-kicker">Watch face</span>
+          <strong>Frolic</strong>
+          <span>A pixel-art world that follows your day and your weather, with your hero and your treasure.</span>
+        </a>
+        <a class="rp-sibling" href="https://loopface.app/" target="_blank" rel="noreferrer">
+          <img src="../assets/w-loopface-garmin.jpg" alt="LoopFace on a Garmin watch"
+               width="760" height="760" loading="lazy" decoding="async">
+          <span class="rp-sibling-kicker">Watch face</span>
+          <strong>LoopFace</strong>
+          <span>Glanceable glucose for <cd-nt class="notranslate" translate="no" data-app-term="Source_xdrip">xDrip+</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Source_aaps">AAPS</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Source_spike">Spike</cd-nt> and <cd-nt class="notranslate" translate="no" data-app-term="Source_nightscout">Nightscout</cd-nt>.</span>
+        </a>
+        <a class="rp-sibling" href="../fasttime/">
+          <img src="../assets/w-fasttime.jpg" alt="FasTime app icon: a bowl under a rising sun"
+               width="800" height="800" loading="lazy" decoding="async">
+          <span class="rp-sibling-kicker">Widget</span>
+          <strong>FasTime</strong>
+          <span>Intermittent fasting: one press to start or end a fast, with goal alerts and streaks.</span>
+        </a>
+        <a class="rp-sibling" href="https://roxzone.app/" target="_blank" rel="noreferrer">
+          <img src="../assets/w-roxzone-garmin.jpg" alt="ROXZONE on a Garmin watch"
+               width="760" height="760" loading="lazy" decoding="async">
+          <span class="rp-sibling-kicker">Device app</span>
+          <strong>ROXZONE</strong>
+          <span>HYROX race mode, simulations, roxzone tracking and GPS pacing.</span>
+        </a>
+        <a class="rp-sibling" href="../padel/">
+          <img src="../assets/w-padel-go.jpg" alt="Padel Go on a Garmin watch"
+               width="760" height="760" loading="lazy" decoding="async">
+          <span class="rp-sibling-kicker">Device app</span>
+          <strong>Padel Go</strong>
+          <span>Padel scoring with Golden, Silver or Star Point, built for doubles.</span>
+        </a>
+        <a class="rp-sibling" href="../squash/">
+          <img src="../assets/w-squash-go.jpg" alt="Squash Go on a Garmin watch"
+               width="760" height="760" loading="lazy" decoding="async">
+          <span class="rp-sibling-kicker">Device app</span>
+          <strong>Squash Go</strong>
+          <span>PAR or English scoring, with the service box tracked every rally.</span>
+        </a>
+        </div>
+        <button type="button" class="rp-rail-btn rp-rail-btn--next" data-rail-next aria-label="Scroll to more apps" hidden>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- Contact band -->
+    <div class="contact-band section">
+      <div>
+        <p class="eyebrow">Support</p>
+        <h2>Questions or issues?</h2>
+      </div>
+      <button type="button" class="button button-dark copy-email-btn" data-email="contact@chandigital.in" data-label="Email Chan Digital">Email Chan Digital</button>
+    </div>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 Chan Digital. All rights reserved.</p>
+    <div class="footer-links">
+      <a href="../">Chan Digital</a>
+      <a href="../privacy/">Privacy</a>
+      <a href="../terms/">Terms</a>
+      <a href="../refund/">Refund</a>
+    </div>
+    <p class="legal-note">Garmin and Connect IQ are trademarks of Garmin Ltd. Glucose Face is an independent watch face not affiliated with or endorsed by Garmin, <cd-nt class="notranslate" translate="no" data-app-term="Source_aaps">AAPS</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Source_xdrip">xDrip+</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Source_spike">Spike</cd-nt> or <cd-nt class="notranslate" translate="no" data-app-term="Source_nightscout">Nightscout</cd-nt>. It is not a medical device and must not be used to make treatment decisions.</p>
+  </footer>
+
+  <script src="./app.js"></script>
+  <script src="./i18n-terms.js?v=dd69a4bc"></script>
+  <script src="../assets/i18n.js?v=53891d20"></script>
+  <script>
+    const unlockStatus = document.getElementById("unlock-status");
+    const claimCodeInput = document.getElementById("claim-code-input");
+    // The watch formats an integer, so the part after "GF-" is always
+    // digits, and every real code is exactly 12 of them.
+    function claimCodeDigits(value) {
+      var text = String(value == null ? "" : value).trim().toUpperCase();
+      // The field holds only the number - "GF-" is a fixed prefix drawn beside
+      // it - but buyers paste the whole code, so strip the prefix and the
+      // single separator after it. iOS smart punctuation rewrites that
+      // separator to an em dash and some paste it with none at all.
+      if (text.indexOf("GR") === 0) {
+        text = text.replace(/^GR/, "").replace(/^[^0-9]/, "");
+      }
+      return text.replace(/\D/g, "");
+    }
+
+    // Mirrors the watch, which shows the code grouped in fours ("4839 2017
+    // 5264"). The field displays the same grouping so the buyer can compare
+    // digit-for-digit; everything submitted or put in the URL stays unspaced.
+    function groupClaimDigits(digits) {
+      var out = "";
+      for (var i = 0; i < digits.length; i += 4) {
+        if (i > 0) { out += " "; }
+        out += digits.substring(i, i + 4);
+      }
+      return out;
+    }
+
+    const rawCode = query("code").trim().toUpperCase();
+    const initialClaimCode = claimCodeDigits(rawCode);
+
+    claimCodeInput.value = groupClaimDigits(initialClaimCode);
+
+    function setPanelStatus(node, message, kind) {
+      node.textContent = message;
+      node.className = "rp-status" + (kind ? " rp-status--" + kind : "");
+    }
+
+    function syncClaimCode(value) {
+      var suffix = claimCodeDigits(value);
+      var display = groupClaimDigits(suffix);
+      claimCodeInput.value = display;
+      const params = new URLSearchParams(window.location.search);
+      if (suffix) { params.set("code", "GF-" + suffix); } else { params.delete("code"); }
+      window.history.replaceState({}, "", window.location.pathname + "?" + params.toString());
+    }
+
+
+    claimCodeInput.addEventListener("input", function() { syncClaimCode(claimCodeInput.value); });
+
+    // Does a watch actually show this code? Watches report their code on
+    // every licence check, so a typed code that no watch has reported is
+    // almost always a wrong digit - buyers have paid for such codes and stayed
+    // locked until the licence was moved by hand. This only nudges: a watch
+    // with no phone connection is unknown too, so the pay buttons never wait
+    // for it.
+    var claimCodeNote = document.getElementById("claim-code-note");
+    var claimCodeCheck = document.getElementById("claim-code-check");
+    var claimCodeWarn = document.getElementById("claim-code-warn");
+    var claimCodeSpin = document.getElementById("claim-code-spin");
+    var claimCheckTimer = null;
+    var claimCheckSeq = 0;
+    function showClaimState(state) {
+      claimCodeSpin.hidden = state !== "spin";
+      claimCodeCheck.hidden = state !== "ok";
+      claimCodeWarn.hidden = state !== "warn";
+    }
+    function checkClaimCode(immediate) {
+      clearTimeout(claimCheckTimer);
+      showClaimState("none");
+      var suffix = claimCodeDigits(claimCodeInput.value);
+      if (suffix.replace("-", "").length < 12) { setPanelStatus(claimCodeNote, ""); return; }
+      setPanelStatus(claimCodeNote, "");
+      showClaimState("spin");
+      var seq = ++claimCheckSeq;
+      var run = async function() {
+        try {
+          var response = await fetch(`${API_BASE}/api/claim/check?code=` + encodeURIComponent("GF-" + suffix));
+          if (seq !== claimCheckSeq) { return; }
+          if (!response.ok) { showClaimState("none"); return; }
+          var data = await response.json();
+          if (seq !== claimCheckSeq) { return; } // the code changed meanwhile
+          if (data.paid) {
+            showClaimState("ok");
+            setPanelStatus(claimCodeNote, "This code is already unlocked. Keep your phone near the watch with Garmin Connect running, and Glucose Face unlocks within about 5 minutes.", "ok");
+          } else if (data.known) {
+            showClaimState("ok");
+            setPanelStatus(claimCodeNote, "");
+          } else {
+            showClaimState("warn");
+            setPanelStatus(claimCodeNote, "Please verify this code matches your watch.");
+          }
+        } catch (_) {
+          // A failed check must never stand between a buyer and the pay
+          // button: say nothing rather than something wrong.
+          if (seq === claimCheckSeq) { showClaimState("none"); setPanelStatus(claimCodeNote, ""); }
+        }
+      };
+      if (immediate) { run(); } else { claimCheckTimer = setTimeout(run, 600); }
+    }
+    claimCodeInput.addEventListener("input", function() { checkClaimCode(false); });
+    if (initialClaimCode) { checkClaimCode(true); }
+
+    async function beginCheckout(provider, currency) {
+      var rawSuffix = claimCodeInput.value.trim().toUpperCase();
+      var suffix = claimCodeDigits(rawSuffix);
+      var claimCode = suffix ? "GF-" + suffix : "";
+      var name = document.getElementById("unlock-name").value.trim();
+      var email = document.getElementById("unlock-email").value.trim();
+      if (!claimCode) { setPanelStatus(unlockStatus, "Enter the claim code shown on your watch.", "warn"); return; }
+      // Caught here rather than after payment: a code that is not all digits
+      // buys a licence no watch will ever ask about, so the buyer pays and
+      // stays locked. Letters are impossible - the watch formats an integer.
+      if (/\D/.test(rawSuffix.replace(/^GR[^0-9]?/, "").replace(/[\s-]/g, ""))) {
+        setPanelStatus(unlockStatus, "Claim codes are numbers only. Check the code on your watch and re-enter it.", "warn");
+        return;
+      }
+      // Every Glucose Face build writes exactly 12 digits, so anything shorter
+      // means digits were dropped.
+      if (suffix.length < 12) {
+        setPanelStatus(unlockStatus, "That code looks too short. Glucose Face codes are 12 digits - check your watch screen.", "warn");
+        return;
+      }
+      if (!name) { setPanelStatus(unlockStatus, "Enter your name first.", "warn"); return; }
+      if (!email) { setPanelStatus(unlockStatus, "Enter your email first.", "warn"); return; }
+      try {
+        if (provider === "paypal") {
+          setPanelStatus(unlockStatus, "Creating PayPal checkout…");
+          var data = await postJson("/api/paypal/create-order", {claimCode, email, name});
+          if (data && data.approveUrl) { window.location.href = data.approveUrl; return; }
+        } else if (provider === "dodo") {
+          setPanelStatus(unlockStatus, "Creating checkout…");
+          var data = await postJson("/api/dodo/create-checkout", {claimCode, email, name});
+          if (data && (data.checkoutUrl || data.paymentUrl)) { window.location.href = data.checkoutUrl || data.paymentUrl; return; }
+        } else {
+          setPanelStatus(unlockStatus, "Creating Razorpay checkout…");
+          // Place of supply decides CGST+SGST vs IGST on the GST invoice, so it
+          // is required for INR checkouts.
+          var stateCode = (document.getElementById("unlock-state") || {}).value || "";
+          if (!stateCode) {
+            setPanelStatus(unlockStatus, "Select your state - it is required on your GST invoice.", "warn");
+            return;
+          }
+          var data = await postJson("/api/razorpay/create-link", {claimCode, email, name, currency: currency || "INR", stateCode});
+          if (data && data.shortUrl) { window.location.href = data.shortUrl; return; }
+        }
+        setPanelStatus(unlockStatus, "Checkout link was not returned by the server.", "warn");
+      } catch (err) {
+        setPanelStatus(unlockStatus, err.message, "warn");
+      }
+    }
+
+    // Populate prices from the worker (single source of truth); hardcoded values
+    // remain as fallback if the fetch fails.
+    loadPricing();
+
+    // Geo-lock: India sees the INR price + Razorpay only; international sees the USD price + Dodo only
+    var isIndia = (function() {
+      try { var tz = Intl.DateTimeFormat().resolvedOptions().timeZone; return tz === "Asia/Kolkata" || tz === "Asia/Calcutta"; }
+      catch(e) { return false; }
+    })();
+    if (!isIndia) {
+    } else {
+      var stateSelect = document.getElementById("unlock-state");
+      if (stateSelect) {
+        stateSelect.addEventListener("change", function () {
+          stateSelect.classList.toggle("is-placeholder", !stateSelect.value);
+        });
+      }
+    }
+
+    document.getElementById("unlock-form").addEventListener("submit", async function(e) { e.preventDefault(); if (isIndia) { await beginCheckout("razorpay", "INR"); } else { await beginCheckout("dodo"); } });
+    document.getElementById("dodo-button").addEventListener("click", async function() { await beginCheckout("dodo"); });
+    document.getElementById("razorpay-button").addEventListener("click", async function() { await beginCheckout("razorpay", "INR"); });
+
+  </script>
+  <script>
+    // Arrows for the "More from Chan Digital" rail. The rail itself scrolls on
+    // its own (touch, trackpad, snap points); these only exist for mouse users,
+    // and each hides itself at the end it points to, so a rail that fits on
+    // screen shows no controls at all.
+    (function () {
+      var rail = document.querySelector("[data-rail]");
+      var prev = document.querySelector("[data-rail-prev]");
+      var next = document.querySelector("[data-rail-next]");
+      if (!rail || !prev || !next) { return; }
+
+      function step() {
+        var card = rail.querySelector(".rp-sibling");
+        if (!card) { return rail.clientWidth; }
+        // One card plus the flex gap, so a click lands the next card on the
+        // same snap point rather than halfway across it.
+        var gap = parseFloat(getComputedStyle(rail).columnGap) || 0;
+        return card.getBoundingClientRect().width + gap;
+      }
+
+      function sync() {
+        // 1px of slack: fractional widths mean scrollLeft rarely reaches the
+        // exact maximum, which would leave the arrow showing with nowhere left.
+        var max = rail.scrollWidth - rail.clientWidth;
+        prev.hidden = rail.scrollLeft <= 1;
+        next.hidden = rail.scrollLeft >= max - 1;
+      }
+
+      prev.addEventListener("click", function () { rail.scrollBy({left: -step(), behavior: "smooth"}); });
+      next.addEventListener("click", function () { rail.scrollBy({left: step(), behavior: "smooth"}); });
+      rail.addEventListener("scroll", sync, {passive: true});
+      window.addEventListener("resize", sync);
+      sync();
+    })();
+  </script>
+
+  <script>
+    // Mobile menu drawer. Desktop hides the button and drawer via CSS.
+    (function () {
+      var toggle = document.getElementById("nav-toggle");
+      var drawer = document.getElementById("nav-drawer");
+      if (!toggle || !drawer) { return; }
+
+      function setOpen(open) {
+        drawer.hidden = !open;
+        toggle.setAttribute("aria-expanded", open ? "true" : "false");
+        toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+      }
+
+      toggle.addEventListener("click", function (event) {
+        event.stopPropagation();
+        setOpen(drawer.hidden);
+      });
+
+      drawer.addEventListener("click", function (event) {
+        if (event.target.tagName === "A") { setOpen(false); }
+      });
+
+      document.addEventListener("click", function (event) {
+        if (drawer.hidden) { return; }
+        if (!drawer.contains(event.target) && !toggle.contains(event.target)) { setOpen(false); }
+      });
+
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" && !drawer.hidden) { setOpen(false); toggle.focus(); }
+      });
+
+      window.addEventListener("resize", function () {
+        if (window.innerWidth > 720 && !drawer.hidden) { setOpen(false); }
+      });
+    })();
+  </script>
+
+  <script>
+    // Copy the support address rather than opening a mail client: most people
+    // on a laptop have no mail app configured, and a dead mailto: link reads
+    // as a broken page.
+    (function () {
+      var buttons = document.querySelectorAll(".copy-email-btn");
+      if (!buttons.length) { return; }
+      buttons.forEach(function (btn) {
+        var resetTimer = null;
+        btn.addEventListener("click", function () {
+          var email = btn.getAttribute("data-email");
+          var originalLabel = btn.getAttribute("data-label");
+          var showResult = function (text) {
+            clearTimeout(resetTimer);
+            btn.textContent = text;
+            resetTimer = setTimeout(function () { btn.textContent = originalLabel; }, 1800);
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(email).then(function () {
+              showResult("Copied " + email);
+            }, function () { showResult(email); });
+          } else {
+            showResult(email);
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
