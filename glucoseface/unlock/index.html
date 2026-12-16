@@ -1,18 +1,19 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <title>Beautiful Sugar - Chan Digital</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- A redirect: stays noindex. -->
-  <meta name="robots" content="noindex, nofollow">
-  <title>Redirecting…</title>
-  <meta http-equiv="refresh" content="0; url=../?tab=unlock">
+  <meta name="robots" content="noindex, follow">
+  <link rel="canonical" href="https://chandigital.in/sugar/unlock/">
+  <!-- Beautiful Sugar's pages moved from /glucoseface/ (its first name) to
+       /sugar/. Watches on 1.0.0 show this address, and links and payment
+       returns may still use it, so it forwards, keeping any ?query (a claim
+       code, a payment reference) and #anchor. GitHub Pages has no redirects. -->
+  <meta http-equiv="refresh" content="0; url=/sugar/unlock/">
+  <script>location.replace('/sugar/unlock/' + location.search + location.hash);</script>
 </head>
-<body>
-  <script>
-    const params = new URLSearchParams(window.location.search);
-    params.set("tab", "unlock");
-    window.location.replace(`../?${params.toString()}`);
-  </script>
+<body style="background:#fff;color:#0a0a0a;font-family:system-ui,sans-serif;text-align:center;padding:3em 1em">
+  <p><a href="/sugar/unlock/" style="color:#6f5cb8">Continue to Beautiful Sugar</a></p>
 </body>
 </html>
