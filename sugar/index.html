@@ -121,7 +121,10 @@
        gated here too: leaving them to JS meant the wrong currency could show
        until the script ran, which is worse than a late button. */
     #intl-pay-group, #india-pay-group, #unlock-state-row,
-    #price-intl, #price-inr { display: none; }
+    #price-intl, #price-inr, #amounts-intl, #amounts-inr { display: none; }
+    [data-geo="india"] #amounts-inr,
+    [data-geo="intl"]  #amounts-intl,
+    [data-geo="china"] #amounts-intl { display: flex; }
     [data-geo="india"] #price-inr,
     [data-geo="intl"]  #price-intl,
     [data-geo="china"] #price-intl { display: block; }
@@ -250,6 +253,17 @@
     .rp-field {
       margin-bottom: 16px;
     }
+    /* Paying more than the price: the price first, then the options */
+    .rp-amounts { flex-wrap: wrap; gap: 8px; }
+    .rp-amount {
+      min-width: 64px; padding: 10px 16px; border: 1.5px solid var(--line); border-radius: 12px;
+      background: var(--paper); color: var(--ink); font: inherit; font-weight: 700; font-size: 0.95rem; cursor: pointer;
+    }
+    .rp-amount:hover { border-color: #bdbdbd; }
+    .rp-amount[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: var(--paper); }
+    .rp-amount-custom { display: flex; align-items: center; gap: 8px; margin-top: 10px; max-width: 220px; }
+    .rp-amount-custom[hidden] { display: none; }
+    .rp-amount-symbol { font-weight: 700; color: var(--muted); }
     .rp-field label {
       display: block;
       margin-bottom: 6px;
@@ -712,6 +726,20 @@
                   <input id="unlock-email" name="email" type="email" required placeholder="you@example.com">
                 </div>
               </div>
+              <div class="rp-field" id="unlock-amount-row" hidden>
+                <label id="unlock-amount-label">Amount</label>
+                <div class="rp-amounts" id="amounts-intl" role="group" aria-labelledby="unlock-amount-label" data-currency="USD">
+                  <button type="button" class="rp-amount" data-amount="custom">Other</button>
+                </div>
+                <div class="rp-amounts" id="amounts-inr" role="group" aria-labelledby="unlock-amount-label" data-currency="INR">
+                  <button type="button" class="rp-amount" data-amount="custom">Other</button>
+                </div>
+                <div class="rp-amount-custom" id="unlock-amount-custom-wrap" hidden>
+                  <span class="rp-amount-symbol notranslate" translate="no" id="unlock-amount-symbol">$</span>
+                  <input id="unlock-amount-custom" name="amount" type="number" inputmode="decimal" step="0.01" aria-label="Your amount">
+                </div>
+                <p class="rp-field-hint">The first option is the price. Choose more only if you would like to support the work.</p>
+              </div>
                           <div class="rp-field" id="unlock-state-row">
                 <label for="unlock-state">State</label>
                 <select id="unlock-state" name="state" class="is-placeholder">
@@ -995,7 +1023,7 @@
     <p class="legal-note">Garmin and Connect IQ are trademarks of Garmin Ltd. Beautiful Sugar is an independent watch face not affiliated with or endorsed by Garmin, <cd-nt class="notranslate" translate="no" data-app-term="Source_aaps">AAPS</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Source_xdrip">xDrip+</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Source_spike">Spike</cd-nt> or <cd-nt class="notranslate" translate="no" data-app-term="Source_nightscout">Nightscout</cd-nt>. It is not a medical device and must not be used to make treatment decisions.</p>
   </footer>
 
-  <script src="./app.js"></script>
+  <script src="./app.js?v=6638adcf"></script>
   <script src="./i18n-terms.js?v=08f16730"></script>
   <script src="../assets/i18n.js?v=c9f0ff23"></script>
   <script>
@@ -1009,8 +1037,8 @@
       // it - but buyers paste the whole code, so strip the prefix and the
       // single separator after it. iOS smart punctuation rewrites that
       // separator to an em dash and some paste it with none at all.
-      if (text.indexOf("GR") === 0) {
-        text = text.replace(/^GR/, "").replace(/^[^0-9]/, "");
+      if (text.indexOf("GF") === 0) {
+        text = text.replace(/^GF/, "").replace(/^[^0-9]/, "");
       }
       return text.replace(/\D/g, "");
     }
@@ -1102,6 +1130,15 @@
     claimCodeInput.addEventListener("input", function() { checkClaimCode(false); });
     if (initialClaimCode) { checkClaimCode(true); }
 
+    // The amount for this checkout: undefined for the price itself, a string
+    // for a higher amount the buyer chose, false (with a message shown) when
+    // a typed amount is not usable.
+    function chosenAmount(currency) {
+      var a = window.cdAmount ? window.cdAmount(currency) : undefined;
+      if (a && a.error) { setPanelStatus(unlockStatus, a.error, "warn"); return false; }
+      return a ? a.value : undefined;
+    }
+
     async function beginCheckout(provider, currency) {
       var rawSuffix = claimCodeInput.value.trim().toUpperCase();
       var suffix = claimCodeDigits(rawSuffix);
@@ -1112,7 +1149,7 @@
       // Caught here rather than after payment: a code that is not all digits
       // buys a licence no watch will ever ask about, so the buyer pays and
       // stays locked. Letters are impossible - the watch formats an integer.
-      if (/\D/.test(rawSuffix.replace(/^GR[^0-9]?/, "").replace(/[\s-]/g, ""))) {
+      if (/\D/.test(rawSuffix.replace(/^GF[^0-9]?/, "").replace(/[\s-]/g, ""))) {
         setPanelStatus(unlockStatus, "Claim codes are numbers only. Check the code on your watch and re-enter it.", "warn");
         return;
       }
@@ -1131,7 +1168,9 @@
           if (data && data.approveUrl) { window.location.href = data.approveUrl; return; }
         } else if (provider === "dodo") {
           setPanelStatus(unlockStatus, "Creating checkout…");
-          var data = await postJson("/api/dodo/create-checkout", {claimCode, email, name});
+          var amount = chosenAmount("USD");
+          if (amount === false) { return; }
+          var data = await postJson("/api/dodo/create-checkout", {claimCode, email, name, amount});
           if (data && (data.checkoutUrl || data.paymentUrl)) { window.location.href = data.checkoutUrl || data.paymentUrl; return; }
         } else {
           setPanelStatus(unlockStatus, "Creating Razorpay checkout…");
@@ -1142,7 +1181,9 @@
             setPanelStatus(unlockStatus, "Select your state - it is required on your GST invoice.", "warn");
             return;
           }
-          var data = await postJson("/api/razorpay/create-link", {claimCode, email, name, currency: currency || "INR", stateCode});
+          var amount = chosenAmount(currency || "INR");
+          if (amount === false) { return; }
+          var data = await postJson("/api/razorpay/create-link", {claimCode, email, name, currency: currency || "INR", stateCode, amount});
           if (data && data.shortUrl) { window.location.href = data.shortUrl; return; }
         }
         setPanelStatus(unlockStatus, "Checkout link was not returned by the server.", "warn");
