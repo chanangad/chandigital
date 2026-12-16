@@ -90,6 +90,10 @@ CATALOG = [
          img='w-pilltime.jpg', px=800, alt='Pill Time! medicine reminder widget on a Garmin watch',
          line='Medicine reminders on your wrist, one press to log a dose.'),
 
+    dict(key='sugar', name='Beautiful Sugar', group='faces', kind='Watch face', near=0, new=True,
+         page='sugar', store='97c10314-5a3b-45a6-b2d4-a07ae73fc9fe',
+         img='w-glucoseface.jpg?v=12ec363e', px=800, alt='Close-up of Beautiful Sugar on a Garmin fenix: glucose 145 with its trend and graph, basal, heart rate, insulin and carbs around the time',
+         line='Your CGM glucose and loop data, in four layouts and nine themes.'),
     dict(key='frolic', name='Frolic', group='faces', kind='Watch face', near=1, new=True,
          page='frolic', store='6615a504-ffcb-4c29-a895-d39735b9c191',
          img='w-frolic.jpg?v=2', px=800, alt='Frolic watch face on a Garmin watch: a knight leaps toward a roast chicken',

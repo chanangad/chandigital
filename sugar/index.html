@@ -163,6 +163,9 @@
     }
 
     /* The 2:1 banner above Privacy, across the content width. */
+    /* Room between the cover and the section after it (they touched). */
+    .cover-band { margin-bottom: 96px; }
+    @media (max-width: 720px) { .cover-band { margin-bottom: 64px; } }
     .cover-band img {
       display: block;
       width: 100%;
@@ -179,6 +182,19 @@
       display: block;
     } 
     /* Page additions (shared with QRGANISER) - unlock form, feature grid, set-up steps */
+    /* Looks gallery: two by two on wide screens, one column on phones */
+    .bs-looks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin: 0 0 96px; }
+    .bs-look { margin: 0; }
+    .bs-look a { display: block; border-radius: var(--radius-md); overflow: hidden; background: #0b0d12; }
+    .bs-look img { display: block; width: 100%; height: auto; }
+    .bs-look figcaption { display: flex; flex-direction: column; gap: 4px; padding: 14px 4px 0; }
+    .bs-look figcaption strong { font-size: 1rem; font-weight: 800; letter-spacing: -0.02em; color: var(--ink); }
+    .bs-look figcaption span { font-size: 0.94rem; line-height: 1.55; color: var(--muted); }
+    @media (max-width: 720px) {
+      .bs-looks { grid-template-columns: 1fr; gap: 28px; margin-bottom: 64px; }
+      .bs-look a { border-radius: 16px; }
+    }
+
     .rp-features {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -848,6 +864,34 @@
       </div>
     </section>
 
+    <!-- Looks -->
+    <section class="section" id="looks">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Looks</p>
+          <h2>Make it yours</h2>
+        </div>
+      </div>
+      <div class="bs-looks">
+        <figure class="bs-look">
+          <a href="../assets/sugar-looks-layouts.jpg?v=73f53e26" target="_blank" rel="noopener"><img src="../assets/sugar-looks-layouts.jpg?v=73f53e26" alt="The five layouts of Beautiful Sugar on a round watch: Petals, Aura, Glow, Lines and Plain" width="1200" height="900" loading="lazy" decoding="async"></a>
+          <figcaption><strong>Layouts</strong><span>Four backgrounds, <cd-nt class="notranslate" translate="no" data-app-term="Style_petals">Petals</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Style_aura">Aura</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Style_glow">Glow</cd-nt> and <cd-nt class="notranslate" translate="no" data-app-term="Style_lines">Lines</cd-nt>, or none at all.</span></figcaption>
+        </figure>
+        <figure class="bs-look">
+          <a href="../assets/sugar-looks-themes.jpg?v=be41f36f" target="_blank" rel="noopener"><img src="../assets/sugar-looks-themes.jpg?v=be41f36f" alt="The nine colour themes: Blue, Aqua, Mint, Lime, Violet, Indigo, Mono, Aurora and Neon" width="1200" height="900" loading="lazy" decoding="async"></a>
+          <figcaption><strong>Colour themes</strong><span>Nine themes. Each one works with every layout.</span></figcaption>
+        </figure>
+        <figure class="bs-look">
+          <a href="../assets/sugar-looks-fonts.jpg?v=b10d5440" target="_blank" rel="noopener"><img src="../assets/sugar-looks-fonts.jpg?v=b10d5440" alt="The six fonts: Classic, Handwritten, Tech, Pixel, Playful and Modern" width="1200" height="900" loading="lazy" decoding="async"></a>
+          <figcaption><strong>Fonts</strong><span>Six fonts. Each one sets all the text on the face.</span></figcaption>
+        </figure>
+        <figure class="bs-look">
+          <a href="../assets/sugar-looks-mip.jpg?v=574c15b0" target="_blank" rel="noopener"><img src="../assets/sugar-looks-mip.jpg?v=574c15b0" alt="Six looks as they appear on MIP watches such as the Fenix 8 Solar and Forerunner 255" width="1200" height="900" loading="lazy" decoding="async"></a>
+          <figcaption><strong>On MIP watches</strong><span>The same gradients on MIP screens, made from their 64 colours.</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
     <!-- Cover -->
     <section class="section cover-band" aria-label="Beautiful Sugar on the wrist">
       <img src="../assets/glucoseface-cover.jpg?v=9f0b4aad" alt="Three Garmin fenix watches showing Beautiful Sugar in three looks: Aura in violet, Petals in Aurora, and Petals in Neon with the Pixel font, with the name underneath" width="1440" height="720" loading="lazy">
@@ -880,19 +924,19 @@
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
         </button>
         <div class="rp-siblings" data-rail>
-        <a class="rp-sibling" href="../goalrings/">
-          <img src="../assets/w-goalrings.jpg?v=2" alt="Goal Rings on a Garmin fenix: four coloured rings over the time, with the Goal Rings name below"
-               width="800" height="800" loading="lazy" decoding="async">
-          <span class="rp-sibling-kicker">Watch face</span>
-          <strong>Goal Rings</strong>
-          <span>Four rings that fill toward your daily goals, in twelve colour themes.</span>
-        </a>
         <a class="rp-sibling" href="../frolic/">
           <img src="../assets/w-frolic.jpg?v=2" alt="Frolic watch face on a Garmin watch: a knight leaps toward a roast chicken"
                width="800" height="800" loading="lazy" decoding="async">
           <span class="rp-sibling-kicker">Watch face</span>
           <strong>Frolic</strong>
           <span>A pixel-art world that follows your day and your weather, with your hero and your treasure.</span>
+        </a>
+        <a class="rp-sibling" href="../goalrings/">
+          <img src="../assets/w-goalrings.jpg?v=2" alt="Goal Rings on a Garmin fenix: four coloured rings over the time, with the Goal Rings name below"
+               width="800" height="800" loading="lazy" decoding="async">
+          <span class="rp-sibling-kicker">Watch face</span>
+          <strong>Goal Rings</strong>
+          <span>Four rings that fill toward your daily goals, in twelve colour themes.</span>
         </a>
         <a class="rp-sibling" href="https://loopface.app/" target="_blank" rel="noreferrer">
           <img src="../assets/w-loopface-garmin.jpg" alt="LoopFace on a Garmin watch"
@@ -921,13 +965,6 @@
           <span class="rp-sibling-kicker">Device app</span>
           <strong>Padel Go</strong>
           <span>Padel scoring with Golden, Silver or Star Point, built for doubles.</span>
-        </a>
-        <a class="rp-sibling" href="../squash/">
-          <img src="../assets/w-squash-go.jpg" alt="Squash Go on a Garmin watch"
-               width="760" height="760" loading="lazy" decoding="async">
-          <span class="rp-sibling-kicker">Device app</span>
-          <strong>Squash Go</strong>
-          <span>PAR or English scoring, with the service box tracked every rally.</span>
         </a>
         </div>
         <button type="button" class="rp-rail-btn rp-rail-btn--next" data-rail-next aria-label="Scroll to more apps" hidden>
