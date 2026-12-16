@@ -70,7 +70,7 @@
       "@type": "HowToStep",
       "position": 1,
       "name": "Install Beautiful Sugar on your watch",
-      "text": "In the Connect IQ app on your phone, search for Beautiful Sugar, install it, and choose it as your watch face.",
+      "text": "Install Beautiful Sugar from the Connect IQ Store (https://apps.garmin.com/apps/97c10314-5a3b-45a6-b2d4-a07ae73fc9fe) and choose it as your watch face.",
       "url": "https://chandigital.in/glucoseface/setup/#step-1"
     },
     {
@@ -227,6 +227,8 @@
     .sg-qa[open] summary::after { transform: rotate(-135deg); }
     .sg-qa p { margin: 0 2px 18px; }
 
+    .sg-store { margin: 18px 0 0 !important; }
+    .sg-store .button { text-decoration: none !important; color: var(--paper); }
     .sg-note { border-radius: var(--radius-md); background: var(--surface); padding: var(--sg-pad); }
     .sg-note p { margin: 0 0 10px; font-size: 0.94rem; line-height: 1.6; color: var(--muted); }
     .sg-note p:last-child { margin-bottom: 0; }
@@ -313,9 +315,10 @@
         </div>
         <ol class="sg-list">
           <li><span>Open the Connect IQ app on your phone, with your watch paired and Bluetooth on.</span></li>
-          <li><span>Search for this watch face by name: <cd-nt class="notranslate" translate="no">Beautiful Sugar</cd-nt>. Install it, and it reaches your watch within a few minutes.</span></li>
+          <li><span>Open the watch face in the Connect IQ Store (the button below opens it), or search the store for its name: <cd-nt class="notranslate" translate="no">Beautiful Sugar</cd-nt>. Install it, and it reaches your watch within a few minutes.</span></li>
           <li><span>Choose it as your watch face: on the watch, hold the button that opens the watch face list, or pick it in the Connect IQ app.</span></li>
         </ol>
+        <p class="sg-store"><a class="button button-primary" href="https://apps.garmin.com/apps/97c10314-5a3b-45a6-b2d4-a07ae73fc9fe" target="_blank" rel="noreferrer">Get it on Connect IQ</a></p>
         <p class="sg-aside">The first 24 hours are free, with everything on, so you can finish this guide and see your own data before you pay. After that you <a href="../#unlock">unlock it once</a>.</p>
       </section>
 
