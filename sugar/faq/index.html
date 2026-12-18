@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Beautiful Sugar FAQ: CGM Glucose Watch Face for Garmin | Chan Digital</title>
-  <meta name="description" content="Frequently asked questions about Beautiful Sugar, the CGM glucose watch face for Garmin from Chan Digital: setting up AAPS, xDrip+, Spike or Nightscout, units and limits, old readings, colours, the free trial, claim codes, unlocking and supported watches.">
+  <meta name="description" content="Frequently asked questions about Beautiful Sugar, the CGM glucose watch face for Garmin from Chan Digital: setting up AAPS, xDrip+, Juggluco, Dexcom Share, Spike or Nightscout, units and limits, old readings, colours, the free trial, claim codes, unlocking and supported watches.">
   <meta name="author" content="Chan Digital">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#ffffff">
@@ -32,7 +32,7 @@
       "name": "What is Beautiful Sugar?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Beautiful Sugar is a watch face for Garmin watches that shows your CGM glucose from AAPS, xDrip+, Spike or Nightscout: the reading with its trend arrow and change since the last one, and a glucose graph, around a big, clear time. Four spots around the time show what you choose - Basal Rate, Insulin on Board, Carbs on Board, Reading Age, Heart Rate, Steps, Body Battery, Altitude, Floors Climbed or VO2 Max - with the date and watch battery along the top."
+        "text": "Beautiful Sugar is a watch face for Garmin watches that shows your CGM glucose from AAPS, xDrip+, Juggluco, Dexcom Share, Spike or Nightscout: the reading with its trend arrow and change since the last one, and a glucose graph, around a big, clear time. Four spots around the time show what you choose - Basal Rate, Insulin on Board, Carbs on Board, Reading Age, Heart Rate, Steps, Body Battery, Altitude, Floors Climbed or VO2 Max - with the date and watch battery along the top."
       }
     },
     {
@@ -40,15 +40,23 @@
       "name": "Which apps does it read from, and how do I set them up?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Choose your Data source in Beautiful Sugar's settings in the Connect IQ app on your phone (or in the watch face's settings on the watch). AAPS: in AAPS, turn on the Garmin plugin and its Local HTTP Server (port 28891). xDrip+: in xDrip+, open Settings, Inter-app settings, and turn on xDrip Web Service (port 17580), leaving its secret blank. Spike: in Spike, turn on its internal HTTP server (port 1979). Nightscout: type your site's address under Nightscout site (add ?token=... if it needs one), adding ?token= and a read token if your site needs one. This is the way to go for Loop, Trio and other iPhone systems that upload to Nightscout. If your app uses a different address, set it in the phone settings, or choose Custom URL. Step-by-step help, with a test address for each app, is in the setup guide at https://chandigital.in/sugar/setup/."
+        "text": "Choose your Data source in Beautiful Sugar's settings in the Connect IQ app on your phone (or in the watch face's settings on the watch). AAPS: in AAPS, turn on the Garmin plugin and its Local HTTP Server (port 28891). xDrip+: in xDrip+, open Settings, Inter-app settings, and turn on xDrip Web Service (port 17580), leaving its secret blank. Spike: in Spike, turn on its internal HTTP server (port 1979). Juggluco: in Juggluco, turn on its web server; it answers on xDrip+'s port (17580). Dexcom Share: type the user name and password of the Dexcom account that wears the sensor (not a follower's), and pick your Dexcom region. Share must be on in the Dexcom app, with at least one follower. Nightscout: type your site's address under Nightscout site (add ?token=... if it needs one), adding ?token= and a read token if your site needs one. This is the way to go for Loop, Trio and other iPhone systems that upload to Nightscout. If your app uses a different address, set it in the phone settings, or choose Custom URL. Step-by-step help, with a test address for each app, is in the setup guide at https://chandigital.in/sugar/setup/."
       }
     },
     {
+        "@type": "Question",
+        "name": "Does it send my heart rate or steps to AAPS or xDrip+?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. With AAPS, each reading request also carries your average heart rate over the last 5 minutes, which AAPS stores as heart rate; turn it off under Send heart rate to AAPS. With xDrip+, it sends today's steps and your heart rate. AAPS has no way to take steps from a Garmin watch. Both apps run on your phone, so this data stays there."
+        }
+      },
+      {
       "@type": "Question",
       "name": "Why are insulin, carbs or basal showing --?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Those come from your loop, so the source has to share them. xDrip+ only shares glucose, so with xDrip+ Basal Rate, Insulin on Board and Carbs on Board stay blank: put other data in those spots instead. Nightscout has them only if a looping system uploads them to your site. They also blank out when the latest reading is old, so an out-of-date dose is never shown as current."
+        "text": "Those come from your loop, so the source has to share them. xDrip+, Juggluco and Dexcom Share only share glucose, so with them Basal Rate, Insulin on Board and Carbs on Board stay blank: put other data in those spots instead. Nightscout has them only if a looping system uploads them to your site. They also blank out when the latest reading is old, so an out-of-date dose is never shown as current."
       }
     },
     {
@@ -168,7 +176,7 @@
       "name": "Is my data private?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "There are no accounts. Your glucose and loop data go from your own phone app or Nightscout site to your watch, through Garmin Connect on your phone, and never reach us. The only thing the watch sends to us is its claim code, to chandigital.in, to check whether it is unlocked. See the privacy policy."
+        "text": "There's no account with us. Your glucose and loop data go from your own phone app, Nightscout site or Dexcom Share to your watch, through Garmin Connect on your phone, and never reach us; a Dexcom password goes only to Dexcom. With AAPS, the watch also sends it your heart rate, and with xDrip+ your steps and heart rate: both stay on your phone. The only thing the watch sends to us is its claim code, to chandigital.in, to check whether it is unlocked. See the privacy policy."
       }
     }
   ]
@@ -261,17 +269,21 @@
 
       <div class="faq-item">
         <p class="faq-q">What is Beautiful Sugar?</p>
-        <p class="faq-a">Beautiful Sugar is a watch face for Garmin watches that shows your CGM glucose from <cd-nt class="notranslate" translate="no" data-app-term="Source_aaps">AAPS</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Source_xdrip">xDrip+</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Source_spike">Spike</cd-nt> or <cd-nt class="notranslate" translate="no" data-app-term="Source_nightscout">Nightscout</cd-nt>: the reading with its trend arrow and change since the last one, and a glucose graph, around a big, clear time. Four spots around the time show what you choose - <cd-nt class="notranslate" translate="no" data-app-term="Field_tbr">Basal Rate</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Field_iob">Insulin on Board</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Field_cob">Carbs on Board</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Field_age">Reading Age</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Field_heart">Heart Rate</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Field_steps">Steps</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Field_body_battery">Body Battery</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Field_altitude">Altitude</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Field_floors">Floors Climbed</cd-nt> or <cd-nt class="notranslate" translate="no" data-app-term="Field_vo2">VO2 Max</cd-nt> - with the date and watch battery along the top.</p>
+        <p class="faq-a">Beautiful Sugar is a watch face for Garmin watches that shows your CGM glucose from <cd-nt class="notranslate" translate="no" data-app-term="Source_aaps">AAPS</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Source_xdrip">xDrip+</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Source_juggluco">Juggluco</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Source_dexcom">Dexcom Share</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Source_spike">Spike</cd-nt> or <cd-nt class="notranslate" translate="no" data-app-term="Source_nightscout">Nightscout</cd-nt>: the reading with its trend arrow and change since the last one, and a glucose graph, around a big, clear time. Four spots around the time show what you choose - <cd-nt class="notranslate" translate="no" data-app-term="Field_tbr">Basal Rate</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Field_iob">Insulin on Board</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Field_cob">Carbs on Board</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Field_age">Reading Age</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Field_heart">Heart Rate</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Field_steps">Steps</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Field_body_battery">Body Battery</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Field_altitude">Altitude</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Field_floors">Floors Climbed</cd-nt> or <cd-nt class="notranslate" translate="no" data-app-term="Field_vo2">VO2 Max</cd-nt> - with the date and watch battery along the top.</p>
       </div>
 
       <div class="faq-item">
         <p class="faq-q">Which apps does it read from, and how do I set them up?</p>
-        <p class="faq-a">Choose your <cd-nt class="notranslate" translate="no" data-app-term="SettingSource">Data source</cd-nt> in Beautiful Sugar's settings in the Connect IQ app on your phone (or in the watch face's settings on the watch). <strong><cd-nt class="notranslate" translate="no" data-app-term="Source_aaps">AAPS</cd-nt></strong>: in AAPS, turn on the Garmin plugin and its Local HTTP Server (port 28891). <strong><cd-nt class="notranslate" translate="no" data-app-term="Source_xdrip">xDrip+</cd-nt></strong>: in xDrip+, open Settings, Inter-app settings, and turn on xDrip Web Service (port 17580), leaving its secret blank. <strong><cd-nt class="notranslate" translate="no" data-app-term="Source_spike">Spike</cd-nt></strong>: in Spike, turn on its internal HTTP server (port 1979). <strong><cd-nt class="notranslate" translate="no" data-app-term="Source_nightscout">Nightscout</cd-nt></strong>: type your site's address under <cd-nt class="notranslate" translate="no" data-app-term="SettingNightscoutUrl">Nightscout site (add ?token=... if it needs one)</cd-nt>, adding ?token= and a read token if your site needs one. This is the way to go for Loop, Trio and other iPhone systems that upload to Nightscout. If your app uses a different address, set it in the phone settings, or choose <cd-nt class="notranslate" translate="no" data-app-term="Source_custom">Custom URL</cd-nt>. Step-by-step help, with a test address for each app, is in the <a href="../setup/">setup guide</a>.</p>
+        <p class="faq-a">Choose your <cd-nt class="notranslate" translate="no" data-app-term="SettingSource">Data source</cd-nt> in Beautiful Sugar's settings in the Connect IQ app on your phone (or in the watch face's settings on the watch). <strong><cd-nt class="notranslate" translate="no" data-app-term="Source_aaps">AAPS</cd-nt></strong>: in AAPS, turn on the Garmin plugin and its Local HTTP Server (port 28891). <strong><cd-nt class="notranslate" translate="no" data-app-term="Source_xdrip">xDrip+</cd-nt></strong>: in xDrip+, open Settings, Inter-app settings, and turn on xDrip Web Service (port 17580), leaving its secret blank. <strong><cd-nt class="notranslate" translate="no" data-app-term="Source_spike">Spike</cd-nt></strong>: in Spike, turn on its internal HTTP server (port 1979). <strong><cd-nt class="notranslate" translate="no" data-app-term="Source_juggluco">Juggluco</cd-nt></strong>: in Juggluco, turn on its web server; it answers on xDrip+'s port (17580). <strong><cd-nt class="notranslate" translate="no" data-app-term="Source_dexcom">Dexcom Share</cd-nt></strong>: type the user name and password of the Dexcom account that wears the sensor (not a follower's), and pick your <cd-nt class="notranslate" translate="no" data-app-term="SettingDexcomRegion">Dexcom region</cd-nt>. Share must be on in the Dexcom app, with at least one follower. <strong><cd-nt class="notranslate" translate="no" data-app-term="Source_nightscout">Nightscout</cd-nt></strong>: type your site's address under <cd-nt class="notranslate" translate="no" data-app-term="SettingNightscoutUrl">Nightscout site (add ?token=... if it needs one)</cd-nt>, adding ?token= and a read token if your site needs one. This is the way to go for Loop, Trio and other iPhone systems that upload to Nightscout. If your app uses a different address, set it in the phone settings, or choose <cd-nt class="notranslate" translate="no" data-app-term="Source_custom">Custom URL</cd-nt>. Step-by-step help, with a test address for each app, is in the <a href="../setup/">setup guide</a>.</p>
+      </div>
+      <div class="faq-item">
+        <p class="faq-q">Does it send my heart rate or steps to <cd-nt class="notranslate" translate="no" data-app-term="Source_aaps">AAPS</cd-nt> or <cd-nt class="notranslate" translate="no" data-app-term="Source_xdrip">xDrip+</cd-nt>?</p>
+        <p class="faq-a">Yes. With AAPS, each reading request also carries your average heart rate over the last 5 minutes, which AAPS stores as heart rate; turn it off under <cd-nt class="notranslate" translate="no" data-app-term="SettingSendHeartRate">Send heart rate to AAPS</cd-nt>. With xDrip+, it sends today's steps and your heart rate. AAPS has no way to take steps from a Garmin watch. Both apps run on your phone, so this data stays there.</p>
       </div>
 
       <div class="faq-item">
         <p class="faq-q">Why are insulin, carbs or basal showing --?</p>
-        <p class="faq-a">Those come from your loop, so the source has to share them. xDrip+ only shares glucose, so with xDrip+ <cd-nt class="notranslate" translate="no" data-app-term="Field_tbr">Basal Rate</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Field_iob">Insulin on Board</cd-nt> and <cd-nt class="notranslate" translate="no" data-app-term="Field_cob">Carbs on Board</cd-nt> stay blank: put other data in those spots instead. Nightscout has them only if a looping system uploads them to your site. They also blank out when the latest reading is old, so an out-of-date dose is never shown as current.</p>
+        <p class="faq-a">Those come from your loop, so the source has to share them. <cd-nt class="notranslate" translate="no" data-app-term="Source_xdrip">xDrip+</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Source_juggluco">Juggluco</cd-nt> and <cd-nt class="notranslate" translate="no" data-app-term="Source_dexcom">Dexcom Share</cd-nt> only share glucose, so with them <cd-nt class="notranslate" translate="no" data-app-term="Field_tbr">Basal Rate</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Field_iob">Insulin on Board</cd-nt> and <cd-nt class="notranslate" translate="no" data-app-term="Field_cob">Carbs on Board</cd-nt> stay blank: put other data in those spots instead. Nightscout has them only if a looping system uploads them to your site. They also blank out when the latest reading is old, so an out-of-date dose is never shown as current.</p>
       </div>
 
       <div class="faq-item">
@@ -346,7 +358,7 @@
 
       <div class="faq-item">
         <p class="faq-q">Is my data private?</p>
-        <p class="faq-a">There are no accounts. Your glucose and loop data go from your own phone app or Nightscout site to your watch, through Garmin Connect on your phone, and never reach us. The only thing the watch sends to us is its claim code, to chandigital.in, to check whether it is unlocked. See the <a href="../privacy/">privacy policy</a>.</p>
+        <p class="faq-a">There's no account with us. Your glucose and loop data go from your own phone app, Nightscout site or <cd-nt class="notranslate" translate="no" data-app-term="Source_dexcom">Dexcom Share</cd-nt> to your watch, through Garmin Connect on your phone, and never reach us; a <cd-nt class="notranslate" translate="no" data-app-term="SettingDexcomPassword">Dexcom password</cd-nt> goes only to Dexcom. With AAPS, the watch also sends it your heart rate, and with xDrip+ your steps and heart rate: both stay on your phone. The only thing the watch sends to us is its claim code, to chandigital.in, to check whether it is unlocked. See the <a href="../privacy/">privacy policy</a>.</p>
       </div>
 
       <div class="faq-item">
@@ -366,10 +378,10 @@
       <a href="../../terms/">Terms</a>
       <a href="../../refund/">Refund</a>
     </div>
-    <p class="legal-note">Garmin and Connect IQ are trademarks of Garmin Ltd. Beautiful Sugar is an independent watch face not affiliated with or endorsed by Garmin, <cd-nt class="notranslate" translate="no" data-app-term="Source_aaps">AAPS</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Source_xdrip">xDrip+</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Source_spike">Spike</cd-nt> or <cd-nt class="notranslate" translate="no" data-app-term="Source_nightscout">Nightscout</cd-nt>. It is not a medical device and must not be used to make treatment decisions.</p>
+    <p class="legal-note">Garmin and Connect IQ are trademarks of Garmin Ltd. Beautiful Sugar is an independent watch face not affiliated with or endorsed by Garmin, <cd-nt class="notranslate" translate="no" data-app-term="Source_aaps">AAPS</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Source_xdrip">xDrip+</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Source_juggluco">Juggluco</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Source_dexcom">Dexcom Share</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Source_spike">Spike</cd-nt> or <cd-nt class="notranslate" translate="no" data-app-term="Source_nightscout">Nightscout</cd-nt>. It is not a medical device and must not be used to make treatment decisions.</p>
   </footer>
 
-  <script src="../i18n-terms.js?v=08f16730"></script>
+  <script src="../i18n-terms.js?v=0e5ac5b8"></script>
   <script src="../../assets/i18n.js?v=c9f0ff23"></script>
   <script>
     // Mobile menu drawer. Desktop hides the button and drawer via CSS.

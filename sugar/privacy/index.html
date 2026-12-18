@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Beautiful Sugar Privacy Policy | Chan Digital</title>
-  <meta name="description" content="How Chan Digital handles data for the Beautiful Sugar watch face for Garmin and its website. Your glucose readings go from your own phone app or Nightscout site to your watch and never reach us.">
+  <meta name="description" content="How Chan Digital handles data for the Beautiful Sugar watch face for Garmin and its website. Your glucose readings go from your own phone app, Nightscout site or Dexcom Share to your watch and never reach us.">
   <meta name="keywords" content="Beautiful Sugar privacy policy, Chan Digital privacy, Garmin glucose watch face privacy">
   <meta name="author" content="Chan Digital">
   <meta name="robots" content="noindex, follow">
@@ -99,9 +99,9 @@
     </section>
 
         <div class="prose">
-      <span class="updated">Last updated: December 15, 2026</span>
+      <span class="updated">Last updated: December 18, 2026</span>
 
-      <p><strong>In short:</strong> your glucose and loop data go from your own phone app (<cd-nt class="notranslate" translate="no" data-app-term="Source_aaps">AAPS</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Source_xdrip">xDrip+</cd-nt> or <cd-nt class="notranslate" translate="no" data-app-term="Source_spike">Spike</cd-nt>) or your own Nightscout site to your watch, and never reach us. Your heart rate, steps and other health data are read and drawn on the watch and never leave it. There are no accounts. The only thing the watch sends us is its claim code, to check whether it is unlocked. When you buy, we keep your name, email and claim code to deliver your license.</p>
+      <p><strong>In short:</strong> your glucose and loop data go from your own phone app (<cd-nt class="notranslate" translate="no" data-app-term="Source_aaps">AAPS</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Source_xdrip">xDrip+</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Source_juggluco">Juggluco</cd-nt> or <cd-nt class="notranslate" translate="no" data-app-term="Source_spike">Spike</cd-nt>), your own Nightscout site or <cd-nt class="notranslate" translate="no" data-app-term="Source_dexcom">Dexcom Share</cd-nt> to your watch, and never reach us. With <cd-nt class="notranslate" translate="no" data-app-term="Source_aaps">AAPS</cd-nt> the watch also sends your heart rate, and with <cd-nt class="notranslate" translate="no" data-app-term="Source_xdrip">xDrip+</cd-nt> your steps and heart rate, to that app on your phone; other health data never leaves the watch. There's no account with us; a <cd-nt class="notranslate" translate="no" data-app-term="SettingDexcomPassword">Dexcom password</cd-nt> goes only to Dexcom. The only thing the watch sends us is its claim code, to check whether it is unlocked. When you buy, we keep your name, email and claim code to deliver your license.</p>
 
       <h2>1. Who we are</h2>
       <p>Chan Digital ("we", "us", "our") operates the Beautiful Sugar watch face for Garmin and the website at <a href="https://chandigital.in/sugar/">chandigital.in/sugar/</a>. Contact us at <button type="button" class="copy-email-inline copy-email-btn" data-email="contact@chandigital.in" data-label="contact@chandigital.in">contact@chandigital.in</button>.</p>
@@ -109,21 +109,23 @@
       <h2>2. Your glucose and loop data</h2>
       <p>About every 5 minutes, Beautiful Sugar asks the source you chose for your latest readings, through the Garmin Connect app on your phone:</p>
       <ul>
-        <li><strong><cd-nt class="notranslate" translate="no" data-app-term="Source_aaps">AAPS</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Source_xdrip">xDrip+</cd-nt> or <cd-nt class="notranslate" translate="no" data-app-term="Source_spike">Spike</cd-nt></strong> - the app's own server on your phone (an address on the phone itself, such as 127.0.0.1). This data does not leave your phone and watch.</li>
+        <li><strong><cd-nt class="notranslate" translate="no" data-app-term="Source_aaps">AAPS</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Source_xdrip">xDrip+</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Source_juggluco">Juggluco</cd-nt> or <cd-nt class="notranslate" translate="no" data-app-term="Source_spike">Spike</cd-nt></strong> - the app's own server on your phone (an address on the phone itself, such as 127.0.0.1). This data does not leave your phone and watch.</li>
         <li><strong>Nightscout or a custom address</strong> - your own site, at the address you enter, with its read token if you include one. Your site's host handles that request under its own terms.</li>
+        <li><strong><cd-nt class="notranslate" translate="no" data-app-term="Source_dexcom">Dexcom Share</cd-nt></strong> - Dexcom's own servers (share2.dexcom.com, shareous1.dexcom.com or share.dexcom.jp, for the region you pick). The watch signs in with the <cd-nt class="notranslate" translate="no" data-app-term="SettingDexcomUser">Dexcom user name</cd-nt> and password you enter, which are sent only to Dexcom, and keeps the session id Dexcom returns so it does not sign in every time. Dexcom handles the sign-in and your readings under its own terms.</li>
       </ul>
       <p>It fetches recent glucose readings and, where the source has them, insulin on board, carbs on board and basal rate. These are drawn on the watch and kept in Garmin's app storage on the watch to draw the face and graph. They are never sent to us or anyone else, and we never see them.</p>
+      <p>With the same request, the watch gives your phone app some of its own data: <cd-nt class="notranslate" translate="no" data-app-term="Source_aaps">AAPS</cd-nt> gets your average heart rate over the last 5 minutes (turn this off under <cd-nt class="notranslate" translate="no" data-app-term="SettingSendHeartRate">Send heart rate to AAPS</cd-nt>), and <cd-nt class="notranslate" translate="no" data-app-term="Source_xdrip">xDrip+</cd-nt> gets today's steps and your latest heart rate. These go only to that app on your phone.</p>
 
-      <h2>3. Other data that stays on your watch</h2>
+      <h2>3. Other data the watch reads</h2>
       <p>To draw the face, Beautiful Sugar also reads these on the watch:</p>
       <ul>
-        <li><strong>Health and activity data</strong> - heart rate, steps, <cd-nt class="notranslate" translate="no" data-app-term="Field_body_battery">Body Battery</cd-nt>, altitude, floors climbed and <cd-nt class="notranslate" translate="no" data-app-term="Field_vo2">VO2 Max</cd-nt>, for the spots you choose.</li>
+        <li><strong>Health and activity data</strong> - heart rate, steps, <cd-nt class="notranslate" translate="no" data-app-term="Field_body_battery">Body Battery</cd-nt>, altitude, floors climbed and <cd-nt class="notranslate" translate="no" data-app-term="Field_vo2">VO2 Max</cd-nt>, for the spots you choose. Apart from the heart rate and steps in section 2, these stay on the watch.</li>
         <li><strong>Watch status</strong> - the battery level and whether your phone is connected.</li>
         <li><strong>Watch settings</strong> - 12- or 24-hour time and your units, so the face matches the rest of your watch.</li>
       </ul>
       <p>Beautiful Sugar also stores, in Garmin's app storage on the watch:</p>
       <ul>
-        <li><strong>Settings</strong> - your data source and any address you entered (including a Nightscout token), units, limits, what each spot shows, colours and time font. Settings you change in the Connect IQ app pass through Garmin's settings service, as for any watch face.</li>
+        <li><strong>Settings</strong> - your data source and any address you entered (including a Nightscout token), your <cd-nt class="notranslate" translate="no" data-app-term="SettingDexcomUser">Dexcom user name</cd-nt>, password and region, units, limits, what each spot shows, colours and time font. Settings you change in the Connect IQ app pass through Garmin's settings service, as for any watch face.</li>
         <li><strong>License state</strong> - a claim code, the license status and when the free trial started.</li>
       </ul>
 
@@ -180,7 +182,7 @@
     </div>
   </footer>
 
-  <script src="../i18n-terms.js?v=08f16730"></script>
+  <script src="../i18n-terms.js?v=0e5ac5b8"></script>
   <script src="../../assets/i18n.js?v=c9f0ff23"></script>
   <script>
     // Mobile menu drawer. Desktop hides the button and drawer via CSS.

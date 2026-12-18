@@ -3,16 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Set Up Beautiful Sugar: AAPS, xDrip+, Spike &amp; Nightscout on Garmin</title>
-  <meta name="description" content="Step-by-step setup for Beautiful Sugar, the Garmin glucose watch face: connect AAPS, xDrip+, Spike or Nightscout (Loop, Trio), test the connection and fix common problems.">
+  <title>Set Up Beautiful Sugar: AAPS, xDrip+, Juggluco, Dexcom &amp; Nightscout on Garmin</title>
+  <meta name="description" content="Step-by-step setup for Beautiful Sugar, the Garmin glucose watch face: connect AAPS, xDrip+, Juggluco, Dexcom Share, Spike or Nightscout (Loop, Trio), test the connection and fix common problems.">
   <meta name="author" content="Chan Digital">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#ffffff">
   <link rel="canonical" href="https://chandigital.in/sugar/setup/">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Chan Digital">
-  <meta property="og:title" content="Set up Beautiful Sugar: AAPS, xDrip+, Spike or Nightscout on your Garmin">
-  <meta property="og:description" content="Step-by-step setup for Beautiful Sugar, the Garmin glucose watch face: connect AAPS, xDrip+, Spike or Nightscout (Loop, Trio), test the connection and fix common problems.">
+  <meta property="og:title" content="Set up Beautiful Sugar: AAPS, xDrip+, Juggluco, Dexcom Share, Spike or Nightscout on your Garmin">
+  <meta property="og:description" content="Step-by-step setup for Beautiful Sugar, the Garmin glucose watch face: connect AAPS, xDrip+, Juggluco, Dexcom Share, Spike or Nightscout (Loop, Trio), test the connection and fix common problems.">
   <meta property="og:url" content="https://chandigital.in/sugar/setup/">
   <meta property="og:image" content="https://chandigital.in/assets/glucoseface-cover.jpg?v=9f0b4aad">
   <meta name="twitter:card" content="summary_large_image">
@@ -48,8 +48,8 @@
 {
   "@context": "https://schema.org",
   "@type": "HowTo",
-  "name": "Set up Beautiful Sugar with AAPS, xDrip+, Spike or Nightscout",
-  "description": "Step-by-step setup for Beautiful Sugar, the Garmin glucose watch face: connect AAPS, xDrip+, Spike or Nightscout (Loop, Trio), test the connection and fix common problems.",
+  "name": "Set up Beautiful Sugar with AAPS, xDrip+, Juggluco, Dexcom Share, Spike or Nightscout",
+  "description": "Step-by-step setup for Beautiful Sugar, the Garmin glucose watch face: connect AAPS, xDrip+, Juggluco, Dexcom Share, Spike or Nightscout (Loop, Trio), test the connection and fix common problems.",
   "totalTime": "PT10M",
   "tool": [
     {
@@ -62,7 +62,7 @@
     },
     {
       "@type": "HowToTool",
-      "name": "AAPS, xDrip+, Spike or a Nightscout site"
+      "name": "AAPS, xDrip+, Juggluco, Dexcom Share, Spike or a Nightscout site"
     }
   ],
   "step": [
@@ -77,14 +77,14 @@
       "@type": "HowToStep",
       "position": 2,
       "name": "Set up your phone app",
-      "text": "AAPS: turn on the Garmin plugin and its local HTTP server. xDrip+: turn on xDrip Web Service. Spike: turn on the internal HTTP server. Nightscout: have your site's address ready, with a read token if it needs one.",
+      "text": "AAPS: turn on the Garmin plugin and its local HTTP server. xDrip+: turn on xDrip Web Service. Spike: turn on the internal HTTP server. Juggluco: turn on its web server. Dexcom Share: turn on Share in the Dexcom app, with at least one follower. Nightscout: have your site's address ready, with a read token if it needs one.",
       "url": "https://chandigital.in/sugar/setup/#step-2"
     },
     {
       "@type": "HowToStep",
       "position": 3,
       "name": "Choose the data source",
-      "text": "In Beautiful Sugar's settings in the Connect IQ app, set Data source to your app and, for Nightscout, enter your site's address. Set your units and limits, then save.",
+      "text": "In Beautiful Sugar's settings in the Connect IQ app, set Data source to your app and, for Nightscout, enter your site's address; for Dexcom Share, your Dexcom user name, password and region. Set your units and limits, then save.",
       "url": "https://chandigital.in/sugar/setup/#step-3"
     },
     {
@@ -180,7 +180,7 @@
     .sg-list li { counter-increment: sg; display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 12px; align-items: start; }
     .sg-list li::before { content: counter(sg); width: 28px; height: 28px; border-radius: 50%; background: var(--surface); border: 1px solid var(--line); display: inline-flex; align-items: center; justify-content: center; font-size: 0.82rem; font-weight: 800; color: var(--ink); margin-top: 1px; }
 
-    .sg-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 4px 0 22px; }
+    .sg-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 4px 0 22px; }
     .sg-tab { display: flex; flex-direction: column; gap: 2px; padding: 12px 14px; min-height: 58px; border: 1.5px solid var(--line); border-radius: 14px; text-decoration: none !important; color: var(--ink); background: var(--paper); transition: border-color .15s, background .15s; }
     .sg-tab strong { font-size: 0.98rem; font-weight: 800; letter-spacing: -0.01em; }
     .sg-tab span { font-size: 0.8rem; font-weight: 600; color: var(--muted); }
@@ -286,7 +286,7 @@
       <div class="sg-hero-copy">
         <p class="eyebrow">Garmin watch face</p>
         <h1><cd-nt class="notranslate" translate="no">Beautiful Sugar</cd-nt>: setup guide</h1>
-        <p class="hero-lede">Four steps to get your glucose on your Garmin watch, from <cd-nt class="notranslate" translate="no" data-app-term="Source_aaps">AAPS</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Source_xdrip">xDrip+</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Source_spike">Spike</cd-nt> or <cd-nt class="notranslate" translate="no" data-app-term="Source_nightscout">Nightscout</cd-nt>.</p>
+        <p class="hero-lede">Four steps to get your glucose on your Garmin watch, from <cd-nt class="notranslate" translate="no" data-app-term="Source_aaps">AAPS</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Source_xdrip">xDrip+</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Source_juggluco">Juggluco</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Source_dexcom">Dexcom Share</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Source_spike">Spike</cd-nt> or <cd-nt class="notranslate" translate="no" data-app-term="Source_nightscout">Nightscout</cd-nt>.</p>
         <ul class="sg-facts">
           <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Takes about 10 minutes</span></li>
           <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></svg><span>Works with Android and iPhone</span></li>
@@ -331,6 +331,8 @@
         <div class="sg-tabs" role="tablist" aria-label="Your app">
           <a class="sg-tab" role="tab" href="#aaps" data-app="aaps"><strong><cd-nt class="notranslate" translate="no" data-app-term="Source_aaps">AAPS</cd-nt></strong><span>Android</span></a>
           <a class="sg-tab" role="tab" href="#xdrip" data-app="xdrip"><strong><cd-nt class="notranslate" translate="no" data-app-term="Source_xdrip">xDrip+</cd-nt></strong><span>Android</span></a>
+          <a class="sg-tab" role="tab" href="#juggluco" data-app="juggluco"><strong><cd-nt class="notranslate" translate="no" data-app-term="Source_juggluco">Juggluco</cd-nt></strong><span>Android</span></a>
+          <a class="sg-tab" role="tab" href="#dexcom" data-app="dexcom"><strong><cd-nt class="notranslate" translate="no" data-app-term="Source_dexcom">Dexcom Share</cd-nt></strong><span>G6, G7, ONE+</span></a>
           <a class="sg-tab" role="tab" href="#spike" data-app="spike"><strong><cd-nt class="notranslate" translate="no" data-app-term="Source_spike">Spike</cd-nt></strong><span>iPhone</span></a>
           <a class="sg-tab" role="tab" href="#nightscout" data-app="nightscout"><strong><cd-nt class="notranslate" translate="no" data-app-term="Source_nightscout">Nightscout</cd-nt></strong><span><cd-nt class="notranslate" translate="no">Loop</cd-nt>, <cd-nt class="notranslate" translate="no">Trio</cd-nt></span></a>
         </div>
@@ -362,6 +364,34 @@
           </div>
           <div class="sg-shares"><p>What it sends to the watch</p><ul><li class="yes"><span>Glucose</span></li><li class="no"><span><cd-nt class="notranslate" translate="no" data-app-term="Field_iob">Insulin on Board</cd-nt></span></li><li class="no"><span><cd-nt class="notranslate" translate="no" data-app-term="Field_cob">Carbs on Board</cd-nt></span></li><li class="no"><span><cd-nt class="notranslate" translate="no" data-app-term="Field_tbr">Basal Rate</cd-nt></span></li></ul></div>
           <p class="sg-aside">xDrip+ sends glucose only, so the other three stay blank. Put other data in those spots.</p>
+        </div>
+
+        <div class="sg-panel" id="juggluco" data-app="juggluco" role="tabpanel">
+          <h3><cd-nt class="notranslate" translate="no" data-app-term="Source_juggluco">Juggluco</cd-nt></h3>
+        <ol class="sg-list">
+          <li><span>In Juggluco, open Settings and turn on its web server.</span></li>
+          <li><span>If xDrip+ is on the same phone, turn off xDrip Web Service there: both answer on the same address.</span></li>
+        </ol>
+          <div class="sg-test">
+            <p class="sg-test-label">Test it</p>
+            <p>Open this address in your phone's browser. A list of readings means Juggluco is ready.</p>
+            <div class="sg-code"><code class="notranslate" translate="no">http://127.0.0.1:17580/sgv.json?count=12</code><button type="button" class="sg-copy" data-copy="http://127.0.0.1:17580/sgv.json?count=12" aria-label="Copy address"><svg class="i-copy" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><svg class="i-done" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 10 17 19 7.5"/></svg></button></div>
+          </div>
+          <div class="sg-shares"><p>What it sends to the watch</p><ul><li class="yes"><span>Glucose</span></li><li class="no"><span><cd-nt class="notranslate" translate="no" data-app-term="Field_iob">Insulin on Board</cd-nt></span></li><li class="no"><span><cd-nt class="notranslate" translate="no" data-app-term="Field_cob">Carbs on Board</cd-nt></span></li><li class="no"><span><cd-nt class="notranslate" translate="no" data-app-term="Field_tbr">Basal Rate</cd-nt></span></li></ul></div>
+          <p class="sg-aside">Juggluco sends glucose only, so the other three stay blank. Put other data in those spots.</p>
+        </div>
+
+        <div class="sg-panel" id="dexcom" data-app="dexcom" role="tabpanel">
+          <h3><cd-nt class="notranslate" translate="no" data-app-term="Source_dexcom">Dexcom Share</cd-nt></h3>
+          <p class="sg-lead">Use this when the Dexcom app on your phone shares your readings. The watch reads them from Dexcom's servers, so your phone needs internet.</p>
+        <ol class="sg-list">
+          <li><span>In the Dexcom app, turn on Share and invite at least one follower: Share only runs with a follower.</span></li>
+          <li><span>In Beautiful Sugar's settings in the Connect IQ app, choose <cd-nt class="notranslate" translate="no" data-app-term="Source_dexcom">Dexcom Share</cd-nt> as the <cd-nt class="notranslate" translate="no" data-app-term="SettingSource">Data source</cd-nt>.</span></li>
+          <li><span>Under <cd-nt class="notranslate" translate="no" data-app-term="SettingDexcomUser">Dexcom user name</cd-nt> and <cd-nt class="notranslate" translate="no" data-app-term="SettingDexcomPassword">Dexcom password</cd-nt>, type the sign-in of the Dexcom account that wears the sensor, not a follower's. A user name, email or phone number all work.</span></li>
+          <li><span>Pick your <cd-nt class="notranslate" translate="no" data-app-term="SettingDexcomRegion">Dexcom region</cd-nt>: <cd-nt class="notranslate" translate="no" data-app-term="DexcomRegionUS">United States</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="DexcomRegionOther">Outside the US</cd-nt> or <cd-nt class="notranslate" translate="no" data-app-term="DexcomRegionJapan">Japan</cd-nt>.</span></li>
+        </ol>
+          <div class="sg-shares"><p>What it sends to the watch</p><ul><li class="yes"><span>Glucose</span></li><li class="no"><span><cd-nt class="notranslate" translate="no" data-app-term="Field_iob">Insulin on Board</cd-nt></span></li><li class="no"><span><cd-nt class="notranslate" translate="no" data-app-term="Field_cob">Carbs on Board</cd-nt></span></li><li class="no"><span><cd-nt class="notranslate" translate="no" data-app-term="Field_tbr">Basal Rate</cd-nt></span></li></ul></div>
+          <p class="sg-aside">If the face says <cd-nt class="notranslate" translate="no" data-app-term="StatusDexcomLogin">Check Dexcom sign-in</cd-nt>, the user name, password or region is wrong, or Share is off. After a refused sign-in the watch waits 3 hours before trying the same details again, so your account isn't locked; changing them tries again at once. Your password goes only to Dexcom.</p>
         </div>
 
         <div class="sg-panel" id="spike" data-app="spike" role="tabpanel">
@@ -410,8 +440,9 @@
         </div>
         <ol class="sg-list">
           <li><span>Open the watch face's settings in the Connect IQ app on your phone. They are also on the watch itself.</span></li>
-          <li><span>Find the setting called <cd-nt class="notranslate" translate="no" data-app-term="SettingSource">Data source</cd-nt> and choose your app: <cd-nt class="notranslate" translate="no" data-app-term="Source_aaps">AAPS</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Source_xdrip">xDrip+</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Source_spike">Spike</cd-nt> or <cd-nt class="notranslate" translate="no" data-app-term="Source_nightscout">Nightscout</cd-nt>.</span></li>
+          <li><span>Find the setting called <cd-nt class="notranslate" translate="no" data-app-term="SettingSource">Data source</cd-nt> and choose your app: <cd-nt class="notranslate" translate="no" data-app-term="Source_aaps">AAPS</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Source_xdrip">xDrip+</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Source_juggluco">Juggluco</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Source_dexcom">Dexcom Share</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Source_spike">Spike</cd-nt> or <cd-nt class="notranslate" translate="no" data-app-term="Source_nightscout">Nightscout</cd-nt>.</span></li>
           <li><span>If you use <cd-nt class="notranslate" translate="no" data-app-term="Source_nightscout">Nightscout</cd-nt>, type your site's address in this setting: <cd-nt class="notranslate" translate="no" data-app-term="SettingNightscoutUrl">Nightscout site (add ?token=... if it needs one)</cd-nt>.</span></li>
+          <li><span>If you use <cd-nt class="notranslate" translate="no" data-app-term="Source_dexcom">Dexcom Share</cd-nt>, fill in <cd-nt class="notranslate" translate="no" data-app-term="SettingDexcomUser">Dexcom user name</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="SettingDexcomPassword">Dexcom password</cd-nt> and <cd-nt class="notranslate" translate="no" data-app-term="SettingDexcomRegion">Dexcom region</cd-nt>.</span></li>
           <li><span>Set your units and your limits.</span></li>
           <li><span>Save. The settings reach the watch over Bluetooth within a minute or two.</span></li>
         </ol>
@@ -482,10 +513,10 @@
       <a href="../../terms/">Terms</a>
       <a href="../../refund/">Refund</a>
     </div>
-    <p class="legal-note">Garmin and Connect IQ are trademarks of Garmin Ltd. Beautiful Sugar is an independent watch face not affiliated with or endorsed by Garmin, <cd-nt class="notranslate" translate="no" data-app-term="Source_aaps">AAPS</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Source_xdrip">xDrip+</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Source_spike">Spike</cd-nt> or <cd-nt class="notranslate" translate="no" data-app-term="Source_nightscout">Nightscout</cd-nt>. It is not a medical device and must not be used to make treatment decisions.</p>
+    <p class="legal-note">Garmin and Connect IQ are trademarks of Garmin Ltd. Beautiful Sugar is an independent watch face not affiliated with or endorsed by Garmin, <cd-nt class="notranslate" translate="no" data-app-term="Source_aaps">AAPS</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Source_xdrip">xDrip+</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Source_juggluco">Juggluco</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Source_dexcom">Dexcom Share</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Source_spike">Spike</cd-nt> or <cd-nt class="notranslate" translate="no" data-app-term="Source_nightscout">Nightscout</cd-nt>. It is not a medical device and must not be used to make treatment decisions.</p>
   </footer>
 
-  <script src="../i18n-terms.js?v=08f16730"></script>
+  <script src="../i18n-terms.js?v=0e5ac5b8"></script>
   <script src="../../assets/i18n.js?v=c9f0ff23"></script>
   <script>
     // Mobile menu drawer. Desktop hides the button and drawer via CSS.
