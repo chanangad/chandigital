@@ -132,12 +132,13 @@
       } catch (e) {}
       document.documentElement.setAttribute("data-geo", geo);
     })();
-    // Garmin or Amazfit, also decided before paint: #amazfit in the link, or
+    // Garmin or Amazfit, also decided before paint: #amazfit or ?p=amazfit in
+    // the link (the Amazfit watch's unlock QR code uses ?p=amazfit#unlock), or
     // the visitor's last choice, else Garmin. CSS hides the other platform.
     (function () {
       var plat = "garmin";
       try {
-        if (location.hash === "#amazfit") { plat = "amazfit"; }
+        if (location.hash === "#amazfit" || /[?&]p=amazfit(&|$)/.test(location.search)) { plat = "amazfit"; }
         else {
           var saved = localStorage.getItem("padelgo.platform");
           if (saved === "amazfit" || saved === "garmin") { plat = saved; }
@@ -1171,7 +1172,7 @@
       window.addEventListener("hashchange", function () {
         if (location.hash === "#amazfit") { setPlat("amazfit", true); }
       });
-      setPlat(root.getAttribute("data-plat") || "garmin", false);
+      setPlat(root.getAttribute("data-plat") || "garmin", /[?&]p=amazfit(&|$)/.test(location.search));
     })();
   </script>
   <script src="./app.js"></script>
