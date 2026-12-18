@@ -104,8 +104,8 @@ CATALOG = [
          line='Four rings that fill toward your daily goals, in twelve colour themes.'),
     dict(key='loopface', name='LoopFace', group='faces', kind='Watch face', near=3,
          page='https://loopface.app/', store='df1d472a-ffc8-4890-8820-12cee16da2db',
-         img='w-loopface-garmin.jpg', px=760, alt='LoopFace on a Garmin watch',
-         line='Glanceable glucose for xDrip+, AAPS, Spike and Nightscout.'),
+         img='w-loopface-garmin.jpg?v=2', px=760, alt='LoopFace on a Garmin watch: glucose 145 with a rising arrow, the time 10:08 and a glucose graph',
+         line='Glanceable glucose for AAPS, xDrip+, Juggluco, Nightscout and more.'),
 ]
 # Pages that carry a rail but are not in the catalogue themselves.
 EXTRA_RAIL_PAGES = ['camremote']
