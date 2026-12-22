@@ -431,7 +431,7 @@ function injectGoogleTranslate() {
 // first, so "Table Tennis Go" is not taken as "Tennis Go". Case-sensitive:
 // "remember to drink water" is a sentence, not the app.
 const SHIELD_NAMES = [
-  "Garmin Connect IQ", "Table Tennis Go", "Beautiful Sugar", "Earn Your Beer", "Garmin Connect",
+  "Garmin Connect IQ", "Table Tennis Go", "Beautiful Sugar", "Beautiful Pulse", "Earn Your Beer", "Garmin Connect",
   "Pickleball Go", "Badminton Go", "Chan Digital", "Drink Water!", "Drink Water",
   "Connect IQ", "Goal Rings", "Pill Time!", "Pill Time", "Tennis Go", "Squash Go",
   "QRGANISER", "CamRemote", "LoopFace", "Padel Go", "ROXZONE", "FasTime", "FASTIME",
