@@ -1,0 +1,609 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Weather Go | Weather App for Garmin Watches</title>
+  <meta name="description" content="Weather Go is a weather app for Garmin watches: forecast by the hour and day, rain, wind, UV, air quality, and the best time to go out. Free while in beta.">
+  <meta name="author" content="Chan Digital">
+  <!-- PRE-LAUNCH: index, follow and the store link once the listing is live. -->
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="canonical" href="https://chandigital.in/weathergo/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Chan Digital">
+  <meta property="og:title" content="Weather Go: weather for your Garmin">
+  <meta property="og:description" content="Weather Go is a weather app for Garmin watches: forecast by the hour and day, rain, wind, UV, air quality, and the best time to go out. Free while in beta.">
+  <meta property="og:url" content="https://chandigital.in/weathergo/">
+  <meta property="og:image" content="https://chandigital.in/assets/weathergo-cover.jpg?v=79c06aad">
+  <meta property="og:image:width" content="1440">
+  <meta property="og:image:height" content="720">
+  <meta property="og:image:alt" content="Three Garmin fenix watches showing Weather Go under a blue sky with a sun and a cloud: the weather now, 24 hours of rain, and 24 hours of temperature">
+  <meta property="og:locale" content="en_US">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Weather Go: weather for your Garmin">
+  <meta name="twitter:description" content="Weather Go is a weather app for Garmin watches: forecast by the hour and day, rain, wind, UV, air quality, and the best time to go out. Free while in beta.">
+  <meta name="twitter:image" content="https://chandigital.in/assets/weathergo-cover.jpg?v=79c06aad">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Weather Go",
+  "description": "Weather Go is a weather app for Garmin watches: forecast by the hour and day, rain, wind, UV, air quality, and the best time to go out. Free while in beta.",
+  "url": "https://chandigital.in/weathergo/",
+  "applicationCategory": "WeatherApplication",
+  "operatingSystem": "Garmin Connect IQ",
+  "author": {
+    "@type": "Organization",
+    "name": "Chan Digital",
+    "url": "https://chandigital.in"
+  },
+  "screenshot": "https://chandigital.in/assets/weathergo-cover.jpg",
+  "image": "https://chandigital.in/assets/w-weathergo.jpg"
+}
+  </script>
+
+  <link rel="icon" href="../assets/cd-circle-v2.ico?v=2" sizes="32x32">
+  <link rel="icon" href="../assets/cd-circle-v2.svg" type="image/svg+xml">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/cd-circle-v2-32.png?v=2">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/cd-mark-180.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css?v=51bfd631">
+  <style>    /* Override the full-viewport-height hero from chandigital's shared CSS */
+    .hero {
+      min-height: unset;
+      padding: 48px 0 48px;
+    }
+    .hero-visual {
+      max-width: 380px;
+      width: 100%;
+    }
+
+    .hero-visual .preview {
+      aspect-ratio: 1 / 1;
+      width: 100%;
+      overflow: visible;
+    }
+
+    .hero-visual .preview img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: var(--radius-md);
+      display: block;
+    } 
+    /* Page additions (shared with QRGANISER) - unlock form, feature grid, set-up steps */
+    .rp-features {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      background: var(--line);
+      margin-bottom: 96px;
+    }
+    .rp-feature {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 28px 28px 30px;
+      background: var(--paper);
+    }
+    .rp-feature strong {
+      font-size: 0.98rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    .rp-feature span {
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    /* "More from Chan Digital" as a horizontal rail. Overrides the grid in the
+       shared stylesheet (which the four sibling product pages still use), so
+       the row scrolls instead of wrapping as the app count grows. Snap points
+       land each card at the left edge; the arrows scroll by exactly one card. */
+    .rp-siblings-rail { position: relative; }
+    .rp-siblings {
+      display: flex;
+      grid-template-columns: none;
+      gap: 20px;
+      overflow-x: auto;
+      scroll-snap-type: x proximity;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+      scroll-padding-left: 2px;
+      /* Room for the card's lift-on-hover shadow, which an overflow container
+         would otherwise clip. */
+      padding: 2px 2px 14px;
+      scrollbar-width: thin;
+      scrollbar-color: var(--line) transparent;
+    }
+    .rp-siblings::-webkit-scrollbar { height: 6px; }
+    .rp-siblings::-webkit-scrollbar-track { background: transparent; }
+    .rp-siblings::-webkit-scrollbar-thumb {
+      background: var(--line);
+      border-radius: var(--radius-pill);
+    }
+    .rp-siblings:hover::-webkit-scrollbar-thumb { background: var(--muted); }
+    .rp-siblings > .rp-sibling {
+      flex: 0 0 clamp(220px, 30%, 280px);
+      scroll-snap-align: start;
+    }
+    .rp-sibling-kicker {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .rp-rail-btn {
+      position: absolute;
+      top: calc(50% - 20px);
+      z-index: 2;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border: 1.5px solid var(--line);
+      border-radius: 50%;
+      background: var(--paper);
+      color: var(--ink);
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.10);
+      transition: border-color 150ms, transform 150ms, opacity 150ms;
+    }
+    .rp-rail-btn:hover { border-color: var(--ink); transform: scale(1.06); }
+    .rp-rail-btn[hidden] { display: none; }
+    .rp-rail-btn--prev { left: -20px; }
+    .rp-rail-btn--next { right: -20px; }
+    /* Pointer-coarse devices swipe; the arrows are for mouse users only. */
+    @media (hover: hover) and (pointer: fine) {
+      .rp-rail-btn { display: flex; }
+    }
+
+    @media (max-width: 980px) {
+      .rp-features { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 720px) {
+      .rp-features { grid-template-columns: 1fr; margin-bottom: 64px; }
+    }
+
+
+    /* Left-aligned like every other section: the page has one content edge
+       and a centred block breaks it. */
+    .qg-note {
+      max-width: 720px;
+      margin: 0 0 20px;
+      color: var(--muted);
+      font-size: 1.05rem;
+      line-height: 1.75;
+    }
+    .qg-note:last-child { margin-bottom: 96px; }
+
+    /* "How adding works" - three numbered steps in the same hairline grid as
+       the feature list, so it reads as part of the page rather than a banner. */
+    .qg-steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      background: var(--line);
+      margin: 0 0 20px;
+      padding: 0;
+      list-style: none;
+      counter-reset: qg-step;
+    }
+    .qg-step {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 28px 28px 30px;
+      background: var(--paper);
+      counter-increment: qg-step;
+    }
+    .qg-step::before {
+      content: counter(qg-step);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      margin-bottom: 4px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: var(--paper);
+      font-size: 0.85rem;
+      font-weight: 800;
+    }
+    .qg-step strong {
+      font-size: 0.98rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    .qg-step span {
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .qg-steps-cta {
+      margin: 0 0 96px;
+    }
+    @media (max-width: 720px) {
+      .qg-steps { grid-template-columns: 1fr; }
+      .qg-steps-cta { margin-bottom: 64px; }
+      .qg-note:last-child { margin-bottom: 64px; }
+    }
+      /* Live claim-code check: a spinner while the server is asked, a green tick
+       when a watch has reported the typed code, a grey mark when none has. */
+    .rp-code-check { flex-shrink: 0; display: flex; align-items: center; padding: 0 12px 0 4px; color: #1a7a3c; pointer-events: none; }
+    .rp-code-check[hidden] { display: none; }
+    .rp-code-check--verify { color: var(--muted); }
+    .rp-code-spin { flex-shrink: 0; width: 16px; height: 16px; margin: 0 14px 0 4px; border-radius: 50%; border: 2px solid var(--line); border-top-color: var(--muted); animation: rp-claim-spin 0.8s linear infinite; }
+    .rp-code-spin[hidden] { display: none; }
+    @keyframes rp-claim-spin { to { transform: rotate(360deg); } }
+    @media (prefers-reduced-motion: reduce) { .rp-code-spin { animation: none; } }
+    #claim-code-note { margin: 6px 0 0; }
+    #claim-code-note:empty { display: none; }
+
+    .qg-note a { font-weight: 700; text-decoration: underline; }
+    .cover-band { margin-bottom: 96px; }
+    @media (max-width: 720px) { .cover-band { margin-bottom: 64px; } }
+    .cover-band img { display: block; width: 100%; height: auto; aspect-ratio: 2 / 1; border-radius: var(--radius-md); }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <button class="nav-toggle" id="nav-toggle" type="button"
+            aria-expanded="false" aria-controls="nav-drawer" aria-label="Open menu">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
+    </button>
+    <a class="brand" href="../" aria-label="Chan Digital home">
+      <img class="brand-logo" src="../assets/cd-mark.svg" alt="" width="36" height="36">
+      <span>Chan Digital</span>
+    </a>
+    <nav class="site-nav" aria-label="Page navigation">
+      <a href="#features">Features</a>
+      <a href="#how-it-works">How it works</a>
+      <a href="./privacy/">Privacy</a>
+      <div class="lang-picker" data-lang-picker></div>
+    </nav>
+  </header>
+
+    <nav class="nav-drawer" id="nav-drawer" hidden aria-label="Menu">
+      <a href="../">Chan Digital</a>
+      <a href="#features">Features</a>
+      <a href="#how-it-works">How it works</a>
+      <a href="./privacy/">Privacy</a>
+    </nav>
+
+  <main id="top">
+
+    <!-- Hero -->
+    <section class="hero section">
+      <div class="hero-copy">
+        <p class="eyebrow">Widget &middot; Free beta</p>
+        <h1>Weather Go</h1>
+        <p class="hero-lede">
+          Weather for your Garmin: the hours ahead, the week, rain, wind, UV and air quality, and the best time today to go out.
+        </p>
+        <div class="hero-actions">
+          <!-- PRE-LAUNCH: "Get it on Connect IQ" goes here once the listing is live. -->
+          <a class="button button-primary" href="#features">See what it does</a>
+          <a class="button button-secondary" href="./privacy/">Privacy</a>
+        </div>
+      </div>
+
+      <div class="hero-visual" style="grid-template-columns: 1fr; max-width: 320px; justify-self: center;">
+        <div class="preview">
+          <img src="../assets/w-weathergo.jpg?v=f038b339" alt="Close-up of Weather Go on a Garmin watch: the temperature now, the sky, today's low and high, the next rain and the best time to go out" width="800" height="800">
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Features</p>
+          <h2>What it shows</h2>
+        </div>
+      </div>
+
+      <div class="rp-features">
+        <div class="rp-feature">
+          <strong>Now</strong>
+          <span>Temperature, what it feels like, today's low and high, and when the rain starts, on one screen.</span>
+        </div>
+        <div class="rp-feature">
+          <strong>24 hours and a week</strong>
+          <span>Graphs by the hour, and a week at a glance. Open any day for its own graph.</span>
+        </div>
+        <div class="rp-feature">
+          <strong>Rain and wind</strong>
+          <span>How much rain, when and how hard. Wind speed, direction and gusts on a compass.</span>
+        </div>
+        <div class="rp-feature">
+          <strong>UV and air quality</strong>
+          <span>The UV index now and at its highest, and an air quality index on the US or European scale.</span>
+        </div>
+        <div class="rp-feature">
+          <strong>Best time to go out</strong>
+          <span>Pick walk, run, ride or racket sports. It scores every hour and shows the best ones.</span>
+        </div>
+        <div class="rp-feature">
+          <strong>How sure is it?</strong>
+          <span>Two forecasts and Garmin's own, side by side for each day, so you can see if they agree.</span>
+        </div>
+        <div class="rp-feature">
+          <strong>Your places</strong>
+          <span>Weather where you are, plus up to five saved places.</span>
+        </div>
+        <div class="rp-feature">
+          <strong>Alerts from the forecast</strong>
+          <span>Thunderstorms, heavy rain, snow, ice, gusts, heat and high UV. They are not official warnings.</span>
+        </div>
+        <div class="rp-feature">
+          <strong>On your watch face</strong>
+          <span>A glance, plus rain chance, UV, air quality and go-out score for watch faces that support them.</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="how-it-works">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">How it works</p>
+          <h2>Open it and look</h2>
+        </div>
+      </div>
+
+      <ol class="qg-steps">
+        <li class="qg-step">
+          <strong>Open it</strong>
+          <span>The forecast comes through the Garmin Connect app on your phone, for the place where you are.</span>
+        </li>
+        <li class="qg-step">
+          <strong>Swipe or press DOWN</strong>
+          <span>Go through the pages: 24 hours, days, rain, wind, UV and air, best time, sun and moon.</span>
+        </li>
+        <li class="qg-step">
+          <strong>Press START for the menu</strong>
+          <span>Change your place, activity and units, or hide the pages you don't need.</span>
+        </li>
+      </ol>
+      <p class="qg-note">
+        The forecast is updated when you open the app. Without your phone it shows the last forecast with its age, or Garmin's own weather. Hourly detail covers about two days; later days come in longer steps.
+      </p>
+    </section>
+
+    <section class="section cover-band" aria-label="Weather Go on the wrist">
+      <img src="../assets/weathergo-cover.jpg?v=79c06aad" alt="Three Garmin fenix watches showing Weather Go under a blue sky with a sun and a cloud: the weather now, 24 hours of rain, and 24 hours of temperature, with the name beside them" width="1440" height="720" loading="lazy">
+    </section>
+
+    <section class="section" id="beta">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Beta</p>
+          <h2>Free while in beta</h2>
+        </div>
+      </div>
+      <p class="qg-note">
+        Everything is included and free while Weather Go is in beta. Later it will become a paid app: one payment, no subscription. Found a bug, or missing something? Tell us, it helps a lot.
+      </p>
+    </section>
+
+    <section class="section" id="privacy">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Privacy</p>
+          <h2>No account, no ads</h2>
+        </div>
+      </div>
+      <p class="qg-note">
+        Your position is rounded to about 11 km before it leaves the watch, and we don't keep a record of it. <a href="./privacy/">Privacy policy</a>.
+      </p>
+      <p class="qg-note">
+        <a href="https://www.met.no/en" target="_blank" rel="noreferrer">Data from MET Norway</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a>), combined and shortened for the watch. <a href="https://openweathermap.org/" target="_blank" rel="noreferrer">Weather data provided by OpenWeather</a>. Please don't rely on Weather Go where safety is at stake.
+      </p>
+    </section>
+
+    <!-- Everything else Chan Digital makes -->
+    <section class="section" id="more-apps">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Apps &amp; watch faces</p>
+          <h2>Other apps from Chan Digital</h2>
+        </div>
+        <a class="text-link" href="../#products">See all apps</a>
+      </div>
+      <div class="rp-siblings-rail">
+        <button type="button" class="rp-rail-btn rp-rail-btn--prev" data-rail-prev aria-label="Scroll to previous apps" hidden>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+        </button>
+        <div class="rp-siblings" data-rail>
+        <a class="rp-sibling" href="../drinkwater/">
+          <img src="../assets/w-drink-water-v2.jpg" alt="Drink Water! hydration widget on a Garmin watch"
+               width="800" height="800" loading="lazy" decoding="async">
+          <span class="rp-sibling-kicker">Widget</span>
+          <strong>Drink Water!</strong>
+          <span>Log a glass in two taps, with reminders only when you are behind.</span>
+        </a>
+        <a class="rp-sibling" href="../pilltime/">
+          <img src="../assets/w-pilltime.jpg" alt="Pill Time! medicine reminder widget on a Garmin watch"
+               width="800" height="800" loading="lazy" decoding="async">
+          <span class="rp-sibling-kicker">Widget</span>
+          <strong>Pill Time!</strong>
+          <span>Medicine reminders on your wrist, one press to log a dose.</span>
+        </a>
+        <a class="rp-sibling" href="../qrganiser/">
+          <img src="../assets/w-qrganiser-v2.jpg" alt="QRGANISER app icon: colourful QR code cards in a blue folder"
+               width="800" height="800" loading="lazy" decoding="async">
+          <span class="rp-sibling-kicker">Widget</span>
+          <strong>QRGANISER</strong>
+          <span>QR codes and barcodes on your wrist, ready at the till.</span>
+        </a>
+        <a class="rp-sibling" href="../earnyourbeer/">
+          <img src="../assets/w-earnyourbeer.jpg" alt="Earn Your Beer widget on a Garmin watch"
+               width="800" height="800" loading="lazy" decoding="async">
+          <span class="rp-sibling-kicker">Widget</span>
+          <strong>Earn Your Beer</strong>
+          <span>Turns the calories you burn into beers earned, with a sticker to share.</span>
+        </a>
+        <a class="rp-sibling" href="../sugar/">
+          <img src="../assets/w-glucoseface.jpg?v=798c06e4" alt="Close-up of Beautiful Sugar on a Garmin fenix in the Neon colours: glucose 112 with its trend and graph, basal, reading age, insulin and carbs around the time"
+               width="800" height="800" loading="lazy" decoding="async">
+          <span class="rp-sibling-kicker">Watch face</span>
+          <strong>Beautiful Sugar</strong>
+          <span>Your CGM glucose and loop data, in four layouts and nine themes.</span>
+        </a>
+        <a class="rp-sibling" href="../statesman/">
+          <img src="../assets/w-statesman.jpg?v=0ef966f0" alt="Close-up of Statesman on a black Garmin Venu 3: a blue analog dial with chrome hands and numerals, heart rate, Body Battery and steps dials, and six stats"
+               width="800" height="800" loading="lazy" decoding="async">
+          <span class="rp-sibling-kicker">Watch face</span>
+          <strong>Statesman</strong>
+          <span>An analog dial with the data you pick, in two looks and three colours.</span>
+        </a>
+        </div>
+        <button type="button" class="rp-rail-btn rp-rail-btn--next" data-rail-next aria-label="Scroll to more apps" hidden>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- Contact band -->
+    <div class="contact-band section">
+      <div>
+        <p class="eyebrow">Support</p>
+        <h2>Questions or issues?</h2>
+      </div>
+      <button type="button" class="button button-dark copy-email-btn" data-email="contact@chandigital.in" data-label="Email Chan Digital">Email Chan Digital</button>
+    </div>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 Chan Digital. All rights reserved.</p>
+    <div class="footer-links">
+      <a href="../">Chan Digital</a>
+      <a href="./privacy/">Privacy</a>
+      <a href="../terms/">Terms</a>
+      <a href="../refund/">Refund</a>
+    </div>
+    <p class="legal-note">Garmin and Connect IQ are trademarks of Garmin Ltd. Weather Go is an independent widget not affiliated with or endorsed by Garmin.</p>
+  </footer>
+
+  <script src="../assets/i18n.js?v=f5e96150"></script>
+  <script>
+    // Arrows for the "More from Chan Digital" rail. The rail itself scrolls on
+    // its own (touch, trackpad, snap points); these only exist for mouse users,
+    // and each hides itself at the end it points to, so a rail that fits on
+    // screen shows no controls at all.
+    (function () {
+      var rail = document.querySelector("[data-rail]");
+      var prev = document.querySelector("[data-rail-prev]");
+      var next = document.querySelector("[data-rail-next]");
+      if (!rail || !prev || !next) { return; }
+
+      function step() {
+        var card = rail.querySelector(".rp-sibling");
+        if (!card) { return rail.clientWidth; }
+        // One card plus the flex gap, so a click lands the next card on the
+        // same snap point rather than halfway across it.
+        var gap = parseFloat(getComputedStyle(rail).columnGap) || 0;
+        return card.getBoundingClientRect().width + gap;
+      }
+
+      function sync() {
+        // 1px of slack: fractional widths mean scrollLeft rarely reaches the
+        // exact maximum, which would leave the arrow showing with nowhere left.
+        var max = rail.scrollWidth - rail.clientWidth;
+        prev.hidden = rail.scrollLeft <= 1;
+        next.hidden = rail.scrollLeft >= max - 1;
+      }
+
+      prev.addEventListener("click", function () { rail.scrollBy({left: -step(), behavior: "smooth"}); });
+      next.addEventListener("click", function () { rail.scrollBy({left: step(), behavior: "smooth"}); });
+      rail.addEventListener("scroll", sync, {passive: true});
+      window.addEventListener("resize", sync);
+      sync();
+    })();
+  </script>
+  <script>
+    // Mobile menu drawer. Desktop hides the button and drawer via CSS.
+    (function () {
+      var toggle = document.getElementById("nav-toggle");
+      var drawer = document.getElementById("nav-drawer");
+      if (!toggle || !drawer) { return; }
+
+      function setOpen(open) {
+        drawer.hidden = !open;
+        toggle.setAttribute("aria-expanded", open ? "true" : "false");
+        toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+      }
+
+      toggle.addEventListener("click", function (event) {
+        event.stopPropagation();
+        setOpen(drawer.hidden);
+      });
+
+      drawer.addEventListener("click", function (event) {
+        if (event.target.tagName === "A") { setOpen(false); }
+      });
+
+      document.addEventListener("click", function (event) {
+        if (drawer.hidden) { return; }
+        if (!drawer.contains(event.target) && !toggle.contains(event.target)) { setOpen(false); }
+      });
+
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" && !drawer.hidden) { setOpen(false); toggle.focus(); }
+      });
+
+      window.addEventListener("resize", function () {
+        if (window.innerWidth > 720 && !drawer.hidden) { setOpen(false); }
+      });
+    })();
+  </script>
+  <script>
+    // Copy the support address rather than opening a mail client: most people
+    // on a laptop have no mail app configured, and a dead mailto: link reads
+    // as a broken page.
+    (function () {
+      var buttons = document.querySelectorAll(".copy-email-btn");
+      if (!buttons.length) { return; }
+      buttons.forEach(function (btn) {
+        var resetTimer = null;
+        btn.addEventListener("click", function () {
+          var email = btn.getAttribute("data-email");
+          var originalLabel = btn.getAttribute("data-label");
+          var showResult = function (text) {
+            clearTimeout(resetTimer);
+            btn.textContent = text;
+            resetTimer = setTimeout(function () { btn.textContent = originalLabel; }, 1800);
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(email).then(function () {
+              showResult("Copied " + email);
+            }, function () { showResult(email); });
+          } else {
+            showResult(email);
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
