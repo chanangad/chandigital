@@ -99,7 +99,7 @@
     </section>
 
         <div class="prose">
-      <span class="updated">Last updated: December 20, 2026</span>
+      <span class="updated">Last updated: December 26, 2026</span>
 
       <p><strong>In short:</strong> Beautiful Pulse reads your heart rate, <cd-nt class="notranslate" translate="no" data-app-term="Field_body_battery">Body Battery</cd-nt> and other health and activity data on the watch, from Garmin's own sensors, and draws them there. That data never leaves the watch: it isn't sent to us, to your phone or to anyone else. There's no account with us. The only thing the watch sends us is its claim code, to check whether it is unlocked. When you buy, we keep your name, email and claim code to deliver your license.</p>
 
@@ -127,9 +127,9 @@
 
       <h2>4. What the watch sends us</h2>
       <ul>
-        <li><strong>License checks</strong> - only the claim code, to chandigital.in/api/pulse, to see whether the watch is unlocked. The check goes through the Garmin Connect app on your phone. A background check sends it from time to time during the trial, every few minutes once the trial has ended and until the face is unlocked, and once a week after that.</li>
+        <li><strong>License checks</strong> - the claim code, to chandigital.in/api/pulse, to see whether the watch is unlocked. From version 1.1.1 the check also carries the version of the watch face and whether the watch has asked you for a store rating (how many times it asked, and whether the rating screen opened). It never says whether you rated or what you chose: only Garmin knows that. The check goes through the Garmin Connect app on your phone. A background check sends it from time to time during the trial, every few minutes once the trial has ended and until the face is unlocked, and once a week after that.</li>
       </ul>
-      <p>Nothing else is sent to us: no health or activity data, no settings and no location. Our server notes the claim code and when it checked in, so the unlock page can tell you whether a code you type matches a real watch.</p>
+      <p>Nothing else is sent to us: no health or activity data, no settings and no location. Our server notes the claim code and when it checked in, so the unlock page can tell you whether a code you type matches a real watch. It keeps the version and the rating-prompt note with the claim code, so we can see whether the prompt works.</p>
 
       <h2>5. Data collected when you buy</h2>
       <p>When you purchase a license at chandigital.in/pulse/, we collect:</p>
