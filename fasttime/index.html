@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>FasTime | Intermittent Fasting Tracker for Garmin</title>
-  <meta name="description" content="FasTime is an intermittent fasting tracker for Garmin watches. One press to start or end a fast, fix a forgotten start time, alerts at your goal, fasting stages, history and streaks, and backup to your phone. Free for 3 days, then a one-time unlock - no subscription.">
+  <meta name="description" content="FasTime is an intermittent fasting tracker for Garmin watches. One press to start or end a fast, fix a forgotten start time, alerts at your goal, fasting stages, history and streaks, and backup to your phone. Currently free in beta.">
   <meta name="keywords" content="Garmin intermittent fasting, fasting tracker Garmin, fasting timer watch, 16:8 Garmin, Connect IQ fasting, fasting widget Garmin">
   <meta name="author" content="Chan Digital">
   <meta name="robots" content="index, follow, max-image-preview:large">
@@ -25,7 +25,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Chan Digital">
   <meta property="og:title" content="FasTime Intermittent fasting for Garmin">
-  <meta property="og:description" content="One press to start or end a fast, alerts at your goal, stages, history and backup. Free for 3 days, one-time unlock.">
+  <meta property="og:description" content="One press to start or end a fast, alerts at your goal, stages, history and backup. Currently free in beta.">
   <meta property="og:url" content="https://chandigital.in/fasttime/">
   <meta property="og:image" content="https://chandigital.in/assets/fasttime-cover.jpg">
   <meta property="og:image:width" content="1200">
@@ -35,7 +35,7 @@
 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="FasTime Intermittent fasting for Garmin">
-  <meta name="twitter:description" content="One press to start or end a fast, alerts at your goal, stages, history and backup. Free for 3 days, one-time unlock.">
+  <meta name="twitter:description" content="One press to start or end a fast, alerts at your goal, stages, history and backup. Currently free in beta.">
   <meta name="twitter:image" content="https://chandigital.in/assets/fasttime-cover.jpg">
 
   <script type="application/ld+json">
@@ -53,16 +53,9 @@
   "offers": [
     {
       "@type": "Offer",
-      "price": "4.99",
+      "price": "0",
       "priceCurrency": "USD",
       "availability": "https://schema.org/InStock"
-    },
-    {
-      "@type": "Offer",
-      "price": "199",
-      "priceCurrency": "INR",
-      "availability": "https://schema.org/InStock",
-      "areaServed": "IN"
     }
   ],
   "author": {
@@ -604,7 +597,6 @@
     </a>
     <nav class="site-nav" aria-label="Page navigation">
       <a href="#features">Features</a>
-      <a href="#unlock">Unlock</a>
       <a href="./faq/">FAQ</a>
       <div class="lang-picker" data-lang-picker></div>
     </nav>
@@ -614,7 +606,6 @@
       <a href="../">Chan Digital</a>
       <a href="#features">Features</a>
       <a href="./backup/">Backup</a>
-      <a href="#unlock">Unlock</a>
       <a href="./faq/">FAQ</a>
     </nav>
 
@@ -626,11 +617,10 @@
         <p class="eyebrow">Widget</p>
         <h1>FasTime</h1>
         <p class="hero-lede">
-          Intermittent fasting on your Garmin watch. One press to start, one press to end, and the ring fills toward your goal. Forgot to press start? Fix the time in two clicks.
+          Intermittent fasting on your Garmin watch. One press to start, one press to end, and the ring fills toward your goal. Forgot to press start? Fix the time in two clicks. Currently free in beta.
         </p>
         <div class="hero-actions">
           <a class="button button-primary" href="https://apps.garmin.com/apps/13958c39-ae81-4137-af38-08d10a07a72e" target="_blank" rel="noreferrer">Get it on Connect IQ</a>
-          <a class="button button-secondary" href="#unlock">Unlock full access</a>
           <a class="button button-secondary" href="./faq/">FAQ</a>
         </div>
       </div>
@@ -642,8 +632,11 @@
       </div>
     </section>
 
-    <!-- Checkout -->
-    <section class="section" id="unlock">
+    <!-- Checkout. FREE BETA (27 Dec 2026): hidden while the app is free; shown only
+         when a watch on an older, paid build opens it (?tab=unlock or #unlock), so
+         a 1.0.2 trial that ends before 1.0.3 is approved can still be unlocked.
+         To charge again: remove hidden, restore the nav links and hero button. -->
+    <section class="section" id="unlock" hidden>
       <div class="section-heading">
         <div>
           <p class="eyebrow">License</p>
@@ -768,6 +761,15 @@
 
       </div>
     </section>
+
+    <script>
+      (function () {
+        var q = new URLSearchParams(location.search);
+        if (q.get("tab") === "unlock" || q.get("code") || location.hash === "#unlock") {
+          document.getElementById("unlock").hidden = false;
+        }
+      })();
+    </script>
 
     <!-- How it works -->
     <section class="section" id="how-it-works">
