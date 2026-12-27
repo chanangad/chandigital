@@ -533,6 +533,16 @@ button:focus-visible,
   letter-spacing: -0.03em;
 }
 
+/* The page and app.js both write the bare number here. */
+#stat-price-inr strong::before {
+  content: "\20B9";
+}
+
+/* Lets the checkout form shrink with the smallest phones (320px). */
+.rp-unlock > * {
+  min-width: 0;
+}
+
 .trust-strip span {
   color: var(--muted);
   font-size: 0.94rem;
@@ -1521,16 +1531,18 @@ body { top: 0 !important; }
     margin: 0 auto;
   }
 
-  /* Paired CTAs side by side instead of stacked slabs. */
+  /* Paired CTAs side by side in equal halves; a label too long for its half
+     drops the pair onto two full-width rows instead of widening the page. */
   .hero-actions {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
+    display: flex;
+    flex-wrap: wrap;
     gap: 10px;
     width: 100%;
   }
 
   .hero-actions .button {
-    width: 100%;
+    flex: 1 1 calc(50% - 12px);
+    width: auto;
     min-height: 46px;
     padding: 0 12px;
     font-size: 0.92rem;
