@@ -108,7 +108,7 @@ CATALOG = [
          line='A pixel-art world that follows your day and your weather, with your hero and your treasure.'),
     dict(key='goalrings', name='Goal Rings', group='faces', kind='Watch face', near=2, new=True,
          page='goalrings', store='6a554c05-30f4-4209-8659-3523cef1520a',
-         img='w-goalrings.jpg?v=2', px=800, alt='Goal Rings on a Garmin fenix: four coloured rings over the time, with the Goal Rings name below',
+         img='w-goalrings.jpg?v=3', px=800, alt='Goal Rings on a Garmin fenix: four coloured rings over the time, with the Goal Rings name below',
          line='Four rings that fill toward your daily goals, in twelve colour themes.'),
     dict(key='loopface', name='LoopFace', group='faces', kind='Watch face', near=3,
          page='https://loopface.app/', store='df1d472a-ffc8-4890-8820-12cee16da2db',
