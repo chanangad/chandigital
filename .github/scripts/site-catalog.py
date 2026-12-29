@@ -58,7 +58,7 @@ CATALOG = [
          line='Games, sets and tiebreaks with full deuce and advantage.'),
     dict(key='pickleball', name='Pickleball Go', group='sport', kind='Device app', near=3,
          page='pickleball', store='3664a87d-6d4e-4d39-9257-efb877f2db3f',
-         img='w-pickleball-go.jpg', px=760, alt='Pickleball Go on a Garmin watch',
+         img='w-pickleball-go.jpg?v=7afaa9b9', px=760, alt='Pickleball Go on a Garmin watch',
          line='Side-out scoring with the two-server sequence handled.'),
     dict(key='badmintongo', name='Badminton Go', group='sport', kind='Device app', near=4,
          page='badmintongo', store='58a3a8cc-b48d-431e-8575-3e06cc450cb6',
