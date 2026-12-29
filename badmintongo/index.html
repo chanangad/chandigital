@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Badminton Go | Badminton Scoring for Garmin</title>
-  <meta name="description" content="Badminton Go is the Garmin watch app for badminton - serve tracking, scoring, singles &amp; doubles, match history, and activity recording.">
-  <meta name="keywords" content="badminton Garmin app, badminton scoring watch, Garmin Connect IQ badminton, badminton serve tracker, badminton score keeper, Garmin Fenix badminton, Garmin Forerunner badminton, badminton smartwatch app, Badminton Go, badminton match tracker, badminton wearable">
+  <title>Badminton Go | Badminton Scoring for Garmin and Amazfit</title>
+  <meta name="description" content="Badminton Go is the badminton scoring app for Garmin and Amazfit watches - serve tracking, scoring, singles &amp; doubles, match history, and activity recording.">
+  <meta name="keywords" content="badminton Garmin app, badminton scoring watch, Garmin Connect IQ badminton, badminton serve tracker, badminton score keeper, Garmin Fenix badminton, Garmin Forerunner badminton, badminton smartwatch app, Badminton Go, badminton match tracker, badminton wearable, Amazfit badminton app, Zepp OS badminton, Amazfit Balance badminton, Amazfit T-Rex badminton">
   <meta name="author" content="Chan Digital">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" content="#ffffff">
@@ -24,8 +24,8 @@
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Chan Digital">
-  <meta property="og:title" content="Badminton Go for Garmin">
-  <meta property="og:description" content="Badminton scoring for Garmin - visual serve indicators, one-gesture scoring, singles &amp; doubles. One-time purchase.">
+  <meta property="og:title" content="Badminton Go for Garmin and Amazfit">
+  <meta property="og:description" content="Badminton scoring for Garmin and Amazfit watches - visual serve indicators, one-gesture scoring, singles &amp; doubles. One-time purchase.">
   <meta property="og:url" content="https://chandigital.in/badmintongo/">
   <meta property="og:image" content="https://chandigital.in/assets/og-badminton-go.jpg">
   <meta property="og:image:width" content="1200">
@@ -34,8 +34,8 @@
   <meta property="og:locale" content="en_US">
 
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Badminton Go for Garmin">
-  <meta name="twitter:description" content="Badminton scoring for Garmin - visual serve indicators, one-gesture scoring, singles &amp; doubles.">
+  <meta name="twitter:title" content="Badminton Go for Garmin and Amazfit">
+  <meta name="twitter:description" content="Badminton scoring for Garmin and Amazfit watches - visual serve indicators, one-gesture scoring, singles &amp; doubles.">
   <meta name="twitter:image" content="https://chandigital.in/assets/og-badminton-go.jpg">
 
   <script type="application/ld+json">
@@ -44,10 +44,10 @@
   "@type": "SoftwareApplication",
   "name": "Badminton Go",
   "alternateName": "Badminton Go Badminton Scorer",
-  "description": "Badminton scoring app for Garmin smartwatches. Tracks score, serve, singles and doubles rules, match history, and records a Garmin Connect activity.",
+  "description": "Badminton scoring app for Garmin and Amazfit smartwatches. Tracks score, serve, singles and doubles rules, match history, and records an activity in Garmin Connect or, on Amazfit, through the watch's Badminton workout.",
   "url": "https://chandigital.in/badmintongo/",
   "applicationCategory": "SportsApplication",
-  "operatingSystem": "Garmin Connect IQ",
+  "operatingSystem": "Garmin Connect IQ, Zepp OS",
   "offers": [
     {
       "@type": "Offer",
@@ -76,6 +76,7 @@
     "Singles and doubles support",
     "Match history",
     "Garmin Connect activity recording",
+    "Amazfit Badminton workout extension",
     "Heart rate tracking"
   ],
   "aggregateRating": {
@@ -112,6 +113,20 @@
               || tz === "Asia/Hong_Kong" || tz === "Asia/Macau") { geo = "china"; }
       } catch (e) {}
       document.documentElement.setAttribute("data-geo", geo);
+    })();
+    // Garmin or Amazfit, also decided before paint: #amazfit or ?p=amazfit in
+    // the link (the Amazfit watch's unlock QR code uses ?p=amazfit#unlock), or
+    // the visitor's last choice, else Garmin. CSS hides the other platform.
+    (function () {
+      var plat = "garmin";
+      try {
+        if (location.hash === "#amazfit" || /[?&]p=amazfit(&|$)/.test(location.search)) { plat = "amazfit"; }
+        else {
+          var saved = localStorage.getItem("badmintongo.platform");
+          if (saved === "amazfit" || saved === "garmin") { plat = saved; }
+        }
+      } catch (e) {}
+      document.documentElement.setAttribute("data-plat", plat);
     })();
   </script>
   <style>
@@ -169,6 +184,32 @@
       display: block;
     } 
     /* Badminton Go-specific additions - unlock form, feature grid, tabs */
+    .rp-spotlight {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 40px;
+      align-items: center;
+      padding: 40px;
+      margin-bottom: 96px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      background: var(--surface);
+    }
+    .rp-spotlight h2 { margin: 6px 0 12px; }
+    .rp-spotlight p { margin: 0; color: var(--muted); line-height: 1.6; max-width: 46ch; }
+    .rp-spotlight-points { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
+    .rp-spotlight-points li {
+      padding: 14px 16px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      background: var(--bg, transparent);
+    }
+    .rp-spotlight-points strong { display: block; margin-bottom: 4px; letter-spacing: -0.01em; color: var(--ink); }
+    .rp-spotlight-points span { font-size: 0.9rem; color: var(--muted); line-height: 1.5; }
+    .rp-spotlight .rp-cta-group { margin-top: 20px; }
+    @media (max-width: 860px) {
+      .rp-spotlight { grid-template-columns: 1fr; padding: 28px 22px; gap: 24px; }
+    }
     .rp-features {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -219,6 +260,33 @@
     .rp-unlock-card .eyebrow {
       margin-bottom: 16px;
     }
+    /* Platform switch (Garmin / Amazfit). Content for one platform only carries
+       data-only; the html[data-plat] set in <head> hides the other one. */
+    [data-plat="garmin"] [data-only="amazfit"],
+    [data-plat="amazfit"] [data-only="garmin"] { display: none !important; }
+    .plat-switch {
+      display: inline-flex;
+      gap: 4px;
+      padding: 4px;
+      margin: 4px 0 22px;
+      border: 1.5px solid var(--line);
+      border-radius: var(--radius-pill);
+      background: var(--paper);
+    }
+    .plat-btn {
+      padding: 8px 20px;
+      border: 0;
+      border-radius: var(--radius-pill);
+      background: transparent;
+      color: var(--muted);
+      font: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 150ms, color 150ms;
+    }
+    .plat-btn[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+    .plat-btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
     .rp-panel { display: none; }
     .rp-panel--active { display: block; }
     .rp-field {
@@ -539,6 +607,7 @@
     </a>
     <nav class="site-nav" aria-label="Page navigation">
       <a href="#features">Features</a>
+      <a href="#amazfit">Amazfit</a>
       <a href="#unlock">Unlock</a>
       <a href="./faq/">FAQ</a>
       <div class="lang-picker" data-lang-picker></div>
@@ -548,6 +617,7 @@
     <nav class="nav-drawer" id="nav-drawer" hidden aria-label="Menu">
       <a href="../">Chan Digital</a>
       <a href="#features">Features</a>
+      <a href="#amazfit">Amazfit</a>
       <a href="#unlock">Unlock</a>
       <a href="./faq/">FAQ</a>
     </nav>
@@ -559,27 +629,39 @@
       <div class="hero-copy">
         <p class="eyebrow">Badminton activity</p>
         <h1>Badminton Go</h1>
-        <p class="hero-lede">
+        <div class="plat-switch" role="group" aria-label="Watch">
+          <button type="button" class="plat-btn" data-plat-btn="garmin" aria-pressed="true">Garmin</button>
+          <button type="button" class="plat-btn" data-plat-btn="amazfit" aria-pressed="false">Amazfit</button>
+        </div>
+        <p class="hero-lede" data-only="garmin">
           A Garmin watch app for badminton players - rally-point scoring to 21 with correct service-court logic, one-gesture point entry, singles and doubles, and every match saved to Garmin Connect as a recorded activity.
+        </p>
+        <p class="hero-lede" data-only="amazfit">
+          An Amazfit watch app for badminton players - rally-point scoring to 21 with correct service-court logic, one-tap point entry, singles and doubles, and the score kept right inside the watch's Badminton workout, which records the activity to the Zepp app.
         </p>
         <div class="hero-actions">
           <a class="button button-primary" href="#unlock">Unlock full access</a>
-          <a class="button button-secondary" href="https://apps.garmin.com/apps/58a3a8cc-b48d-431e-8575-3e06cc450cb6" target="_blank" rel="noreferrer">View on Connect IQ</a>
+          <a class="button button-secondary" data-only="garmin" href="https://apps.garmin.com/apps/58a3a8cc-b48d-431e-8575-3e06cc450cb6" target="_blank" rel="noreferrer">View on Connect IQ</a>
+          <a class="button button-secondary" data-only="amazfit" href="./faq/#amazfit">Amazfit FAQ</a>
         </div>
       </div>
 
       <div class="hero-visual" style="grid-template-columns: 1fr; max-width: 320px; justify-self: center;">
         <div class="preview">
-          <img src="../assets/w-badminton-go.jpg" alt="Badminton Go badminton scoring app on a Garmin watch" width="900" height="900">
+          <img src="../assets/w-badminton-go.jpg" alt="Badminton Go badminton scoring app on a watch" width="900" height="900">
         </div>
       </div>
     </section>
 
     <!-- Stats strip -->
     <div class="trust-strip section" style="margin-top: 0; margin-bottom: 96px;">
-      <div id="stat-rating">
+      <div id="stat-rating" data-only="garmin">
         <strong>4.9 ★</strong>
         <span>From 49 Connect IQ reviews</span>
+      </div>
+      <div data-only="amazfit">
+        <strong>Zepp OS 3.6+</strong>
+        <span>Amazfit watches</span>
       </div>
       <div id="stat-price-intl">
         <strong>$8.99</strong>
@@ -589,9 +671,13 @@
         <strong>399</strong>
         <span>One-time purchase</span>
       </div>
-      <div>
+      <div data-only="garmin">
         <strong>24h</strong>
         <span>Free trial</span>
+      </div>
+      <div data-only="amazfit">
+        <strong>5</strong>
+        <span>Free matches</span>
       </div>
     </div>
 
@@ -619,12 +705,13 @@
                 <div class="rp-prefix-wrap">
                   <span class="rp-prefix" aria-hidden="true">RP-</span>
                   <input id="claim-code-input" name="claim-code" type="text" required placeholder="4839 2017 5264" autocomplete="off" spellcheck="false"
-                         inputmode="numeric" pattern="[0-9 \-]*">
+                         inputmode="numeric" pattern="[0-9 \-]*" aria-describedby="claim-code-hint">
                   <span id="claim-code-spin" class="rp-code-spin" role="img" aria-label="Checking the code" hidden></span>
                   <span id="claim-code-check" class="rp-code-check" role="img" aria-label="Watch found" hidden><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
                   <span id="claim-code-warn" class="rp-code-check rp-code-check--verify" role="img" aria-label="Please verify this code" hidden><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="8.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="10" cy="6.4" r="1.2" fill="currentColor"/><path d="M10 9.2v5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span>
                 </div>
                 <p id="claim-code-note" class="rp-status" role="status" aria-live="polite"></p>
+                <p class="rp-field-hint" id="claim-code-hint" data-only="amazfit">On the watch: <cd-nt class="notranslate" translate="no" data-app-term="AboutMenuItem">About</cd-nt> in the Badminton Go main menu, or the unlock screen after the free matches.</p>
               </div>
               <div class="rp-field-row">
                 <div class="rp-field">
@@ -713,9 +800,10 @@
               <span class="rp-price-amount"><span class="rp-price-num">₹399</span> <span class="rp-price-tax">incl. tax</span></span>
             </div>
           </div>
-          <p>One-time purchase. No subscription, no hidden fees. The app is yours permanently on your Garmin device.</p>
+          <p data-only="garmin">One-time purchase. No subscription, no hidden fees. The app is yours permanently on your Garmin device.</p>
+          <p data-only="amazfit">The first 5 matches are free, then a one-time purchase. No subscription, no hidden fees. The app is yours permanently on your Amazfit watch. A license unlocks one watch.</p>
           <div class="rp-cta-group">
-            <a class="button button-primary" href="https://apps.garmin.com/apps/58a3a8cc-b48d-431e-8575-3e06cc450cb6" target="_blank" rel="noreferrer">View on Garmin Connect IQ</a>
+            <a class="button button-primary" data-only="garmin" href="https://apps.garmin.com/apps/58a3a8cc-b48d-431e-8575-3e06cc450cb6" target="_blank" rel="noreferrer">View on Garmin Connect IQ</a>
             <a class="button button-secondary" href="./faq/">FAQ</a>
           </div>
         </div>
@@ -739,7 +827,8 @@
         </div>
         <div class="rp-feature">
           <strong>One-gesture scoring</strong>
-          <span>Swipe down for your point, up for your opponent's - physical buttons work too, mid-rally sweat and all.</span>
+          <span data-only="garmin">Swipe down for your point, up for your opponent's - physical buttons work too, mid-rally sweat and all.</span>
+          <span data-only="amazfit">Inside the Badminton workout, tap the bottom half for your point and the top half for theirs. Opened as an app, buttons and swipes work too.</span>
         </div>
         <div class="rp-feature">
           <strong>Singles &amp; doubles</strong>
@@ -751,13 +840,43 @@
         </div>
         <div class="rp-feature">
           <strong>Match timer</strong>
-          <span>Rally scoring to 21, win by 2, capped at 30 - across a best-of-three match.</span>
+          <span data-only="garmin">Rally scoring to 21, win by 2, capped at 30 - across a best-of-three match.</span>
+          <span data-only="amazfit">Rally scoring to 21 (or any target from 5 to 50), win by 2, capped at 30 - one game at a time, with <cd-nt class="notranslate" translate="no" data-app-term="MenuNextGame">Next Game</cd-nt> carrying on in the same workout.</span>
         </div>
         <div class="rp-feature">
           <strong>Activity recording</strong>
-          <span>Average and max heart rate, calories and match time saved to Garmin Connect, with per-game scores in the activity.</span>
+          <span data-only="garmin">Average and max heart rate, calories and match time saved to Garmin Connect, with per-game scores in the activity.</span>
+          <span data-only="amazfit">Run Badminton Go inside the watch's Badminton workout: the watch records heart rate, calories and duration and syncs them to the Zepp app.</span>
         </div>
       </div>
+    </section>
+
+    <!-- Amazfit -->
+    <section class="section rp-spotlight" id="amazfit" data-only="amazfit">
+      <div>
+        <p class="eyebrow">Amazfit &middot; Zepp OS</p>
+        <h2>Badminton Go on Amazfit watches</h2>
+        <p>
+          Badminton Go runs on Amazfit watches with Zepp OS 3.6 or newer, such as the Balance, Active 2, T-Rex 3, Cheetah and Bip 6. Get it from the Zepp App Store. The first 5 matches are free, then unlock it here with a one-time purchase.
+        </p>
+        <div class="rp-cta-group">
+          <a class="button button-primary" href="#unlock">Unlock full access</a>
+        </div>
+      </div>
+      <ul class="rp-spotlight-points">
+        <li>
+          <strong>Inside the Badminton workout</strong>
+          <span>Add Badminton Go as a Workout Extension page in the watch's Badminton workout. The watch records heart rate, calories and duration and syncs them to the Zepp app, while Badminton Go keeps the score - tap the top half for their point, the bottom half for yours.</span>
+        </li>
+        <li>
+          <strong>Or as a normal app</strong>
+          <span>Open it from the app list and score with taps, buttons or swipes. Used this way it keeps the score but does not record a workout.</span>
+        </li>
+        <li>
+          <strong>Where to find your claim code</strong>
+          <span>Open Badminton Go and go to <cd-nt class="notranslate" translate="no" data-app-term="AboutMenuItem">About</cd-nt> in the main menu - it shows your claim code, license status and free matches left. The unlock screen at the end of the trial shows it too. A license unlocks one watch, so a Garmin purchase does not cover an Amazfit watch.</span>
+        </li>
+      </ul>
     </section>
 
     <!-- Sport-specific content -->
@@ -769,11 +888,14 @@
         </div>
       </div>
       <div class="studio-grid">
-        <p>
+        <p data-only="garmin">
           Badminton Go uses modern rally-point scoring - every rally is a point, games go to 21 (win by 2, capped at 30), and it tracks games and the match across a best-of-three without you counting. Points land with a single swipe or button press, so you score between rallies without breaking rhythm, and a deuce indicator appears once both players reach 20.
         </p>
+        <p data-only="amazfit">
+          Badminton Go uses modern rally-point scoring - every rally is a point, games go to 21 (win by 2, capped at 30) or any target from 5 to 50, and the games you have won sit on the court without you counting. Points land with a single tap on the screen, so you score between rallies without breaking rhythm, and a deuce indicator appears once both players reach 20.
+        </p>
         <p>
-          Service in badminton depends on the server's score - right service court when it's even, left when it's odd - and Badminton Go shows the correct court on a live diagram every point. In doubles it keeps the serving order, sides and a shuttle icon on the current server clear. When you finish, the match saves to Garmin Connect as a recorded activity with average and max heart rate, calories, elapsed time and per-game scores.
+          Service in badminton depends on the server's score - right service court when it's even, left when it's odd - and Badminton Go shows the correct court on a live diagram every point. In doubles it keeps the serving order, sides and a shuttle icon on the current server clear. <span data-only="garmin">When you finish, the match saves to Garmin Connect as a recorded activity with average and max heart rate, calories, elapsed time and per-game scores.</span><span data-only="amazfit">Run Badminton Go inside the watch's Badminton workout and the watch records the workout - heart rate, calories and duration - to the Zepp app, while Badminton Go keeps the score.</span>
         </p>
       </div>
       <figure class="rp-explainer">
@@ -871,11 +993,35 @@
       <a href="../terms/">Terms</a>
       <a href="../refund/">Refund</a>
     </div>
-    <p class="legal-note">Garmin and Connect IQ are trademarks of Garmin Ltd. Badminton Go is an independent app not affiliated with or endorsed by Garmin.</p>
+    <p class="legal-note">Garmin and Connect IQ are trademarks of Garmin Ltd. Amazfit and Zepp are trademarks of Zepp Health. Badminton Go is an independent app not affiliated with or endorsed by Garmin or Zepp Health.</p>
   </footer>
 
+  <script>
+    // Garmin / Amazfit switch. The choice is remembered; the "Amazfit" nav
+    // link and a #amazfit link switch to Amazfit.
+    (function () {
+      var root = document.documentElement;
+      var btns = Array.prototype.slice.call(document.querySelectorAll("[data-plat-btn]"));
+      function setPlat(plat, save) {
+        root.setAttribute("data-plat", plat);
+        btns.forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-plat-btn") === plat)); });
+        if (save) { try { localStorage.setItem("badmintongo.platform", plat); } catch (e) {} }
+      }
+      btns.forEach(function (b) {
+        b.addEventListener("click", function () { setPlat(b.getAttribute("data-plat-btn"), true); });
+      });
+      document.addEventListener("click", function (ev) {
+        var a = ev.target.closest && ev.target.closest('a[href="#amazfit"]');
+        if (a) { setPlat("amazfit", true); }
+      });
+      window.addEventListener("hashchange", function () {
+        if (location.hash === "#amazfit") { setPlat("amazfit", true); }
+      });
+      setPlat(root.getAttribute("data-plat") || "garmin", /[?&]p=amazfit(&|$)/.test(location.search));
+    })();
+  </script>
   <script src="./app.js"></script>
-  <script src="./i18n-terms.js?v=56f3c1c9"></script>
+  <script src="./i18n-terms.js?v=fdb7442f"></script>
   <script src="../assets/i18n.js?v=603ce8d9"></script>
   <script>
     const unlockStatus = document.getElementById("unlock-status");
