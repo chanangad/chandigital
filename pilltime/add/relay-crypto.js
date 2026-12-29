@@ -16,6 +16,13 @@ export const MAGIC = "pill1";
 export const MAX_PLAINTEXT = 4096;
 export const MAX_MEDS = 20;
 export const MAX_TIMES = 6;
+// The most doses a day one list may schedule, over all its meds. Every key
+// press on the watch walks the day's doses inside a fixed budget (its
+// watchdog). On the simulated Venu 3S (December 2026) the watch handled 60
+// a day at any hour but not 80 late in the evening, when tomorrow's doses
+// are on the list too; 48 leaves room for quiet hours and slower passes.
+// Relay.MAX_DOSES on the watch refuses a longer list with the same count.
+export const MAX_DOSES = 48;
 
 export const TYPE = { DAILY: 0, WEEKDAYS: 1, CYCLE: 2, INTERVAL: 3, PRN: 4 };
 export const FLAG = { CRITICAL: 1, STOCK: 2, PAUSED: 4 };
@@ -46,6 +53,23 @@ export async function uploadId(code) {
 //! Days since 1970-01-01 for a local calendar date, as the watch counts them.
 export function dayNumber(date) {
   return Math.round(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / 86400000);
+}
+
+//! How many doses a wire med schedules on a day it is taken: its times, or
+//! for an every-N-hours med how many fit in a day, up to its daily cap.
+//! An as-needed med schedules none. Must match Relay.dosesPerDay.
+export function dosesPerDay(w) {
+  if (w.type === TYPE.PRN) return 0;
+  if (w.type === TYPE.INTERVAL) {
+    const fit = Math.ceil(1440 / Math.max(30, int(w.p1)));
+    return w.p2 > 0 && w.p2 < fit ? int(w.p2) : fit;
+  }
+  return Math.min((w.times || []).length, MAX_TIMES);
+}
+
+//! Doses a day over a whole list of wire meds, to hold against MAX_DOSES.
+export function listDoses(meds) {
+  return meds.reduce((n, w) => n + dosesPerDay(w), 0);
 }
 
 const clean = (s) => String(s ?? "").replace(/[\u001e\u001f]/g, " ").trim();

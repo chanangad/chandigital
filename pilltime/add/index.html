@@ -397,8 +397,8 @@
 </dialog>
 
 <script type="module">
-import { encryptMeds, openParcel, relayId, uploadId, normaliseCode, dayNumber, toWire, fromWire, MAX_MEDS, MAX_TIMES } from "./relay-crypto.js?v=7240dfc7";
-import { STRINGS, LANGUAGES, pickLanguage, rememberLanguage } from "./strings.js?v=893bcc9e";
+import { encryptMeds, openParcel, relayId, uploadId, normaliseCode, dayNumber, toWire, fromWire, listDoses, MAX_MEDS, MAX_TIMES, MAX_DOSES } from "./relay-crypto.js?v=c29226f2";
+import { STRINGS, LANGUAGES, pickLanguage, rememberLanguage } from "./strings.js?v=71d5f00c";
 
 let lang = pickLanguage();
 const t = (key, vars = {}) => {
@@ -759,6 +759,15 @@ $("editor").addEventListener("submit", (e) => {
     m.stockRev = (editing ? editing.stockRev : 0) + 1;
   }
   m.stock = stock;
+  // The watch can only walk so many doses a day (MAX_DOSES): say so here,
+  // while the med is still open to change, not only at the send. A list
+  // that is already over (saved before the limit, loaded from the watch)
+  // can still be edited as long as the edit does not add doses.
+  const doses = listDoses([...state.meds.filter((x) => x !== editing), m].map(toWire));
+  if (doses > MAX_DOSES && doses > listDoses(state.meds.map(toWire))) {
+    tell(t("fullTitle"), t("tooManyDoses", { n: MAX_DOSES, have: doses }));
+    return;
+  }
   if (editing) {
     state.meds = state.meds.map((x) => (x === editing ? m : x));
   } else {
@@ -1001,6 +1010,10 @@ document.addEventListener("visibilitychange", () => {
 
 $("sendBtn").addEventListener("click", async () => {
   const code = normaliseCode($("code").value);
+  // A list saved before the limit, loaded from the watch or scanned can be
+  // over it; the watch would refuse it (Relay.TOO_MANY).
+  const doses = listDoses(state.meds.map(toWire));
+  if (doses > MAX_DOSES) { tell(t("fullTitle"), t("tooManyDoses", { n: MAX_DOSES, have: doses })); return; }
   const missing = watchMissing();
   if (missing.length && !(await ask(t("watchMissing", { names: namesOf(missing) }),
       { ok: t("remove"), cancel: t("keep"), danger: true }))) return;
