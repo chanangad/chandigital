@@ -69,6 +69,10 @@ CATALOG = [
          img='w-tabletennis-go.jpg', px=760, alt='Table Tennis Go on a Garmin watch',
          line='Games to 11 with the serve switching itself every two points.'),
 
+    dict(key='weatherhours', name='Weather Hours', group='widgets', kind='Widget', near=1, new=True,
+         page='weatherhours', store='d469d41c-453d-4485-b295-24f1650f0125',
+         img='w-weatherhours.jpg?v=02d36b97', px=800, alt="Close-up of Weather Hours on a Garmin watch: the next 12 hours of weather around a clock, with the temperature now, what it feels like, and today's high and low in the middle",
+         line='The hourly and 7-day forecast, rain, wind and UV, and the best time to go out.'),
     dict(key='fasttime', name='FasTime', group='widgets', kind='Widget', near=1, new=True,
          page='fasttime', store='13958c39-ae81-4137-af38-08d10a07a72e',
          img='w-fasttime.jpg', px=800, alt='FasTime app icon: a bowl under a rising sun',

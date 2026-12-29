@@ -435,7 +435,7 @@ const SHIELD_NAMES = [
   "Pickleball Go", "Badminton Go", "Chan Digital", "Drink Water!", "Drink Water",
   "Connect IQ", "Goal Rings", "Pill Time!", "Pill Time", "Tennis Go", "Squash Go",
   "QRGANISER", "CamRemote", "LoopFace", "Padel Go", "ROXZONE", "FasTime", "FASTIME",
-  "Zepp OS", "Frolic", "Statesman"
+  "Zepp OS", "Frolic", "Statesman", "Weather Hours"
 ];
 
 function isShielded(el) {
