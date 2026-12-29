@@ -96,9 +96,9 @@
     </section>
 
     <div class="prose">
-      <span class="updated">Last updated: December 26, 2026</span>
+      <span class="updated">Last updated: December 29, 2026</span>
 
-      <p><strong>In short:</strong> no account, no ads, no tracking. To get a forecast, the watch sends us a place rounded to about 11 km, and we don't keep a record of who asked for which place.</p>
+      <p><strong>In short:</strong> no account and no ads. To get a forecast, the watch sends us a place rounded to about 11 km, and we don't keep a record of who asked for which place. Once a day it also tells us that the app is in use, under a code that says nothing about you and without any place.</p>
 
       <h2>1. Who we are</h2>
       <p>Chan Digital ("we", "us", "our") operates the Weather Hours app for Garmin watches and the website at <a href="https://chandigital.in/weatherhours/">chandigital.in/weatherhours/</a>. Contact us at <button type="button" class="copy-email-inline copy-email-btn" data-email="contact@chandigital.in" data-label="contact@chandigital.in">contact@chandigital.in</button>.</p>
@@ -109,6 +109,7 @@
         <li><strong>Your saved places</strong> - up to five, with their names and positions.</li>
         <li><strong>Your last position</strong>, so the app can show a forecast before the watch finds you again.</li>
         <li><strong>Settings</strong> - units, activity, forecast source and pages - and whether you were asked for a rating.</li>
+        <li><strong>The watch's code</strong> for this app, and how often you opened each page since the last daily check-in.</li>
       </ul>
       <p>Removing the app from the watch removes these.</p>
 
@@ -117,8 +118,16 @@
       <ul>
         <li><strong>For a forecast</strong> - the place's latitude and longitude, rounded on the watch to 0.1 degree (about 11 km); where you are, also your height above sea level to the nearest 100 m and your time zone; the forecast source you chose and the app's version.</li>
         <li><strong>For a place you type</strong> - the name you typed, to find where it is.</li>
+        <li><strong>A daily check-in</strong> - at most once a day, separately from the forecast and without any place:
+          <ul>
+            <li>the watch's code, "WG-" and 12 digits. The watch makes it for this app alone; it is not your serial number, and it cannot be matched with other apps. It is shown on the app's last page;</li>
+            <li>the app's version, your watch model and its language;</li>
+            <li>how often each page of the app was opened since the last check-in;</li>
+            <li>whether the app has asked Garmin to show its rating screen, whether the screen opened, and how often you chose to rate in the menu - never what you rated.</li>
+          </ul>
+        </li>
       </ul>
-      <p>We do not send or receive your name, your Garmin account, an identifier for your watch, or any health or activity data.</p>
+      <p>We do not send or receive your name, your Garmin account, your watch's serial number, or any health or activity data.</p>
 
       <h2>4. What our server does with it</h2>
       <p>Our server asks the weather services below for that rounded place, and sends the forecast back. The services see the request coming from our server, not from you.</p>
@@ -126,7 +135,8 @@
         <li><strong>MET Norway</strong> receives the rounded place and height.</li>
         <li><strong>OpenWeather</strong> receives the rounded place, and place names typed for a search.</li>
       </ul>
-      <p>The weather for a place is kept for up to 12 hours, and the position of a place name for up to 30 days, so the next person asking for the same place gets it faster. These copies hold weather and map positions only, with nothing about who asked. We have no database of users or positions.</p>
+      <p>The weather for a place is kept for up to 12 hours, and the position of a place name for up to 30 days, so the next person asking for the same place gets it faster. These copies hold weather and map positions only, with nothing about who asked. We have no database of positions.</p>
+      <p>From the daily check-in we keep, for each code: when we first and last heard from it, on how many days, the app's version, the watch model, the language, and the rating details above. Page openings are only added to that day's totals for everyone. We use this to know how many watches use the app, which ones to test on and which pages matter, and for nothing else. We do not share or sell it. To have your watch's entry deleted, email us the code. If you then open the app again, it checks in again.</p>
       <p>Our server runs on Cloudflare, which, like any web host, handles your phone's network (IP) address to deliver the reply and to protect the service. We do not store it. If something fails, the server notes which service failed, not the place.</p>
 
       <h2>5. Garmin</h2>
