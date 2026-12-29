@@ -54,7 +54,7 @@ CATALOG = [
          line='PAR or English scoring, with the service box tracked every rally.'),
     dict(key='tennis', name='Tennis Go', group='sport', kind='Device app', near=2,
          page='tennis', store='c4e0d92b-5e7b-4dde-940d-0f54ebd69922',
-         img='w-tennis-go.jpg', px=760, alt='Tennis Go on a Garmin watch',
+         img='w-tennis-go.jpg?v=5202a084', px=760, alt='Tennis Go on a Garmin watch',
          line='Games, sets and tiebreaks with full deuce and advantage.'),
     dict(key='pickleball', name='Pickleball Go', group='sport', kind='Device app', near=3,
          page='pickleball', store='3664a87d-6d4e-4d39-9257-efb877f2db3f',
