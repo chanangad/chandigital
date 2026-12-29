@@ -46,7 +46,7 @@ CATALOG = [
          line='HYROX race mode, simulations, roxzone tracking and GPS pacing.'),
     dict(key='padel', name='Padel Go', group='sport', kind='Device app', near=1,
          page='padel', store='3f718124-ae33-4086-a695-06ed70efd676',
-         img='w-padel-go.jpg', px=760, alt='Padel Go on a Garmin watch',
+         img='w-padel-go.jpg?v=d5cdb477', px=760, alt='Padel Go on a Garmin watch',
          line='Padel scoring with Golden, Silver or Star Point, built for doubles.'),
     dict(key='squash', name='Squash Go', group='sport', kind='Device app', near=6,
          page='squash', store='d7b2e447-49fa-4b8d-aeca-29335cc0c5ba',
