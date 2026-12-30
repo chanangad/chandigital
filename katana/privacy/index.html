@@ -101,7 +101,7 @@
     <div class="prose">
       <span class="updated">Last updated: December 30, 2026</span>
 
-      <p><strong>In short:</strong> Katana reads your heart rate, <cd-nt class="notranslate" translate="no" data-app-term="Field_body_battery">Body Battery</cd-nt> and other data on the watch and draws them there. It sends nothing to us. There's no account and, while Katana is free, nothing to buy.</p>
+      <p><strong>In short:</strong> Katana reads your heart rate, <cd-nt class="notranslate" translate="no" data-app-term="Field_body_battery">Body Battery</cd-nt> and other data on the watch and draws them there. We never receive your health data or your location. From version 1.2.2, the watch tells us once a day that Katana is in use, under a code that says nothing about you. There's no account and, while Katana is free, nothing to buy.</p>
 
       <h2>1. Who we are</h2>
       <p>Chan Digital ("we", "us", "our") operates the Katana watch face for Garmin and the website at <a href="https://chandigital.in/katana/">chandigital.in/katana/</a>. Contact us at <button type="button" class="copy-email-inline copy-email-btn" data-email="contact@chandigital.in" data-label="contact@chandigital.in">contact@chandigital.in</button>.</p>
@@ -115,20 +115,26 @@
         <li><strong>Data from our other apps</strong> - only if you choose <cd-nt class="notranslate" translate="no" data-app-term="Field_water">Hydration</cd-nt> or <cd-nt class="notranslate" translate="no" data-app-term="Field_beers">Beers</cd-nt>: the number that Drink Water! or Earn Your Beer shares on the watch.</li>
         <li><strong>Watch status and settings</strong> - the battery level, solar intensity, the number of notifications (not what they say), your units, and the watch's own ID.</li>
       </ul>
-      <p>All of this stays on the watch. It is used only to draw the face, and is never sent to us or to anyone else.</p>
+      <p>All of this is used on the watch to draw the face. None of it is sent to us or to anyone else, except the code worked out from the watch's ID, described in section 4.</p>
 
       <h2>3. What the watch stores</h2>
       <p>Katana stores, in Garmin's app storage on the watch:</p>
       <ul>
         <li><strong>Settings</strong> - the style, colours and what each spot shows. Settings you change on your phone pass through Garmin's settings service, as for any watch face.</li>
         <li><strong>Location</strong> - on watches where Katana works out <cd-nt class="notranslate" translate="no" data-app-term="Field_sun">Sunrise/Sunset</cd-nt> itself, the last place used, so the times survive a restart.</li>
-        <li><strong>License state</strong> - a code worked out from the watch's ID, and when you first used the face. The free version does not send it anywhere.</li>
+        <li><strong>License state</strong> - a code worked out from the watch's ID, when you first used the face, the last day you used it, and the last day it was counted (section 4).</li>
         <li><strong>Rating prompt</strong> - whether and when it asked you to rate the face, so it doesn't keep asking.</li>
       </ul>
       <p>It does not store your health or activity data.</p>
 
       <h2>4. What the watch sends us</h2>
-      <p>Nothing. The free version makes no connection to our servers.</p>
+      <p>Version 1.2.1 and earlier versions do not send us anything. Version 1.2.2 and later versions send a short daily message, so we can count how many watches use Katana. The watch sends it through your phone, at most once a day and only on days you use Katana. It contains:</p>
+      <ul>
+        <li>the watch's code, "KA-" and 12 digits. The watch makes it for this app alone; it is not your serial number, and it cannot be matched with other apps;</li>
+        <li>the version of Katana, your watch model and its language.</li>
+      </ul>
+      <p>We do not receive your name, your Garmin account, your watch's serial number, your location, or any health or activity data.</p>
+      <p>We store the code with the version, watch model and language, the first and last time it was seen, and the number of days it was used. We use this only to count watches and to decide which watches and languages to work on. Our server and its database run on Cloudflare, which handles your internet address to deliver the request; we do not store it. We do not share or sell these counts. Nothing in an entry says whose watch it is, so we cannot look one up by name or email address.</p>
 
       <h2>5. If you email us</h2>
       <p>We use your email address and what you write only to answer you. We do not sell, rent or share your personal data for marketing.</p>
