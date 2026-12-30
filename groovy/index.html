@@ -1,0 +1,680 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Groovy: Big Funky Digits, a Watch Face for Garmin</title>
+  <meta name="description" content="A watch face for Garmin with four big, soft digits that fill the screen: hours on top, minutes below. Twenty colour themes, solid or outlined digits, and the date if you want it. Free in beta.">
+  <meta name="keywords" content="Groovy watch face, big digits watch face Garmin, retro watch face Garmin, funky watch face, colourful watch face Garmin, large numbers watch face, digital watch face Garmin, MIP watch face Garmin, AMOLED watch face Garmin, free Garmin watch face">
+  <meta name="author" content="Chan Digital">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="canonical" href="https://chandigital.in/groovy/">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://chandigital.in/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Groovy",
+      "item": "https://chandigital.in/groovy/"
+    }
+  ]
+}
+  </script>
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Chan Digital">
+  <meta property="og:title" content="Groovy: a watch face for Garmin with big, funky digits">
+  <meta property="og:description" content="A watch face for Garmin with four big, soft digits that fill the screen: hours on top, minutes below. Twenty colour themes, solid or outlined digits, and the date if you want it. Free in beta.">
+  <meta property="og:url" content="https://chandigital.in/groovy/">
+  <meta property="og:image" content="https://chandigital.in/assets/groovy-cover.jpg?v=8958b731">
+  <meta property="og:image:width" content="1440">
+  <meta property="og:image:height" content="720">
+  <meta property="og:image:alt" content="A Garmin watch showing Groovy, its four big digits filling the screen, beside the name Groovy, with a cream, orange and brown stripe behind">
+  <meta property="og:locale" content="en_US">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Groovy: a watch face for Garmin with big, funky digits">
+  <meta name="twitter:description" content="A watch face for Garmin with four big, soft digits that fill the screen: hours on top, minutes below. Twenty colour themes, solid or outlined digits, and the date if you want it. Free in beta.">
+  <meta name="twitter:image" content="https://chandigital.in/assets/groovy-cover.jpg?v=8958b731">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Groovy",
+  "alternateName": "Groovy Watch Face",
+  "description": "A watch face for Garmin with four big, soft digits that fill the screen: hours on top, minutes below. Twenty colour themes, solid or outlined digits, and the date if you want it.",
+  "url": "https://chandigital.in/groovy/",
+  "applicationCategory": "LifestyleApplication",
+  "applicationSubCategory": "Watch face",
+  "operatingSystem": "Garmin Connect IQ",
+  "offers": [
+    {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD",
+      "availability": "https://schema.org/PreOrder"
+    }
+  ],
+  "author": {
+    "@type": "Organization",
+    "name": "Chan Digital",
+    "url": "https://chandigital.in"
+  },
+  "screenshot": "https://chandigital.in/assets/groovy-cover.jpg?v=8958b731",
+  "image": "https://chandigital.in/assets/w-groovy.jpg?v=e7497179",
+  "featureList": [
+    "Four big digits that follow the round screen",
+    "Twenty colour themes, each also with a black background",
+    "Solid or outlined hours and minutes",
+    "Optional date in six kinds of lettering",
+    "Always-on time in thin outlines on AMOLED watches",
+    "Settings on the watch or on your phone"
+  ]
+}
+  </script>
+
+  <link rel="icon" href="../assets/cd-circle-v2.ico?v=2" sizes="32x32">
+  <link rel="icon" href="../assets/cd-circle-v2.svg" type="image/svg+xml">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/cd-circle-v2-32.png?v=2">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/cd-mark-180.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css?v=0d96ce9c">
+
+  <style>
+
+    /* Override the full-viewport-height hero from chandigital's shared CSS */
+    .hero {
+      min-height: unset;
+      padding: 48px 0 48px;
+    }
+    .hero-visual {
+      max-width: 380px;
+      width: 100%;
+    }
+
+    .hero-visual .preview {
+      aspect-ratio: 1 / 1;
+      width: 100%;
+      overflow: visible;
+    }
+
+    /* The 2:1 banner above Privacy, across the content width. */
+    /* Room between the cover and the section after it (they touched). */
+    .cover-band { margin-bottom: 96px; }
+    @media (max-width: 720px) { .cover-band { margin-bottom: 64px; } }
+    .cover-band img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 2 / 1;
+      border-radius: var(--radius-md);
+    }
+
+    .hero-visual .preview img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: var(--radius-md);
+      display: block;
+    } 
+    /* Page additions (shared with QRGANISER) - unlock form, feature grid, set-up steps */
+    /* Looks gallery: two by two on wide screens, one column on phones */
+    .bs-looks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin: 0 0 96px; }
+    .bs-look { margin: 0; }
+    .bs-look a { display: block; border-radius: var(--radius-md); overflow: hidden; background: #0b0d12; }
+    .bs-look img { display: block; width: 100%; height: auto; }
+    .bs-look figcaption { display: flex; flex-direction: column; gap: 4px; padding: 14px 4px 0; }
+    .bs-look figcaption strong { font-size: 1rem; font-weight: 800; letter-spacing: -0.02em; color: var(--ink); }
+    .bs-look figcaption span { font-size: 0.94rem; line-height: 1.55; color: var(--muted); }
+    @media (max-width: 720px) {
+      .bs-looks { grid-template-columns: 1fr; gap: 28px; margin-bottom: 64px; }
+      .bs-look a { border-radius: 16px; }
+    }
+
+    .rp-features {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      background: var(--line);
+      margin-bottom: 96px;
+    }
+    .rp-feature {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 28px 28px 30px;
+      background: var(--paper);
+    }
+    .rp-feature strong {
+      font-size: 0.98rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    .rp-feature span {
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    /* "More from Chan Digital" as a horizontal rail. Overrides the grid in the
+       shared stylesheet (which the four sibling product pages still use), so
+       the row scrolls instead of wrapping as the app count grows. Snap points
+       land each card at the left edge; the arrows scroll by exactly one card. */
+    .rp-siblings-rail { position: relative; }
+    .rp-siblings {
+      display: flex;
+      grid-template-columns: none;
+      gap: 20px;
+      overflow-x: auto;
+      scroll-snap-type: x proximity;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+      scroll-padding-left: 2px;
+      /* Room for the card's lift-on-hover shadow, which an overflow container
+         would otherwise clip. */
+      padding: 2px 2px 14px;
+      scrollbar-width: thin;
+      scrollbar-color: var(--line) transparent;
+    }
+    .rp-siblings::-webkit-scrollbar { height: 6px; }
+    .rp-siblings::-webkit-scrollbar-track { background: transparent; }
+    .rp-siblings::-webkit-scrollbar-thumb {
+      background: var(--line);
+      border-radius: var(--radius-pill);
+    }
+    .rp-siblings:hover::-webkit-scrollbar-thumb { background: var(--muted); }
+    .rp-siblings > .rp-sibling {
+      flex: 0 0 clamp(220px, 30%, 280px);
+      scroll-snap-align: start;
+    }
+    .rp-sibling-kicker {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .rp-rail-btn {
+      position: absolute;
+      top: calc(50% - 20px);
+      z-index: 2;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border: 1.5px solid var(--line);
+      border-radius: 50%;
+      background: var(--paper);
+      color: var(--ink);
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.10);
+      transition: border-color 150ms, transform 150ms, opacity 150ms;
+    }
+    .rp-rail-btn:hover { border-color: var(--ink); transform: scale(1.06); }
+    .rp-rail-btn[hidden] { display: none; }
+    .rp-rail-btn--prev { left: -20px; }
+    .rp-rail-btn--next { right: -20px; }
+    /* Pointer-coarse devices swipe; the arrows are for mouse users only. */
+    @media (hover: hover) and (pointer: fine) {
+      .rp-rail-btn { display: flex; }
+    }
+
+    @media (max-width: 980px) {
+      .rp-features { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 720px) {
+      .rp-features { grid-template-columns: 1fr; margin-bottom: 64px; }
+    }
+
+
+    /* Left-aligned like every other section: the page has one content edge
+       and a centred block breaks it. */
+    .qg-note {
+      max-width: 720px;
+      margin: 0 0 20px;
+      color: var(--muted);
+      font-size: 1.05rem;
+      line-height: 1.75;
+    }
+    .qg-note:last-child { margin-bottom: 96px; }
+
+    /* "How adding works" - three numbered steps in the same hairline grid as
+       the feature list, so it reads as part of the page rather than a banner. */
+    .qg-steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      background: var(--line);
+      margin: 0 0 20px;
+      padding: 0;
+      list-style: none;
+      counter-reset: qg-step;
+    }
+    .qg-step {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 28px 28px 30px;
+      background: var(--paper);
+      counter-increment: qg-step;
+    }
+    .qg-step::before {
+      content: counter(qg-step);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      margin-bottom: 4px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: var(--paper);
+      font-size: 0.85rem;
+      font-weight: 800;
+    }
+    .qg-step strong {
+      font-size: 0.98rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    .qg-step span {
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .qg-steps-cta {
+      margin: 0 0 96px;
+    }
+    @media (max-width: 720px) {
+      .qg-steps { grid-template-columns: 1fr; }
+      .qg-steps-cta { margin-bottom: 64px; }
+      .qg-note:last-child { margin-bottom: 64px; }
+    }
+      /* Live claim-code check: a spinner while the server is asked, a green tick
+       when a watch has reported the typed code, a grey mark when none has. */
+    .rp-code-check { flex-shrink: 0; display: flex; align-items: center; padding: 0 12px 0 4px; color: #1a7a3c; pointer-events: none; }
+    .rp-code-check[hidden] { display: none; }
+    .rp-code-check--verify { color: var(--muted); }
+    .rp-code-spin { flex-shrink: 0; width: 16px; height: 16px; margin: 0 14px 0 4px; border-radius: 50%; border: 2px solid var(--line); border-top-color: var(--muted); animation: rp-claim-spin 0.8s linear infinite; }
+    .rp-code-spin[hidden] { display: none; }
+    @keyframes rp-claim-spin { to { transform: rotate(360deg); } }
+    @media (prefers-reduced-motion: reduce) { .rp-code-spin { animation: none; } }
+    #claim-code-note { margin: 6px 0 0; }
+    #claim-code-note:empty { display: none; }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <button class="nav-toggle" id="nav-toggle" type="button"
+            aria-expanded="false" aria-controls="nav-drawer" aria-label="Open menu">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
+    </button>
+    <a class="brand" href="../" aria-label="Chan Digital home">
+      <img class="brand-logo" src="../assets/cd-mark.svg" alt="" width="36" height="36">
+      <span>Chan Digital</span>
+    </a>
+    <nav class="site-nav" aria-label="Page navigation">
+      <a href="#features">Features</a>
+      <a href="#looks">Looks</a>
+      <a href="./faq/">FAQ</a>
+      <div class="lang-picker" data-lang-picker></div>
+    </nav>
+  </header>
+
+    <nav class="nav-drawer" id="nav-drawer" hidden aria-label="Menu">
+      <a href="../">Chan Digital</a>
+      <a href="#features">Features</a>
+      <a href="#looks">Looks</a>
+      <a href="./faq/">FAQ</a>
+    </nav>
+
+  <main id="top">
+
+    <!-- Hero. FREE BETA (31 Dec 2026): no checkout on this page. Waiting for Garmin's approval: once the store
+         page opens, swap the "Coming soon" lines for the button Katana's page has (store id
+         d5bdd475-def4-4e6e-a0b0-6d4fa72aacd4), put downloadUrl and InStock in the JSON-LD, and add the
+         CATALOG entry, home tile and rails. -->
+    <section class="hero section">
+      <div class="hero-copy">
+        <p class="eyebrow">Watch face</p>
+        <h1>Groovy</h1>
+        <p class="hero-lede">
+          Four big, soft digits that fill your whole watch: hours on top, minutes below. Pick your colours, make the digits solid or outlined, and add the date if you want it.
+        </p>
+        <p class="hero-lede"><strong>Coming soon to the Connect IQ Store</strong>, free while in beta.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#looks">See the looks</a>
+          <a class="button button-secondary" href="./faq/">FAQ</a>
+        </div>
+      </div>
+
+      <div class="hero-visual" style="grid-template-columns: minmax(0, 1fr); max-width: 380px; justify-self: center;">
+        <div class="preview" style="min-height: 0; padding: 0;">
+          <img src="../assets/w-groovy.jpg?v=e7497179" alt="Groovy on a Garmin watch: four big, soft digits fill the round screen, hours on top and minutes below" width="800" height="800">
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="how-it-works">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">How it works</p>
+          <h2>Setting it up</h2>
+        </div>
+      </div>
+
+      <ol class="qg-steps">
+        <li class="qg-step">
+          <strong>Put it on your watch</strong>
+          <span>When Groovy is in the Connect IQ Store, install it from there and choose it as your watch face. It is free while in beta, with everything on.</span>
+        </li>
+        <li class="qg-step">
+          <strong>Pick a theme</strong>
+          <span>Choose a <cd-nt class="notranslate" translate="no" data-app-term="SettingTheme">Theme</cd-nt> on the watch, where you customise the watch face, or in the Connect IQ app on your phone.</span>
+        </li>
+        <li class="qg-step">
+          <strong>Make it yours</strong>
+          <span>Switch on <cd-nt class="notranslate" translate="no" data-app-term="SettingOutlineHours">Outline hours</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="SettingOutlineMinutes">Outline minutes</cd-nt> or both. Turn on <cd-nt class="notranslate" translate="no" data-app-term="SettingDate">Date</cd-nt> and pick its <cd-nt class="notranslate" translate="no" data-app-term="SettingDateFont">Date font</cd-nt>.</span>
+        </li>
+      </ol>
+      <p class="qg-note">
+        Groovy shows only the time and, if you turn it on, the date.
+      </p>
+    </section>
+
+    <section class="section" id="features">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Features</p>
+          <h2>What it does</h2>
+        </div>
+      </div>
+
+      <div class="rp-features">
+        <div class="rp-feature">
+          <strong>Big digits</strong>
+          <span>Each digit is drawn for its own place on the round screen, so the time fills the watch without looking squeezed.</span>
+        </div>
+        <div class="rp-feature">
+          <strong>Twenty themes</strong>
+          <span>Each theme has its own colours and background. Prefer black? Turn on <cd-nt class="notranslate" translate="no" data-app-term="SettingBlack">Black background</cd-nt> and keep the colours.</span>
+        </div>
+        <div class="rp-feature">
+          <strong>Solid or outline</strong>
+          <span><cd-nt class="notranslate" translate="no" data-app-term="SettingOutlineHours">Outline hours</cd-nt> and <cd-nt class="notranslate" translate="no" data-app-term="SettingOutlineMinutes">Outline minutes</cd-nt> are two switches. Use one, both or neither.</span>
+        </div>
+        <div class="rp-feature">
+          <strong><cd-nt class="notranslate" translate="no" data-app-term="SettingDate">Date</cd-nt></strong>
+          <span>The date, such as <cd-nt class="notranslate" translate="no">WED 20</cd-nt>, sits between the hours and the minutes, in one of six kinds of lettering. It is off until you turn it on.</span>
+        </div>
+        <div class="rp-feature">
+          <strong>Always-on</strong>
+          <span>AMOLED watches show the time as thin outlines while the watch rests. MIP watches keep the full face on.</span>
+        </div>
+        <div class="rp-feature">
+          <strong>Previews on the watch</strong>
+          <span>The theme list shows the colours beside each name, and the font list shows each name in its own lettering.</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="looks">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Looks</p>
+          <h2>Colours and styles</h2>
+        </div>
+      </div>
+
+      <div class="bs-looks">
+        <figure class="bs-look">
+          <a href="../assets/groovy-themes.jpg?v=110a98ea" target="_blank" rel="noopener"><img src="../assets/groovy-themes.jpg?v=110a98ea" alt="Groovy in all twenty colour themes, from Acid to Cherry" width="1200" height="900" loading="lazy" decoding="async"></a>
+          <figcaption><strong><cd-nt class="notranslate" translate="no" data-app-term="SettingTheme">Theme</cd-nt></strong><span><cd-nt class="notranslate" translate="no" data-app-term="Theme0">Acid</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Theme1">Ember</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Theme2">Ultraviolet</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Theme3">Petrol</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Theme4">Signal</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Theme5">Concrete</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Theme6">Cobalt</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Theme7">Olive</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Theme8">Gold</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Theme9">Ice</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Theme10">Hot</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Theme11">Mono</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Theme12">Lagoon</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Theme13">Sunset</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Theme14">Forest</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Theme15">Paper</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Theme16">Neon</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Theme17">Rust</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Theme18">Storm</cd-nt> and <cd-nt class="notranslate" translate="no" data-app-term="Theme19">Cherry</cd-nt>.</span></figcaption>
+        </figure>
+        <figure class="bs-look">
+          <a href="../assets/groovy-outline.jpg?v=fbdf5f9d" target="_blank" rel="noopener"><img src="../assets/groovy-outline.jpg?v=fbdf5f9d" alt="Groovy in the Sunset colours four ways: both rows solid, minutes outlined, hours outlined, and both outlined" width="1200" height="900" loading="lazy" decoding="async"></a>
+          <figcaption><strong>Solid or outline</strong><span>The <cd-nt class="notranslate" translate="no" data-app-term="Theme13">Sunset</cd-nt> theme with solid digits, one row outlined, and both rows outlined.</span></figcaption>
+        </figure>
+        <figure class="bs-look">
+          <a href="../assets/groovy-date.jpg?v=23ad732f" target="_blank" rel="noopener"><img src="../assets/groovy-date.jpg?v=23ad732f" alt="Groovy with the date between the hours and minutes, in each of its six date fonts" width="1200" height="900" loading="lazy" decoding="async"></a>
+          <figcaption><strong><cd-nt class="notranslate" translate="no" data-app-term="SettingDateFont">Date font</cd-nt></strong><span><cd-nt class="notranslate" translate="no">Wide</cd-nt>, <cd-nt class="notranslate" translate="no">Retro</cd-nt>, <cd-nt class="notranslate" translate="no">Funky</cd-nt>, <cd-nt class="notranslate" translate="no">Block</cd-nt>, <cd-nt class="notranslate" translate="no">Narrow</cd-nt> and <cd-nt class="notranslate" translate="no">Serif</cd-nt>.</span></figcaption>
+        </figure>
+        <figure class="bs-look">
+          <a href="../assets/groovy-mip.jpg?v=9ddbfb0f" target="_blank" rel="noopener"><img src="../assets/groovy-mip.jpg?v=9ddbfb0f" alt="Six Groovy themes drawn in the flat colours of a MIP screen" width="1200" height="900" loading="lazy" decoding="async"></a>
+          <figcaption><strong>MIP screens</strong><span>Each row is one solid colour, picked to look right on MIP watches.</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Cover -->
+    <section class="section cover-band" aria-label="Groovy on a watch">
+      <img src="../assets/groovy-cover.jpg?v=8958b731" alt="A Garmin watch showing Groovy, its four big digits filling the screen, beside the name Groovy, with a cream, orange and brown stripe behind" width="1440" height="720" loading="lazy">
+    </section>
+
+    <section class="section" id="privacy">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Privacy</p>
+          <h2>No account, no health data</h2>
+        </div>
+      </div>
+
+      <p class="qg-note">
+        Groovy shows the time and the date, and reads no health data and no location. Once a day it sends a code that doesn't say who you are, with its version, your watch model and language, so we can count the watches using it. <a href="./privacy/">Privacy policy</a>.
+      </p>
+    </section>
+
+    <!-- Everything else Chan Digital makes -->
+    <section class="section" id="more-apps">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Apps &amp; watch faces</p>
+          <h2>Other apps from Chan Digital</h2>
+        </div>
+        <a class="text-link" href="../#products">See all apps</a>
+      </div>
+      <div class="rp-siblings-rail">
+        <button type="button" class="rp-rail-btn rp-rail-btn--prev" data-rail-prev aria-label="Scroll to previous apps" hidden>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+        </button>
+        <div class="rp-siblings" data-rail>
+        <a class="rp-sibling" href="../katana/">
+          <img src="../assets/w-katana.jpg?v=30723aca" alt="Close-up of Katana on a Garmin watch: a large digital time with hydration, floors and beers rings above it, heart rate and Body Battery arcs at the sides, and calories, steps and temperature below"
+               width="800" height="800" loading="lazy" decoding="async">
+          <span class="rp-sibling-kicker">Watch face</span>
+          <strong>Katana</strong>
+          <span>Digital, analog or hybrid, with arcs and rings that fill as your numbers rise.</span>
+        </a>
+        <a class="rp-sibling" href="../sugar/">
+          <img src="../assets/w-glucoseface.jpg?v=798c06e4" alt="Close-up of Beautiful Sugar on a Garmin fenix in the Neon colours: glucose 112 with its trend and graph, basal, reading age, insulin and carbs around the time"
+               width="800" height="800" loading="lazy" decoding="async">
+          <span class="rp-sibling-kicker">Watch face</span>
+          <strong>Beautiful Sugar</strong>
+          <span>Your CGM glucose and loop data, in four layouts and nine themes.</span>
+        </a>
+        <a class="rp-sibling" href="../statesman/">
+          <img src="../assets/w-statesman.jpg?v=0ef966f0" alt="Close-up of Statesman on a black Garmin Venu 3: a blue analog dial with chrome hands and numerals, heart rate, Body Battery and steps dials, and six stats"
+               width="800" height="800" loading="lazy" decoding="async">
+          <span class="rp-sibling-kicker">Watch face</span>
+          <strong>Statesman</strong>
+          <span>An analog dial with the data you pick, in two looks and three colours.</span>
+        </a>
+        <a class="rp-sibling" href="../pulse/">
+          <img src="../assets/w-pulse.jpg?v=918a1c12" alt="Close-up of Beautiful Pulse on a Garmin fenix: Petals layout, Neon theme and Pixel font, with heart rate 74 bpm and its graph, Body Battery 78, steps 6.4k, stress 22 and calories 1.6k around the time"
+               width="800" height="800" loading="lazy" decoding="async">
+          <span class="rp-sibling-kicker">Watch face</span>
+          <strong>Beautiful Pulse</strong>
+          <span>Your heart rate and its 2-hour graph, in six layouts and ten themes.</span>
+        </a>
+        <a class="rp-sibling" href="../weatherhours/">
+          <img src="../assets/w-weatherhours.jpg?v=9c56c31d" alt="Close-up of Weather Hours on a Garmin watch: the next 12 hours of weather around a clock, with the temperature now, what it feels like, and today&#x27;s high and low in the middle"
+               width="800" height="800" loading="lazy" decoding="async">
+          <span class="rp-sibling-kicker">Widget</span>
+          <strong>Weather Hours</strong>
+          <span>The hourly and 7-day forecast, rain, wind and UV, and the best time to go out.</span>
+        </a>
+        <a class="rp-sibling" href="../fasttime/">
+          <img src="../assets/w-fasttime.jpg" alt="FasTime app icon: a bowl under a rising sun"
+               width="800" height="800" loading="lazy" decoding="async">
+          <span class="rp-sibling-kicker">Widget</span>
+          <strong>FasTime</strong>
+          <span>Intermittent fasting: one press to start or end a fast, with goal alerts and streaks.</span>
+        </a>
+        </div>
+        <button type="button" class="rp-rail-btn rp-rail-btn--next" data-rail-next aria-label="Scroll to more apps" hidden>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- Contact band -->
+    <div class="contact-band section">
+      <div>
+        <p class="eyebrow">Support</p>
+        <h2>Questions or issues?</h2>
+      </div>
+      <button type="button" class="button button-dark copy-email-btn" data-email="contact@chandigital.in" data-label="Email Chan Digital">Email Chan Digital</button>
+    </div>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 Chan Digital. All rights reserved.</p>
+    <div class="footer-links">
+      <a href="../">Chan Digital</a>
+      <a href="../privacy/">Privacy</a>
+      <a href="../terms/">Terms</a>
+      <a href="../refund/">Refund</a>
+    </div>
+    <p class="legal-note">Garmin and Connect IQ are trademarks of Garmin Ltd. Groovy is an independent watch face not affiliated with or endorsed by Garmin.</p>
+  </footer>
+
+  <script src="./i18n-terms.js?v=1da1a6b0"></script>
+  <script src="../assets/i18n.js?v=4cb954a7"></script>
+  <script>
+    // Arrows for the "More from Chan Digital" rail. The rail itself scrolls on
+    // its own (touch, trackpad, snap points); these only exist for mouse users,
+    // and each hides itself at the end it points to, so a rail that fits on
+    // screen shows no controls at all.
+    (function () {
+      var rail = document.querySelector("[data-rail]");
+      var prev = document.querySelector("[data-rail-prev]");
+      var next = document.querySelector("[data-rail-next]");
+      if (!rail || !prev || !next) { return; }
+
+      function step() {
+        var card = rail.querySelector(".rp-sibling");
+        if (!card) { return rail.clientWidth; }
+        // One card plus the flex gap, so a click lands the next card on the
+        // same snap point rather than halfway across it.
+        var gap = parseFloat(getComputedStyle(rail).columnGap) || 0;
+        return card.getBoundingClientRect().width + gap;
+      }
+
+      function sync() {
+        // 1px of slack: fractional widths mean scrollLeft rarely reaches the
+        // exact maximum, which would leave the arrow showing with nowhere left.
+        var max = rail.scrollWidth - rail.clientWidth;
+        prev.hidden = rail.scrollLeft <= 1;
+        next.hidden = rail.scrollLeft >= max - 1;
+      }
+
+      prev.addEventListener("click", function () { rail.scrollBy({left: -step(), behavior: "smooth"}); });
+      next.addEventListener("click", function () { rail.scrollBy({left: step(), behavior: "smooth"}); });
+      rail.addEventListener("scroll", sync, {passive: true});
+      window.addEventListener("resize", sync);
+      sync();
+    })();
+  </script>
+
+  <script>
+    // Mobile menu drawer. Desktop hides the button and drawer via CSS.
+    (function () {
+      var toggle = document.getElementById("nav-toggle");
+      var drawer = document.getElementById("nav-drawer");
+      if (!toggle || !drawer) { return; }
+
+      function setOpen(open) {
+        drawer.hidden = !open;
+        toggle.setAttribute("aria-expanded", open ? "true" : "false");
+        toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+      }
+
+      toggle.addEventListener("click", function (event) {
+        event.stopPropagation();
+        setOpen(drawer.hidden);
+      });
+
+      drawer.addEventListener("click", function (event) {
+        if (event.target.tagName === "A") { setOpen(false); }
+      });
+
+      document.addEventListener("click", function (event) {
+        if (drawer.hidden) { return; }
+        if (!drawer.contains(event.target) && !toggle.contains(event.target)) { setOpen(false); }
+      });
+
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" && !drawer.hidden) { setOpen(false); toggle.focus(); }
+      });
+
+      window.addEventListener("resize", function () {
+        if (window.innerWidth > 720 && !drawer.hidden) { setOpen(false); }
+      });
+    })();
+  </script>
+
+  <script>
+    // Copy the support address rather than opening a mail client: most people
+    // on a laptop have no mail app configured, and a dead mailto: link reads
+    // as a broken page.
+    (function () {
+      var buttons = document.querySelectorAll(".copy-email-btn");
+      if (!buttons.length) { return; }
+      buttons.forEach(function (btn) {
+        var resetTimer = null;
+        btn.addEventListener("click", function () {
+          var email = btn.getAttribute("data-email");
+          var originalLabel = btn.getAttribute("data-label");
+          var showResult = function (text) {
+            clearTimeout(resetTimer);
+            btn.textContent = text;
+            resetTimer = setTimeout(function () { btn.textContent = originalLabel; }, 1800);
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(email).then(function () {
+              showResult("Copied " + email);
+            }, function () { showResult(email); });
+          } else {
+            showResult(email);
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
