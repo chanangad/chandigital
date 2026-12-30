@@ -1735,3 +1735,293 @@ html[class*="translated-"] .rotator {
 @media (prefers-reduced-motion: reduce) {
   .rotator, .rotator-word { transition: none; }
 }
+
+/* ══ Featured showcase (homepage) ═══════════════════════════════════════
+   The changing cover: a section of its own between the hero and the
+   catalogue, headed like the others. Slides share one grid cell and
+   cross-fade; the bar of the active slide fills as its time runs, and the
+   script moves on when that animation ends. */
+/* A jump here stops with the heading's rule just under the site header. */
+.showcase {
+  padding: 96px 0 0;
+  scroll-margin-top: 4px;
+}
+
+/* The quiet line under the hero's buttons that names the featured slides. */
+.hero-new {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 30px;
+  color: var(--ink);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.hero-new[hidden] {
+  display: none;
+}
+
+.hero-new b {
+  color: var(--lav-deep);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.hero-new::after {
+  content: "\2193";
+  color: var(--muted);
+  transition: transform 160ms ease, color 160ms ease;
+}
+
+.hero-new:hover::after,
+.hero-new:focus-visible::after {
+  color: var(--ink);
+  transform: translateY(3px);
+}
+
+.showcase-controls {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-shrink: 0;
+}
+
+.showcase-dots {
+  display: flex;
+  gap: 6px;
+}
+
+/* 36px tall to press, 3px tall to look at. */
+.showcase-dot {
+  position: relative;
+  width: 44px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.showcase-dot::before,
+.showcase-fill {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: calc(50% - 1.5px);
+  width: 100%;
+  height: 3px;
+  border-radius: 3px;
+}
+
+.showcase-dot::before {
+  background: var(--line);
+  transition: background 160ms ease;
+}
+
+.showcase-dot:hover::before {
+  background: #cfcfcf;
+}
+
+.showcase-fill {
+  background: var(--ink);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+.showcase-dot.is-active .showcase-fill {
+  transform: scaleX(1);
+}
+
+.showcase[data-playing="true"] .showcase-dot.is-active .showcase-fill {
+  animation: showcase-fill 7s linear both;
+}
+
+.showcase.is-held .showcase-fill {
+  animation-play-state: paused !important;
+}
+
+@keyframes showcase-fill {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+.showcase-toggle {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--paper);
+  cursor: pointer;
+  transition: border-color 160ms ease;
+}
+
+.showcase-toggle:hover {
+  border-color: var(--ink);
+}
+
+/* Pause: two bars. Play: a triangle. */
+.showcase-toggle::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 3px;
+  height: 11px;
+  background: var(--ink);
+  box-shadow: 6px 0 0 var(--ink);
+  transform: translate(-4.5px, -50%);
+}
+
+.showcase[data-playing="false"] .showcase-toggle::before {
+  width: 0;
+  height: 0;
+  background: none;
+  box-shadow: none;
+  border-style: solid;
+  border-width: 6px 0 6px 10px;
+  border-color: transparent transparent transparent var(--ink);
+  transform: translate(-4px, -50%);
+}
+
+.showcase-stage {
+  display: grid;
+  container-type: inline-size;
+  touch-action: pan-y;
+}
+
+.showcase-slide {
+  grid-area: 1 / 1;
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 700ms ease, visibility 0s linear 700ms;
+}
+
+.showcase-slide.is-active {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 700ms ease, visibility 0s;
+}
+
+/* Framed like a product tile: same hairline, no drop shadow. */
+.showcase-slide img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2 / 1;
+  border-radius: var(--radius-md);
+  object-fit: cover;
+  background: var(--surface);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.06);
+  user-select: none;
+  -webkit-user-drag: none;
+  transition: transform 320ms cubic-bezier(0.2, 0.6, 0.2, 1), box-shadow 320ms ease;
+}
+
+/* The same lift and lavender glow a product tile gets. */
+@media (hover: hover) {
+  .showcase-slide:hover img {
+    transform: translateY(-4px);
+    box-shadow: 0 0 0 1px var(--lav-line), 0 18px 40px rgba(111, 92, 184, 0.18);
+  }
+}
+
+/* On a short screen the cover gives up a little height (never more than a
+   fifth, trimmed evenly top and bottom) so that the heading, the cover and
+   the line under it share one screen. 330px is everything else on it. */
+@supports (height: 1cqw) {
+  .showcase-slide img {
+    aspect-ratio: auto;
+    height: clamp(40cqw, calc(100svh - 330px), 50cqw);
+  }
+}
+
+.showcase-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  padding-top: 24px;
+}
+
+/* The words arrive a moment after the picture. */
+.showcase.is-ready .showcase-caption {
+  opacity: 0;
+  transition: opacity 400ms ease;
+}
+
+.showcase.is-ready .showcase-slide.is-active .showcase-caption {
+  opacity: 1;
+  transition-delay: 250ms;
+}
+
+.showcase-line {
+  max-width: 34em;
+  margin: 0;
+  color: var(--ink);
+  font-size: 1.12rem;
+  line-height: 1.45;
+}
+
+.showcase-cta {
+  flex-shrink: 0;
+  margin: 0;
+}
+
+.showcase-slide:hover .showcase-cta,
+.showcase-slide:focus-visible .showcase-cta {
+  transform: translateY(-2px);
+}
+
+.showcase-slide:focus-visible {
+  outline: none;
+}
+
+.showcase-slide:focus-visible img {
+  outline: 3px solid var(--ink);
+  outline-offset: 4px;
+}
+
+@media (max-width: 720px) {
+  .showcase {
+    padding-top: 56px;
+    scroll-margin-top: 36px;
+  }
+
+  .home .showcase-heading {
+    flex-direction: row;
+    align-items: end;
+    gap: 16px;
+  }
+
+  .showcase-caption {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+    padding-top: 18px;
+  }
+
+  .showcase-line {
+    font-size: 1rem;
+  }
+
+  .showcase-dot {
+    width: 28px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .showcase-slide,
+  .showcase-slide.is-active,
+  .showcase-slide img,
+  .showcase.is-ready .showcase-caption {
+    transition: none;
+  }
+}

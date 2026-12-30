@@ -40,7 +40,7 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     >
-    <link rel="stylesheet" href="styles.css?v=d22b7265">
+    <link rel="stylesheet" href="styles.css?v=0d96ce9c">
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -310,12 +310,57 @@
             <a class="button button-primary" href="#products">View products</a>
             <button type="button" class="button button-secondary copy-email-btn" data-email="contact@chandigital.in" data-label="Get in touch">Get in touch</button>
           </div>
+          <!-- Filled in by the showcase script with the names of its slides. -->
+          <a class="hero-new" href="#featured" hidden></a>
         </div>
 
         <!-- Live dot-matrix clock: the studio's medium (a watch dial) rendered
              in the site's own visual language, showing the visitor's time. -->
         <div class="hero-clock-wrap" role="img" aria-label="A three-dimensional sports watch drawn from dots, gently swaying and showing your current time">
           <canvas id="clock-canvas" class="hero-clock" aria-hidden="true"></canvas>
+        </div>
+      </section>
+
+      <!-- Featured: the changing cover. One slide per product being promoted:
+           copy a slide to add one, delete one to drop it (a single slide
+           simply stays still). Apps, widgets and watch faces all fit here.
+           Pictures are the 2:1 store covers, which carry the product's name,
+           so the words under a cover never repeat it. The script further down
+           adds the timer bars, the pause button, swipe and arrow keys, and
+           the "New" line in the hero; without it the first slide shows. -->
+      <section class="section showcase" id="featured" aria-roledescription="carousel" aria-label="Featured">
+        <div class="section-heading showcase-heading">
+          <div>
+            <p class="eyebrow">Featured</p>
+            <h2>Just released</h2>
+          </div>
+          <div class="showcase-controls">
+            <div class="showcase-dots"></div>
+            <button type="button" class="showcase-toggle" aria-label="Pause" hidden></button>
+          </div>
+        </div>
+        <div class="showcase-stage">
+          <a class="showcase-slide is-active" href="./katana/" data-name="Katana">
+            <img src="assets/katana-cover.jpg" alt="Katana watch face on two Garmin watches, one digital and one hybrid" width="1440" height="720" loading="lazy" decoding="async" draggable="false">
+            <div class="showcase-caption">
+              <p class="showcase-line">Digital, analog or hybrid, with arcs and rings that fill as your numbers rise.</p>
+              <p class="button button-primary showcase-cta">See Katana</p>
+            </div>
+          </a>
+          <a class="showcase-slide" href="./statesman/" data-name="Statesman">
+            <img src="assets/statesman-cover.jpg" alt="Statesman analog watch face on a Garmin watch" width="1440" height="720" loading="lazy" decoding="async" draggable="false">
+            <div class="showcase-caption">
+              <p class="showcase-line">An analog dial with the data you pick, in two looks and three colours.</p>
+              <p class="button button-primary showcase-cta">See Statesman</p>
+            </div>
+          </a>
+          <a class="showcase-slide" href="./weatherhours/" data-name="Weather Hours">
+            <img src="assets/weatherhours-cover.jpg" alt="Weather Hours widget on a Garmin watch, showing the forecast around the dial" width="1440" height="720" loading="lazy" decoding="async" draggable="false">
+            <div class="showcase-caption">
+              <p class="showcase-line">Hourly and 7-day forecast, rain, wind, UV and air quality.</p>
+              <p class="button button-primary showcase-cta">See Weather Hours</p>
+            </div>
+          </a>
         </div>
       </section>
 
@@ -910,6 +955,120 @@
     })();
   </script>
   <script>
+    // Featured showcase: the cover changes on a timer. The timer is the CSS
+    // animation of the active bar, so holding it (pointer over the cover,
+    // keyboard focus inside, tab hidden, scrolled out of view) is just
+    // pausing that animation. Reduced motion: no timer, the bars still switch.
+    (function () {
+      var root = document.querySelector(".showcase");
+      if (!root) { return; }
+      var slides = Array.prototype.slice.call(root.querySelectorAll(".showcase-slide"));
+      if (slides.length < 2) { return; }
+      var stage = root.querySelector(".showcase-stage");
+      var dotsWrap = root.querySelector(".showcase-dots");
+      var toggle = root.querySelector(".showcase-toggle");
+      var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var index = 0;
+      var holds = {};
+
+      var dots = slides.map(function (slide, i) {
+        var dot = document.createElement("button");
+        dot.type = "button";
+        dot.className = "showcase-dot notranslate";
+        dot.setAttribute("translate", "no");
+        dot.setAttribute("aria-label", slide.getAttribute("data-name") || String(i + 1));
+        var fill = document.createElement("i");
+        fill.className = "showcase-fill";
+        dot.appendChild(fill);
+        dot.addEventListener("click", function () { go(i); });
+        fill.addEventListener("animationend", function () { go(index + 1); });
+        dotsWrap.appendChild(dot);
+        return dot;
+      });
+
+      function go(next) {
+        index = (next + slides.length) % slides.length;
+        slides.forEach(function (slide, i) {
+          var on = i === index;
+          slide.classList.toggle("is-active", on);
+          slide.inert = !on;
+          if (on) { slide.removeAttribute("aria-hidden"); } else { slide.setAttribute("aria-hidden", "true"); }
+          dots[i].classList.toggle("is-active", on);
+          dots[i].setAttribute("aria-current", on ? "true" : "false");
+        });
+      }
+
+      function hold(why, on) {
+        holds[why] = on;
+        var any = Object.keys(holds).some(function (k) { return holds[k]; });
+        root.classList.toggle("is-held", any);
+      }
+
+      function setPlaying(on) {
+        root.setAttribute("data-playing", on ? "true" : "false");
+        toggle.setAttribute("aria-label", on ? "Pause" : "Play");
+      }
+
+      go(0);
+      root.classList.add("is-ready");
+
+      // The line in the hero: "New  Katana · Statesman", a jump to this section.
+      var pill = document.querySelector(".hero-new");
+      if (pill) {
+        var tag = document.createElement("b");
+        tag.textContent = "New";
+        var names = document.createElement("cd-nt");
+        names.className = "notranslate";
+        names.setAttribute("translate", "no");
+        names.textContent = slides.map(function (s) { return s.getAttribute("data-name"); }).join(" \u00b7 ");
+        pill.appendChild(tag);
+        pill.appendChild(names);
+        pill.hidden = false;
+      }
+
+      if (!reduced) {
+        toggle.hidden = false;
+        setPlaying(true);
+        toggle.addEventListener("click", function () {
+          setPlaying(root.getAttribute("data-playing") !== "true");
+        });
+        stage.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") { hold("hover", true); } });
+        stage.addEventListener("pointerleave", function () { hold("hover", false); });
+        root.addEventListener("focusin", function () { hold("focus", true); });
+        root.addEventListener("focusout", function () { hold("focus", false); });
+        document.addEventListener("visibilitychange", function () { hold("hidden", document.hidden); });
+        if ("IntersectionObserver" in window) {
+          hold("away", true);
+          new IntersectionObserver(function (entries) {
+            hold("away", !entries[entries.length - 1].isIntersecting);
+          }, { threshold: 0.35 }).observe(stage);
+        }
+      }
+
+      root.addEventListener("keydown", function (e) {
+        if (e.key === "ArrowRight") { go(index + 1); }
+        if (e.key === "ArrowLeft") { go(index - 1); }
+      });
+
+      // Swipe. A sideways drag changes the cover and must not open the link.
+      var startX = null, startY = 0, swiped = false;
+      stage.addEventListener("pointerdown", function (e) { startX = e.clientX; startY = e.clientY; swiped = false; });
+      stage.addEventListener("pointerup", function (e) {
+        if (startX === null) { return; }
+        var dx = e.clientX - startX, dy = e.clientY - startY;
+        startX = null;
+        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+          swiped = true;
+          go(index + (dx < 0 ? 1 : -1));
+        }
+      });
+      stage.addEventListener("pointercancel", function () { startX = null; });
+      stage.addEventListener("click", function (e) {
+        if (swiped) { e.preventDefault(); swiped = false; }
+      }, true);
+    })();
+  </script>
+  <script>
     // Editorial scroll reveal: sections and cards fade up as they enter the
     // viewport. Classes are added by JS, so nothing is hidden when scripts
     // are unavailable. Skipped entirely for reduced-motion users.
@@ -917,7 +1076,7 @@
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { return; }
       if (!("IntersectionObserver" in window)) { return; }
       var targets = document.querySelectorAll(
-        ".hero-clock-wrap, .section-heading, .catalog-tabs, .product-card, .studio-story, .contact-band"
+        ".hero-clock-wrap, .showcase-stage, .section-heading, .catalog-tabs, .product-card, .studio-story, .contact-band"
       );
       var observer = new IntersectionObserver(function (entries) {
         entries.forEach(function (entry) {
