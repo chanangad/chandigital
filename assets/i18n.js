@@ -156,6 +156,11 @@ function detectLang() {
       // ignore
     }
   }
+  // A page that also exists written in that language opens there, instead
+  // of being translated. "Read in English" on the written page saves
+  // English first, so nobody is sent straight back.
+  const written = writtenPage(code);
+  if (written) window.location.replace(written);
 })();
 
 function findGoogleSelect() {
@@ -246,12 +251,37 @@ function applyModeNames(code) {
   });
 }
 
+// Some pages exist in a second language written by hand, under /de/ and so on.
+// The English page names them with <link rel="alternate" hreflang="de">:
+// choosing that language in the picker opens the written page instead of
+// translating this one. A link to such a page carries the other address as
+// data-href-de="...", used while the site is shown in that language.
+function writtenPage(code) {
+  if (code === "en") return "";
+  const link = document.querySelector('link[rel="alternate"][hreflang="' + code + '"]');
+  const path = link ? new URL(link.href).pathname : "";
+  return path && path !== window.location.pathname ? path : "";
+}
+
+function applyWrittenLinks(code) {
+  document.querySelectorAll("a[data-href-de]").forEach((el) => {
+    if (!el.dataset.hrefEn) el.dataset.hrefEn = el.getAttribute("href");
+    el.setAttribute("href", el.getAttribute("data-href-" + code) || el.dataset.hrefEn);
+  });
+}
+
 function setLang(code) {
   const previous = getStoredLang();
   storeLang(code);
   updatePickerSelection(code);
+  const written = writtenPage(code);
+  if (written) {
+    window.location.href = written;
+    return;
+  }
   applyAppTerms(code);
   applyModeNames(code);
+  applyWrittenLinks(code);
   if (code === "en" && previous !== "en") {
     // Google's TranslateElement sets a googtrans cookie on change events,
     // which would auto-re-translate on reload. Clear it before reloading.
@@ -591,5 +621,6 @@ document.addEventListener("DOMContentLoaded", () => {
   shieldForTranslation();
   buildLangPicker();
   applyModeNames(getStoredLang());
+  applyWrittenLinks(getStoredLang());
   injectGoogleTranslate();
 });

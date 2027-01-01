@@ -2357,6 +2357,27 @@ a.catalog-tab {
   margin: 0 0 12px;
 }
 
+/* German headings are longer: the platform takes its own line. */
+.guide:lang(de) .category-hero h1 em {
+  display: block;
+}
+
+.guide .guide-lang {
+  margin: 16px 0 0;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.guide-lang a {
+  color: var(--muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.guide-lang a:hover {
+  color: var(--ink);
+}
+
 /* The watch's buttons, as keys. */
 .guide kbd {
   display: inline-block;
