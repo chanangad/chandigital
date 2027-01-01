@@ -1,0 +1,1001 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Statesman for Amazfit: Classic Analog Watch Face</title>
+  <meta name="description" content="Statesman for Amazfit watches: a classic analog dial in two looks and three colours, with the data you choose. Free for 24 hours, then a one-time unlock.">
+  <meta name="author" content="Chan Digital">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="canonical" href="https://chandigital.in/statesman/amazfit/">
+  <link rel="icon" href="../../assets/cd-circle-v2.ico?v=2" sizes="32x32">
+  <link rel="icon" href="../../assets/cd-circle-v2.svg" type="image/svg+xml">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/cd-circle-v2-32.png?v=2">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/cd-mark-180.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../styles.css?v=0d96ce9c">
+
+  <script>
+    // Geo decision before the body paints. Both regions' payment groups live in
+    // the markup, so deciding in JS after load leaves a window where both are
+    // on screen. CSS gates them off this attribute instead.
+    (function () {
+      var geo = "intl", tz = "";
+      try {
+        tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+        if (tz === "Asia/Kolkata" || tz === "Asia/Calcutta") { geo = "india"; }
+        else if (tz === "Asia/Shanghai" || tz === "Asia/Urumqi"
+              || tz === "Asia/Chongqing" || tz === "Asia/Harbin"
+              || tz === "Asia/Hong_Kong" || tz === "Asia/Macau") { geo = "china"; }
+      } catch (e) {}
+      document.documentElement.setAttribute("data-geo", geo);
+      // Places with a price of their own; everywhere else pays in dollars. The
+      // amounts come from the licence server (app.js).
+      var cur = "";
+      if (/^Australia\//.test(tz)) { cur = "AUD"; }
+      else if (/^Europe\/(London|Belfast|Jersey|Guernsey|Isle_of_Man)$/.test(tz)) { cur = "GBP"; }
+      else if (/^Europe\/(Zurich|Vaduz)$/.test(tz)) { cur = "CHF"; }
+      else if (/^(Europe\/(Amsterdam|Andorra|Athens|Berlin|Bratislava|Brussels|Busingen|Dublin|Helsinki|Lisbon|Ljubljana|Luxembourg|Madrid|Malta|Mariehamn|Monaco|Nicosia|Paris|Podgorica|Riga|Rome|San_Marino|Sofia|Tallinn|Vatican|Vienna|Vilnius|Zagreb)|Atlantic\/(Azores|Canary|Madeira)|Africa\/Ceuta|Asia\/(Nicosia|Famagusta))$/.test(tz)) { cur = "EUR"; }
+      if (cur) { document.documentElement.setAttribute("data-cur", cur); }
+    })();
+  </script>
+  <style>
+
+    /* Region gating, keyed off the data-geo attribute set in <head>. Prices are
+       gated here too: leaving them to JS meant the wrong currency could show
+       until the script ran, which is worse than a late button. */
+    #intl-pay-group, #india-pay-group, #unlock-state-row,
+    #price-intl, #price-inr, #amounts-intl, #amounts-inr { display: none; }
+    [data-geo="india"] #amounts-inr,
+    [data-geo="intl"]  #amounts-intl,
+    [data-geo="china"] #amounts-intl { display: flex; }
+    [data-geo="india"] #price-inr,
+    [data-geo="intl"]  #price-intl,
+    [data-geo="china"] #price-intl { display: block; }
+    [data-geo="india"] #india-pay-group,
+    [data-geo="india"] #unlock-state-row,
+    [data-geo="intl"]  #intl-pay-group,
+    [data-geo="china"] #intl-pay-group { display: block; }
+
+    /* Mainland-China payment note. WeChat Pay is available but invisible until
+       the Dodo checkout page, so from here it looks card-only and buyers with
+       no foreign card give up. Bilingual because the language picker runs on
+       Google Translate, which is blocked in China. */
+    .china-note { display: none; }
+    [data-geo="china"] .china-note {
+      display: grid;
+      gap: 8px;
+      margin-top: 14px;
+      padding: 14px 16px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+    }
+    .china-note p { margin: 0; font-size: 14px; line-height: 1.6; color: var(--muted); }
+    .china-note__zh { color: var(--ink); }
+    /* Override the full-viewport-height hero from chandigital's shared CSS */
+    .hero {
+      min-height: unset;
+      padding: 48px 0 48px;
+    }
+    .hero-visual {
+      max-width: 380px;
+      width: 100%;
+    }
+
+    .hero-visual .preview {
+      aspect-ratio: 1 / 1;
+      width: 100%;
+      overflow: visible;
+    }
+
+    /* The 2:1 banner above Privacy, across the content width. */
+    /* Room between the cover and the section after it (they touched). */
+    .cover-band { margin-bottom: 96px; }
+    @media (max-width: 720px) { .cover-band { margin-bottom: 64px; } }
+    .cover-band img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 2 / 1;
+      border-radius: var(--radius-md);
+    }
+
+    .hero-visual .preview img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: var(--radius-md);
+      display: block;
+    } 
+    /* Page additions (shared with QRGANISER) - unlock form, feature grid, set-up steps */
+    /* Looks gallery: two by two on wide screens, one column on phones */
+    .bs-looks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin: 0 0 96px; }
+    .bs-look { margin: 0; }
+    .bs-look a { display: block; border-radius: var(--radius-md); overflow: hidden; background: #0b0d12; }
+    .bs-look img { display: block; width: 100%; height: auto; }
+    .bs-look figcaption { display: flex; flex-direction: column; gap: 4px; padding: 14px 4px 0; }
+    .bs-look figcaption strong { font-size: 1rem; font-weight: 800; letter-spacing: -0.02em; color: var(--ink); }
+    .bs-look figcaption span { font-size: 0.94rem; line-height: 1.55; color: var(--muted); }
+    @media (max-width: 720px) {
+      .bs-looks { grid-template-columns: 1fr; gap: 28px; margin-bottom: 64px; }
+      .bs-look a { border-radius: 16px; }
+    }
+
+    .rp-features {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      background: var(--line);
+      margin-bottom: 96px;
+    }
+    .rp-feature {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 28px 28px 30px;
+      background: var(--paper);
+    }
+    .rp-feature strong {
+      font-size: 0.98rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    .rp-feature span {
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    /* Unlock panel */
+    .rp-unlock {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      align-items: start;
+      margin-bottom: 96px;
+    }
+    .rp-unlock-card {
+      padding: 32px;
+      border: 1.5px solid var(--ink);
+      border-radius: var(--radius-md);
+      background: var(--paper);
+      box-shadow: var(--shadow);
+    }
+    .rp-unlock-card h3 {
+      margin-bottom: 6px;
+    }
+    .rp-unlock-card .eyebrow {
+      margin-bottom: 16px;
+    }
+    .rp-panel { display: none; }
+    .rp-panel--active { display: block; }
+    .rp-field {
+      margin-bottom: 16px;
+    }
+    /* Paying more than the price: the price first, then the options */
+    .rp-amounts { flex-wrap: wrap; gap: 8px; }
+    .rp-amount {
+      min-width: 64px; padding: 10px 16px; border: 1.5px solid var(--line); border-radius: 12px;
+      background: var(--paper); color: var(--ink); font: inherit; font-weight: 700; font-size: 0.95rem; cursor: pointer;
+    }
+    .rp-amount:hover { border-color: #bdbdbd; }
+    .rp-amount[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: var(--paper); }
+    .rp-amount-custom { display: flex; align-items: center; gap: 8px; margin-top: 10px; max-width: 220px; }
+    .rp-amount-custom[hidden] { display: none; }
+    .rp-amount-symbol { font-weight: 700; color: var(--muted); }
+    .rp-field label {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .rp-prefix-wrap {
+      display: flex;
+      align-items: center;
+      border: 1.5px solid var(--line);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      transition: border-color 150ms;
+    }
+    .rp-prefix-wrap:focus-within {
+      border-color: var(--ink);
+    }
+    .rp-prefix {
+      padding: 0 10px;
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 700;
+      border-right: 1.5px solid var(--line);
+      line-height: 44px;
+      user-select: none;
+    }
+    .rp-field input {
+      flex: 1;
+      min-width: 0;
+      height: 44px;
+      padding: 0 12px;
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--ink);
+      outline: none;
+    }
+    .rp-field input:not(.rp-prefix-wrap input) {
+      height: 44px;
+      padding: 0 12px;
+      border: 1.5px solid var(--line);
+      border-radius: var(--radius-sm);
+      width: 100%;
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--ink);
+      transition: border-color 150ms;
+    }
+    .rp-field input:not(.rp-prefix-wrap input):focus {
+      border-color: var(--ink);
+      outline: none;
+    }
+    .rp-field-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .rp-pay-group {
+      margin-top: 20px;
+    }
+    .rp-pay-label {
+      margin: 0 0 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .rp-pay-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .rp-pay-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 46px;
+      border: 1.5px solid var(--line);
+      border-radius: var(--radius-pill);
+      background: var(--paper);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: border-color 150ms, background 150ms, transform 150ms, box-shadow 150ms;
+    }
+    .rp-pay-btn:hover {
+      border-color: var(--ink);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+    }
+    .rp-pay-btn--primary {
+      border-color: var(--ink);
+      background: var(--ink);
+      color: var(--paper);
+    }
+    .rp-pay-btn--primary:hover {
+      box-shadow: 0 8px 24px rgba(0,0,0,0.18);
+    }
+    .rp-status {
+      margin-top: 12px;
+      font-size: 0.88rem;
+      color: var(--muted);
+      min-height: 20px;
+    }
+    .rp-status--warn { color: #c0392b; }
+    .rp-status--ok   { color: #1a7a3c; }
+    .rp-guarantee {
+      display: flex;
+      gap: 10px;
+      margin-top: 16px;
+      padding: 14px 16px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      font-size: 0.84rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .rp-guarantee a { font-weight: 700; text-decoration: underline; }
+
+    .rp-field select {
+      width: 100%;
+      height: 44px;
+      padding: 0 36px 0 12px;
+      border: 1.5px solid var(--line);
+      border-radius: var(--radius-sm);
+      background-color: var(--paper);
+      background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%235c5c5c' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--ink);
+      appearance: none;
+      -webkit-appearance: none;
+      cursor: pointer;
+      transition: border-color 150ms;
+    }
+    .rp-field select:focus {
+      border-color: var(--ink);
+      outline: none;
+    }
+    /* Grey until a real state is chosen, matching input placeholder colour. */
+    .rp-field select.is-placeholder {
+      color: var(--muted);
+    }
+    .rp-field-hint {
+      margin: 6px 0 0;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    /* Pricing info card */
+    .rp-price-card {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      padding: 32px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      background: var(--surface);
+    }
+    .rp-price-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+    .rp-price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+    }
+    .rp-price-amount {
+      font-size: 2.4rem;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      color: var(--ink);
+      line-height: 1;
+    }
+    /* A quiet chip beside the amount, in this site's own label vocabulary:
+       eyebrow typography (muted, 700, wide tracking, uppercase) on a soft
+       neutral fill, like the page's other chips - not the thin outlined pill
+       the Roxzone site uses. */
+    .rp-price-tax {
+      display: inline-block;
+      margin-left: 10px;
+      vertical-align: 0.5em;
+      padding: 5px 10px;
+      border-radius: var(--radius-pill);
+      background: rgba(0, 0, 0, 0.05);
+      color: var(--muted);
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      line-height: 1;
+      text-transform: uppercase;
+    }
+    .rp-price-region {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .rp-cta-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* "More from Chan Digital" as a horizontal rail. Overrides the grid in the
+       shared stylesheet (which the four sibling product pages still use), so
+       the row scrolls instead of wrapping as the app count grows. Snap points
+       land each card at the left edge; the arrows scroll by exactly one card. */
+    .rp-siblings-rail { position: relative; }
+    .rp-siblings {
+      display: flex;
+      grid-template-columns: none;
+      gap: 20px;
+      overflow-x: auto;
+      scroll-snap-type: x proximity;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+      scroll-padding-left: 2px;
+      /* Room for the card's lift-on-hover shadow, which an overflow container
+         would otherwise clip. */
+      padding: 2px 2px 14px;
+      scrollbar-width: thin;
+      scrollbar-color: var(--line) transparent;
+    }
+    .rp-siblings::-webkit-scrollbar { height: 6px; }
+    .rp-siblings::-webkit-scrollbar-track { background: transparent; }
+    .rp-siblings::-webkit-scrollbar-thumb {
+      background: var(--line);
+      border-radius: var(--radius-pill);
+    }
+    .rp-siblings:hover::-webkit-scrollbar-thumb { background: var(--muted); }
+    .rp-siblings > .rp-sibling {
+      flex: 0 0 clamp(220px, 30%, 280px);
+      scroll-snap-align: start;
+    }
+    .rp-sibling-kicker {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .rp-rail-btn {
+      position: absolute;
+      top: calc(50% - 20px);
+      z-index: 2;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border: 1.5px solid var(--line);
+      border-radius: 50%;
+      background: var(--paper);
+      color: var(--ink);
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.10);
+      transition: border-color 150ms, transform 150ms, opacity 150ms;
+    }
+    .rp-rail-btn:hover { border-color: var(--ink); transform: scale(1.06); }
+    .rp-rail-btn[hidden] { display: none; }
+    .rp-rail-btn--prev { left: -20px; }
+    .rp-rail-btn--next { right: -20px; }
+    /* Pointer-coarse devices swipe; the arrows are for mouse users only. */
+    @media (hover: hover) and (pointer: fine) {
+      .rp-rail-btn { display: flex; }
+    }
+
+    @media (max-width: 980px) {
+      .rp-features { grid-template-columns: repeat(2, 1fr); }
+      .rp-unlock { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 720px) {
+      .rp-features { grid-template-columns: 1fr; margin-bottom: 64px; }
+      .rp-unlock { margin-bottom: 64px; }
+      .rp-field-row { grid-template-columns: 1fr; }
+      .rp-unlock-card { padding: 24px 20px; }
+    }
+
+
+    /* Left-aligned like every other section: the page has one content edge
+       and a centred block breaks it. */
+    .qg-note {
+      max-width: 720px;
+      margin: 0 0 20px;
+      color: var(--muted);
+      font-size: 1.05rem;
+      line-height: 1.75;
+    }
+    .qg-note:last-child { margin-bottom: 96px; }
+
+    /* "How adding works" - three numbered steps in the same hairline grid as
+       the feature list, so it reads as part of the page rather than a banner. */
+    .qg-steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      background: var(--line);
+      margin: 0 0 20px;
+      padding: 0;
+      list-style: none;
+      counter-reset: qg-step;
+    }
+    .qg-step {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 28px 28px 30px;
+      background: var(--paper);
+      counter-increment: qg-step;
+    }
+    .qg-step::before {
+      content: counter(qg-step);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      margin-bottom: 4px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: var(--paper);
+      font-size: 0.85rem;
+      font-weight: 800;
+    }
+    .qg-step strong {
+      font-size: 0.98rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    .qg-step span {
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .qg-steps-cta {
+      margin: 0 0 96px;
+    }
+    @media (max-width: 720px) {
+      .qg-steps { grid-template-columns: 1fr; }
+      .qg-steps-cta { margin-bottom: 64px; }
+      .qg-note:last-child { margin-bottom: 64px; }
+    }
+      /* Live claim-code check: a spinner while the server is asked, a green tick
+       when a watch has reported the typed code, a grey mark when none has. */
+    .rp-code-check { flex-shrink: 0; display: flex; align-items: center; padding: 0 12px 0 4px; color: #1a7a3c; pointer-events: none; }
+    .rp-code-check[hidden] { display: none; }
+    .rp-code-check--verify { color: var(--muted); }
+    .rp-code-spin { flex-shrink: 0; width: 16px; height: 16px; margin: 0 14px 0 4px; border-radius: 50%; border: 2px solid var(--line); border-top-color: var(--muted); animation: rp-claim-spin 0.8s linear infinite; }
+    .rp-code-spin[hidden] { display: none; }
+    @keyframes rp-claim-spin { to { transform: rotate(360deg); } }
+    @media (prefers-reduced-motion: reduce) { .rp-code-spin { animation: none; } }
+    #claim-code-note { margin: 6px 0 0; }
+    #claim-code-note:empty { display: none; }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <a class="brand" href="../../" aria-label="Chan Digital home">
+      <img class="brand-logo" src="../../assets/cd-mark.svg" alt="" width="36" height="36">
+      <span>Chan Digital</span>
+    </a>
+    <nav class="site-nav" aria-label="Page navigation">
+      <a href="../">Statesman for Garmin</a>
+      <a href="#unlock">Unlock</a>
+      <div class="lang-picker" data-lang-picker></div>
+    </nav>
+  </header>
+
+  <main id="top">
+
+    <!-- Hero -->
+    <section class="hero section">
+      <div class="hero-copy">
+        <p class="eyebrow">Watch face for Amazfit</p>
+        <h1>Statesman</h1>
+        <p class="hero-lede">A classic analog dial in two looks and three colours. Rings fill as your numbers rise, and you pick what each spot shows.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#unlock">Unlock Statesman</a>
+        </div>
+      </div>
+      <div class="hero-visual" style="grid-template-columns: minmax(0, 1fr); max-width: 380px; justify-self: center;">
+        <div class="preview" style="min-height: 0; padding: 0; background: none; border: 0;">
+          <img src="../../assets/w-statesman-amazfit.png" alt="Statesman on a round Amazfit watch: a blue analog dial with chrome hands, three rings, two readings on each side, and the date below" width="480" height="480">
+        </div>
+      </div>
+    </section>
+
+    <!-- Checkout -->
+    <section class="section" id="unlock">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">License</p>
+          <h2>One-time unlock</h2>
+        </div>
+      </div>
+
+      <div class="rp-unlock">
+
+        <div class="rp-unlock-card">
+          <p class="eyebrow">Checkout</p>
+          <h3>Unlock Statesman</h3>
+          <!-- Purchase panel -->
+          <div class="rp-panel rp-panel--active" id="panel-unlock" role="tabpanel" aria-labelledby="tab-unlock">
+            <form id="unlock-form">
+              <div class="rp-field">
+                <label for="claim-code-input">Claim code from watch</label>
+                <div class="rp-prefix-wrap">
+                  <span class="rp-prefix" aria-hidden="true">SZ-</span>
+                  <input id="claim-code-input" name="claim-code" type="text" required placeholder="1234 5678 9012" autocomplete="off" spellcheck="false"
+                         inputmode="numeric" pattern="[0-9 \-]*">
+                  <span id="claim-code-spin" class="rp-code-spin" role="img" aria-label="Checking the code" hidden></span>
+                  <span id="claim-code-check" class="rp-code-check" role="img" aria-label="Watch found" hidden><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                  <span id="claim-code-warn" class="rp-code-check rp-code-check--verify" role="img" aria-label="Please verify this code" hidden><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="8.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="10" cy="6.4" r="1.2" fill="currentColor"/><path d="M10 9.2v5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span>
+                </div>
+                <p id="claim-code-note" class="rp-status" role="status" aria-live="polite"></p>
+              </div>
+              <div class="rp-field-row">
+                <div class="rp-field">
+                  <label for="unlock-name">Name</label>
+                  <input id="unlock-name" name="name" type="text" required placeholder="Jane Smith" autocomplete="name">
+                </div>
+                <div class="rp-field">
+                  <label for="unlock-email">Email</label>
+                  <input id="unlock-email" name="email" type="email" required placeholder="you@example.com">
+                </div>
+              </div>
+              <div class="rp-field" id="unlock-amount-row" hidden>
+                <label id="unlock-amount-label">Amount</label>
+                <div class="rp-amounts" id="amounts-intl" role="group" aria-labelledby="unlock-amount-label" data-currency="USD">
+                  <button type="button" class="rp-amount" data-amount="custom">Other</button>
+                </div>
+                <div class="rp-amounts" id="amounts-inr" role="group" aria-labelledby="unlock-amount-label" data-currency="INR">
+                  <button type="button" class="rp-amount" data-amount="custom">Other</button>
+                </div>
+                <div class="rp-amount-custom" id="unlock-amount-custom-wrap" hidden>
+                  <span class="rp-amount-symbol notranslate" translate="no" id="unlock-amount-symbol">$</span>
+                  <input id="unlock-amount-custom" name="amount" type="number" inputmode="decimal" step="0.01" aria-label="Your amount">
+                </div>
+                <p class="rp-field-hint">The first option is the price. Choose more only if you would like to support the work.</p>
+              </div>
+                          <div class="rp-field" id="unlock-state-row">
+                <label for="unlock-state">State</label>
+                <select id="unlock-state" name="state" class="is-placeholder">
+            <option value="">Select your state</option>
+            <option value="37">Andhra Pradesh</option>
+            <option value="35">Andaman and Nicobar Islands</option>
+            <option value="12">Arunachal Pradesh</option>
+            <option value="18">Assam</option>
+            <option value="10">Bihar</option>
+            <option value="04">Chandigarh</option>
+            <option value="22">Chhattisgarh</option>
+            <option value="26">Dadra and Nagar Haveli and Daman and Diu</option>
+            <option value="07">Delhi</option>
+            <option value="30">Goa</option>
+            <option value="24">Gujarat</option>
+            <option value="06">Haryana</option>
+            <option value="02">Himachal Pradesh</option>
+            <option value="01">Jammu and Kashmir</option>
+            <option value="20">Jharkhand</option>
+            <option value="29">Karnataka</option>
+            <option value="32">Kerala</option>
+            <option value="38">Ladakh</option>
+            <option value="31">Lakshadweep</option>
+            <option value="23">Madhya Pradesh</option>
+            <option value="27">Maharashtra</option>
+            <option value="14">Manipur</option>
+            <option value="17">Meghalaya</option>
+            <option value="15">Mizoram</option>
+            <option value="13">Nagaland</option>
+            <option value="21">Odisha</option>
+            <option value="34">Puducherry</option>
+            <option value="03">Punjab</option>
+            <option value="08">Rajasthan</option>
+            <option value="11">Sikkim</option>
+            <option value="33">Tamil Nadu</option>
+            <option value="36">Telangana</option>
+            <option value="16">Tripura</option>
+            <option value="09">Uttar Pradesh</option>
+            <option value="05">Uttarakhand</option>
+            <option value="19">West Bengal</option>
+            <option value="97">Other Territory</option>
+                </select>
+                <p class="rp-field-hint">Required for your GST invoice.</p>
+              </div>
+</form>
+
+            <div id="intl-pay-group" class="rp-pay-group">
+              <div class="rp-pay-buttons">
+                <button type="button" id="dodo-button" class="rp-pay-btn rp-pay-btn--primary">Card or Wallet</button>
+              </div>
+              <div class="china-note">
+                <p class="china-note__zh"><strong>中国用户：支持微信支付，无需国外信用卡。</strong>点击上方 “Card or Wallet”，在结算页面选择 <strong>WeChat</strong> 完成付款。请用 Safari 或 Chrome 打开，不要在微信内置浏览器中打开。</p>
+                <p class="china-note__en">WeChat Pay is supported, no foreign card needed. Tap “Card or Wallet” above, then choose <strong>WeChat</strong> on the checkout page. Open it in Safari or Chrome rather than WeChat's built-in browser.</p>
+              </div>
+            </div>
+
+            <div id="india-pay-group" class="rp-pay-group">
+              <div class="rp-pay-buttons">
+                <button type="button" id="razorpay-button" class="rp-pay-btn rp-pay-btn--primary">Pay with Razorpay</button>
+              </div>
+            </div>
+
+<p id="unlock-status" class="rp-status"></p>
+          </div>
+
+        </div>
+
+        <!-- Pricing info -->
+        <div class="rp-price-card">
+          <div>
+            <p class="eyebrow" style="margin-bottom:12px">Pricing</p>
+            <div id="price-intl" class="rp-price-row">
+              <span class="rp-price-amount"><span class="rp-price-num">$4.99</span> <span class="rp-price-tax">+ tax</span></span>
+            </div>
+            <script>
+              (function () {
+                var local = {EUR: "€4.99", GBP: "£3.99", CHF: "CHF 4.90", AUD: "A$7.99"}[document.documentElement.getAttribute("data-cur")];
+                if (local) { document.querySelector("#price-intl .rp-price-num").textContent = local; }
+              })();
+            </script>
+            <div id="price-inr" class="rp-price-row">
+              <span class="rp-price-amount"><span class="rp-price-num">₹299</span> <span class="rp-price-tax">+ GST</span></span>
+            </div>
+          </div>
+          <p>The first 24 hours are free, with everything on. After that the watch shows the time, your claim code and a QR code for this page until you unlock. One payment, no subscription.</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- After paying -->
+    <section class="section" id="after">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">After paying</p>
+          <h2>Unlocking the watch</h2>
+        </div>
+      </div>
+      <ol class="qg-steps" style="grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));">
+        <li class="qg-step"><strong>Open the Zepp app</strong><span>Keep your phone near the watch. The watch checks your payment through the app.</span></li>
+        <li class="qg-step"><strong>Tap Refresh on the watch</strong><span>The lock screen goes away and the face comes back.</span></li>
+      </ol>
+      <p class="qg-note">The unlock belongs to the claim code. If your watch ever shows a new code, email us and we will move it.</p>
+    </section>
+
+    <!-- Contact band -->
+    <div class="contact-band section">
+      <div>
+        <p class="eyebrow">Support</p>
+        <h2>Questions or issues?</h2>
+      </div>
+      <button type="button" class="button button-dark copy-email-btn" data-email="contact@chandigital.in" data-label="Email Chan Digital">Email Chan Digital</button>
+    </div>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 Chan Digital. All rights reserved.</p>
+    <div class="footer-links">
+      <a href="../../">Chan Digital</a>
+      <a href="./privacy/">Privacy</a>
+      <a href="../../terms/">Terms</a>
+      <a href="../../refund/">Refund</a>
+    </div>
+    <p class="legal-note">Amazfit and Zepp are trademarks of Zepp Health. Statesman is an independent watch face not affiliated with or endorsed by Zepp Health. It is not a medical device.</p>
+  </footer>
+
+  <script src="./app.js"></script>
+  <script src="../i18n-terms.js?v=0f2d9bbd"></script>
+  <script src="../../assets/i18n.js?v=4cb954a7"></script>
+  <script>
+    const unlockStatus = document.getElementById("unlock-status");
+    const claimCodeInput = document.getElementById("claim-code-input");
+    // The watch formats an integer, so the part after "SZ-" is always
+    // digits, and every real code is exactly 12 of them.
+    function claimCodeDigits(value) {
+      var text = String(value == null ? "" : value).trim().toUpperCase();
+      // The field holds only the number - "SZ-" is a fixed prefix drawn beside
+      // it - but buyers paste the whole code, so strip the prefix and the
+      // single separator after it. iOS smart punctuation rewrites that
+      // separator to an em dash and some paste it with none at all.
+      if (text.indexOf("SZ") === 0) {
+        text = text.replace(/^SZ/, "").replace(/^[^0-9]/, "");
+      }
+      return text.replace(/\D/g, "");
+    }
+
+    // Mirrors the watch, which shows the code grouped in fours ("1234 5678
+    // 9012"). The field displays the same grouping so the buyer can compare
+    // digit-for-digit; everything submitted or put in the URL stays unspaced.
+    function groupClaimDigits(digits) {
+      var out = "";
+      for (var i = 0; i < digits.length; i += 4) {
+        if (i > 0) { out += " "; }
+        out += digits.substring(i, i + 4);
+      }
+      return out;
+    }
+
+    const rawCode = query("code").trim().toUpperCase();
+    const initialClaimCode = claimCodeDigits(rawCode);
+
+    claimCodeInput.value = groupClaimDigits(initialClaimCode);
+
+    function setPanelStatus(node, message, kind) {
+      node.textContent = message;
+      node.className = "rp-status" + (kind ? " rp-status--" + kind : "");
+    }
+
+    function syncClaimCode(value) {
+      var suffix = claimCodeDigits(value);
+      var display = groupClaimDigits(suffix);
+      claimCodeInput.value = display;
+      const params = new URLSearchParams(window.location.search);
+      if (suffix) { params.set("code", "SZ-" + suffix); } else { params.delete("code"); }
+      window.history.replaceState({}, "", window.location.pathname + "?" + params.toString());
+    }
+
+
+    claimCodeInput.addEventListener("input", function() { syncClaimCode(claimCodeInput.value); });
+
+    // Does a watch actually show this code? Watches report their code on
+    // every licence check, so a typed code that no watch has reported is
+    // almost always a wrong digit - buyers have paid for such codes and stayed
+    // locked until the licence was moved by hand. This only nudges: a watch
+    // with no phone connection is unknown too, so the pay buttons never wait
+    // for it.
+    var claimCodeNote = document.getElementById("claim-code-note");
+    var claimCodeCheck = document.getElementById("claim-code-check");
+    var claimCodeWarn = document.getElementById("claim-code-warn");
+    var claimCodeSpin = document.getElementById("claim-code-spin");
+    var claimCheckTimer = null;
+    var claimCheckSeq = 0;
+    function showClaimState(state) {
+      claimCodeSpin.hidden = state !== "spin";
+      claimCodeCheck.hidden = state !== "ok";
+      claimCodeWarn.hidden = state !== "warn";
+    }
+    function checkClaimCode(immediate) {
+      clearTimeout(claimCheckTimer);
+      showClaimState("none");
+      var suffix = claimCodeDigits(claimCodeInput.value);
+      if (suffix.replace("-", "").length < 12) { setPanelStatus(claimCodeNote, ""); return; }
+      setPanelStatus(claimCodeNote, "");
+      showClaimState("spin");
+      var seq = ++claimCheckSeq;
+      var run = async function() {
+        try {
+          var response = await fetch(`${API_BASE}/api/claim/check?code=` + encodeURIComponent("SZ-" + suffix));
+          if (seq !== claimCheckSeq) { return; }
+          if (!response.ok) { showClaimState("none"); return; }
+          var data = await response.json();
+          if (seq !== claimCheckSeq) { return; } // the code changed meanwhile
+          if (data.paid) {
+            showClaimState("ok");
+            setPanelStatus(claimCodeNote, "This code is already unlocked. Open the Zepp app on your phone, then tap Refresh on the watch.", "ok");
+          } else if (data.known) {
+            showClaimState("ok");
+            setPanelStatus(claimCodeNote, "");
+          } else {
+            showClaimState("warn");
+            setPanelStatus(claimCodeNote, "Please verify this code matches your watch.");
+          }
+        } catch (_) {
+          // A failed check must never stand between a buyer and the pay
+          // button: say nothing rather than something wrong.
+          if (seq === claimCheckSeq) { showClaimState("none"); setPanelStatus(claimCodeNote, ""); }
+        }
+      };
+      if (immediate) { run(); } else { claimCheckTimer = setTimeout(run, 600); }
+    }
+    claimCodeInput.addEventListener("input", function() { checkClaimCode(false); });
+    if (initialClaimCode) { checkClaimCode(true); }
+
+    // The amount for this checkout: undefined for the price itself, a string
+    // for a higher amount the buyer chose, false (with a message shown) when
+    // a typed amount is not usable.
+    function chosenAmount(currency) {
+      var a = window.cdAmount ? window.cdAmount(currency) : undefined;
+      if (a && a.error) { setPanelStatus(unlockStatus, a.error, "warn"); return false; }
+      return a ? a.value : undefined;
+    }
+
+    async function beginCheckout(provider, currency) {
+      var rawSuffix = claimCodeInput.value.trim().toUpperCase();
+      var suffix = claimCodeDigits(rawSuffix);
+      var claimCode = suffix ? "SZ-" + suffix : "";
+      var name = document.getElementById("unlock-name").value.trim();
+      var email = document.getElementById("unlock-email").value.trim();
+      if (!claimCode) { setPanelStatus(unlockStatus, "Enter the claim code shown on your watch.", "warn"); return; }
+      // Caught here rather than after payment: a code that is not all digits
+      // buys a licence no watch will ever ask about, so the buyer pays and
+      // stays locked. Letters are impossible - the watch formats an integer.
+      if (/\D/.test(rawSuffix.replace(/^SZ[^0-9]?/, "").replace(/[\s-]/g, ""))) {
+        setPanelStatus(unlockStatus, "Claim codes are numbers only. Check the code on your watch and re-enter it.", "warn");
+        return;
+      }
+      // Every Statesman build writes exactly 12 digits, so anything shorter
+      // means digits were dropped.
+      if (suffix.length < 12) {
+        setPanelStatus(unlockStatus, "That code looks too short. Statesman codes are 12 digits - check your watch screen.", "warn");
+        return;
+      }
+      if (!name) { setPanelStatus(unlockStatus, "Enter your name first.", "warn"); return; }
+      if (!email) { setPanelStatus(unlockStatus, "Enter your email first.", "warn"); return; }
+      try {
+        if (provider === "paypal") {
+          setPanelStatus(unlockStatus, "Creating PayPal checkout…");
+          var data = await postJson("/api/paypal/create-order", {claimCode, email, name});
+          if (data && data.approveUrl) { window.location.href = data.approveUrl; return; }
+        } else if (provider === "dodo") {
+          setPanelStatus(unlockStatus, "Creating checkout…");
+          var amount = chosenAmount("USD");
+          if (amount === false) { return; }
+          var data = await postJson("/api/dodo/create-checkout", {claimCode, email, name, amount, currency: document.documentElement.getAttribute("data-cur") || "USD"});
+          if (data && (data.checkoutUrl || data.paymentUrl)) { window.location.href = data.checkoutUrl || data.paymentUrl; return; }
+        } else {
+          setPanelStatus(unlockStatus, "Creating Razorpay checkout…");
+          // Place of supply decides CGST+SGST vs IGST on the GST invoice, so it
+          // is required for INR checkouts.
+          var stateCode = (document.getElementById("unlock-state") || {}).value || "";
+          if (!stateCode) {
+            setPanelStatus(unlockStatus, "Select your state - it is required on your GST invoice.", "warn");
+            return;
+          }
+          var amount = chosenAmount(currency || "INR");
+          if (amount === false) { return; }
+          var data = await postJson("/api/razorpay/create-link", {claimCode, email, name, currency: currency || "INR", stateCode, amount});
+          if (data && data.shortUrl) { window.location.href = data.shortUrl; return; }
+        }
+        setPanelStatus(unlockStatus, "Checkout link was not returned by the server.", "warn");
+      } catch (err) {
+        setPanelStatus(unlockStatus, err.message, "warn");
+      }
+    }
+
+    // Populate prices from the worker (single source of truth); hardcoded values
+    // remain as fallback if the fetch fails.
+    loadPricing();
+
+    // Geo-lock: India sees the INR price + Razorpay only; international sees the USD price + Dodo only
+    var isIndia = (function() {
+      try { var tz = Intl.DateTimeFormat().resolvedOptions().timeZone; return tz === "Asia/Kolkata" || tz === "Asia/Calcutta"; }
+      catch(e) { return false; }
+    })();
+    if (!isIndia) {
+    } else {
+      var stateSelect = document.getElementById("unlock-state");
+      if (stateSelect) {
+        stateSelect.addEventListener("change", function () {
+          stateSelect.classList.toggle("is-placeholder", !stateSelect.value);
+        });
+      }
+    }
+
+    document.getElementById("unlock-form").addEventListener("submit", async function(e) { e.preventDefault(); if (isIndia) { await beginCheckout("razorpay", "INR"); } else { await beginCheckout("dodo"); } });
+    document.getElementById("dodo-button").addEventListener("click", async function() { await beginCheckout("dodo"); });
+    document.getElementById("razorpay-button").addEventListener("click", async function() { await beginCheckout("razorpay", "INR"); });
+
+  </script>
+
+  <script>
+    // Copy the support address rather than opening a mail client: most people
+    // on a laptop have no mail app configured, and a dead mailto: link reads
+    // as a broken page.
+    (function () {
+      var buttons = document.querySelectorAll(".copy-email-btn");
+      if (!buttons.length) { return; }
+      buttons.forEach(function (btn) {
+        var resetTimer = null;
+        btn.addEventListener("click", function () {
+          var email = btn.getAttribute("data-email");
+          var originalLabel = btn.getAttribute("data-label");
+          var showResult = function (text) {
+            clearTimeout(resetTimer);
+            btn.textContent = text;
+            resetTimer = setTimeout(function () { btn.textContent = originalLabel; }, 1800);
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(email).then(function () {
+              showResult("Copied " + email);
+            }, function () { showResult(email); });
+          } else {
+            showResult(email);
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
