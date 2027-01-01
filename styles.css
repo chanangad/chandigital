@@ -566,7 +566,7 @@ button:focus-visible,
   margin-bottom: 10px;
 }
 
-/* Product catalogue (homepage). Products sit in groups - sport apps,
+/* Product catalogue (homepage). Products sit in groups - apps,
    widgets, watch faces - as compact tiles: picture, name, one line. The tabs
    above show one group at a time; their counts come from the tiles. */
 .catalog-tabs {
@@ -608,7 +608,8 @@ button:focus-visible,
   border-color: var(--lav);
 }
 
-.catalog-tab[aria-pressed="true"] {
+.catalog-tab[aria-pressed="true"],
+.catalog-tab[aria-current="page"] {
   border-color: var(--ink);
   background: var(--ink);
   color: var(--paper);
@@ -673,6 +674,7 @@ button:focus-visible,
   box-shadow: 0 0 0 1px var(--lav-line), 0 18px 40px rgba(111, 92, 184, 0.18);
 }
 
+.product-copy h3,
 .product-copy h4 {
   margin: 0 0 4px;
   font-size: 1.02rem;
@@ -1550,12 +1552,12 @@ body { top: 0 !important; }
 
   /* Homepage products: app-store list rows instead of tiles - a small
      picture, the name and its line, hairlines between rows. */
-  .home .catalog-tabs {
+  :is(.home, .category) .catalog-tabs {
     gap: 6px;
     margin-bottom: 30px;
   }
 
-  .home .catalog-tab {
+  :is(.home, .category) .catalog-tab {
     min-height: 36px;
     padding: 0 13px;
     font-size: 0.86rem;
@@ -1569,12 +1571,12 @@ body { top: 0 !important; }
     margin-bottom: 12px;
   }
 
-  .home .product-grid {
+  :is(.home, .category) .product-grid {
     grid-template-columns: 1fr;
     gap: 0;
   }
 
-  .home .product-card {
+  :is(.home, .category) .product-card {
     flex-direction: row;
     align-items: center;
     gap: 14px;
@@ -1582,8 +1584,8 @@ body { top: 0 !important; }
     border-top: 1px solid var(--line);
   }
 
-  .home .product-card img,
-  .home .product-card:hover img {
+  :is(.home, .category) .product-card img,
+  :is(.home, .category) .product-card:hover img {
     flex: 0 0 72px;
     width: 72px;
     border-radius: 14px;
@@ -1591,30 +1593,30 @@ body { top: 0 !important; }
     box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.06);
   }
 
-  .home .product-copy {
+  :is(.home, .category) .product-copy {
     min-width: 0;
   }
 
-  .home .product-copy h4 {
+  :is(.home, .category) .product-copy :is(h3, h4) {
     margin-bottom: 2px;
     font-size: 1.04rem;
   }
 
-  .home .product-copy p {
+  :is(.home, .category) .product-copy p {
     -webkit-line-clamp: 2;
     font-size: 0.85rem;
     line-height: 1.4;
   }
 
-  .home .product-copy .product-rating {
+  :is(.home, .category) .product-copy .product-rating {
     margin-bottom: 3px;
     font-size: 0.8rem;
     line-height: 1.3;
   }
 
   /* In a row the launch badge is a quiet word above the name. */
-  .home .product-copy .product-new,
-  .home .product-card:hover .product-new {
+  :is(.home, .category) .product-copy .product-new,
+  :is(.home, .category) .product-card:hover .product-new {
     position: static;
     display: block;
     margin-bottom: 2px;
@@ -1625,12 +1627,12 @@ body { top: 0 !important; }
     transform: none;
   }
 
-  .home .product-card-link::after {
+  :is(.home, .category) .product-card-link::after {
     border-radius: 0;
   }
 
   /* The whole row is a link; a quiet chevron signals the tap. */
-  .home .product-card::after {
+  :is(.home, .category) .product-card::after {
     content: "";
     position: absolute;
     top: 50%;
@@ -2023,5 +2025,226 @@ html[class*="translated-"] .rotator {
   .showcase-slide img,
   .showcase.is-ready .showcase-caption {
     transition: none;
+  }
+}
+
+/* Category pages (/apps/, /widgets/, /watch-faces/). Tiles are the home page's
+   own, copied in by .github/scripts/site-catalog.py. On the home page each
+   group's title links to its page. */
+.catalog-title a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.catalog-title a::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-top: 2px solid var(--muted);
+  border-right: 2px solid var(--muted);
+  transform: rotate(45deg);
+  transition: transform 160ms ease, border-color 160ms ease;
+}
+
+.catalog-title a:hover::after,
+.catalog-title a:focus-visible::after {
+  border-color: var(--ink);
+  transform: translateX(3px) rotate(45deg);
+}
+
+/* Header: the category in ink with its platform in grey, one line under it. */
+.category .category-hero {
+  display: block;
+  min-height: 0;
+  padding: 96px 0 40px;
+}
+
+.category-hero h1 {
+  margin: 0 0 20px;
+}
+
+.category-hero h1 em {
+  color: #b3b3b3;
+  font-style: normal;
+}
+
+.category .category-hero .hero-lede {
+  max-width: none;
+  margin: 0;
+}
+
+.category .category-block {
+  padding: 0 0 96px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* The home page's tabs, here as links between the category pages. */
+.category .catalog-tabs {
+  margin-bottom: 36px;
+}
+
+a.catalog-tab {
+  text-decoration: none;
+}
+
+/* Questions: closed by default, one line each. */
+.category-aside h2 {
+  margin: 0 0 12px;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+}
+
+.category-aside p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.category .faq-list {
+  width: 100%;
+  margin: 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.category .faq-item {
+  border-top: 1px solid var(--line);
+}
+
+.category .faq-q {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin: 0;
+  padding: 20px 0;
+  color: var(--ink);
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  list-style: none;
+  cursor: pointer;
+}
+
+.category .faq-q::-webkit-details-marker {
+  display: none;
+}
+
+.category .faq-q::after {
+  content: "";
+  flex: 0 0 12px;
+  height: 12px;
+  background:
+    linear-gradient(var(--ink), var(--ink)) center / 12px 2px no-repeat,
+    linear-gradient(var(--ink), var(--ink)) center / 2px 12px no-repeat;
+  transition: transform 200ms ease;
+}
+
+.category .faq-item[open] .faq-q::after {
+  background: linear-gradient(var(--ink), var(--ink)) center / 12px 2px no-repeat;
+  transform: rotate(180deg);
+}
+
+.category .faq-q:hover {
+  color: var(--lav-deep);
+}
+
+.category .faq-a {
+  max-width: 600px;
+  margin: 0;
+  padding: 0 36px 22px 0;
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+.category .faq-a a {
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (min-width: 901px) {
+  .category .category-split {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: 48px;
+    align-items: start;
+  }
+
+  .category-aside {
+    position: sticky;
+    top: 104px;
+  }
+}
+
+@media (min-width: 1101px) {
+  .category .product-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .category .product-grid--three {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .category-aside {
+    margin-bottom: 24px;
+  }
+}
+
+@media (max-width: 720px) {
+  .category .category-hero {
+    padding: 44px 0 24px;
+  }
+
+  .category-hero h1 {
+    margin-bottom: 16px;
+  }
+
+  /* The platform drops to its own, smaller line. */
+  .category-hero h1 em {
+    display: block;
+    margin-top: 8px;
+    font-size: 0.58em;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+  }
+
+  .category .category-block {
+    padding-bottom: 64px;
+  }
+
+  /* One row that scrolls sideways, out to the screen's edges. */
+  .category .catalog-tabs {
+    flex-wrap: nowrap;
+    margin: 0 -20px 20px;
+    padding: 0 20px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .category .catalog-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .category .catalog-tab {
+    flex: 0 0 auto;
+  }
+
+  /* Room for the whole line, so "For Garmin and Amazfit" is never cut. */
+  .category .product-copy p:not(.product-rating):not(.product-new) {
+    -webkit-line-clamp: 3;
   }
 }

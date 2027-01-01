@@ -9,6 +9,27 @@
   </url>
 
   <url>
+    <loc>https://chandigital.in/apps/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <url>
+    <loc>https://chandigital.in/widgets/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <url>
+    <loc>https://chandigital.in/watch-faces/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <url>
     <loc>https://chandigital.in/padel/</loc>
     <lastmod>2026-07-27</lastmod>
     <changefreq>weekly</changefreq>

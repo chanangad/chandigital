@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
-"""The chandigital.in product catalogue in one place, and the two jobs that depend on it.
+"""The chandigital.in product catalogue in one place, and the three jobs that depend on it.
 
     .github/scripts/site-catalog.py rails              # show what each "Other apps" rail would become
     .github/scripts/site-catalog.py rails --apply      # rewrite the rails
+    .github/scripts/site-catalog.py categories         # show whether the category pages are in step
+    .github/scripts/site-catalog.py categories --apply # bring them in step with the home page
     .github/scripts/site-catalog.py ratings            # fetch Connect IQ ratings, show what would change
     .github/scripts/site-catalog.py ratings --apply    # write them into the pages
 
@@ -11,8 +13,13 @@ whatever changed, so the main branch gains commits you did not make: pull before
 
 Rails. Every product page ends with a rail of other products. It shows SIX, chosen for the
 page it sits on: up to four from the same group (most related first), then up to two new
-launches from the other groups, then the rest in catalogue order. A "See all apps" link beside
-the heading leads to the full catalogue on the home page.
+launches from the other groups, then the rest in catalogue order. The link beside the heading
+leads to the page's own category ("See all watch faces").
+
+Categories. /apps/, /widgets/ and /watch-faces/ each show one group. Their tiles are copies of the
+home page's, and their ItemList data comes from those tiles: both sit between marker comments
+and are written only by this job, which also fills the counts on the switcher at the top. The rest of those pages is written by hand. The ratings job runs
+it too, so the stars stay the same as on the home page.
 
 Ratings. Connect IQ's own average and review count, fetched by app id, go to three places at
 once: the star line on each home-page tile, and on a product page the visible rating cell
@@ -23,9 +30,9 @@ returns nothing for is left exactly as it is, and any other failure stops the ru
 single file is written.
 
 Launching a product: add it to CATALOG (with new=True), add its tile to the home page by hand,
-then run `rails --apply`. Dropping `new` later is the only other edit.
+then run `categories --apply` and `rails --apply`. Dropping `new` later is the only other edit.
 
-Neither job touches styles.css or the translation scripts, so no re-stamp is needed afterwards.
+No job touches styles.css or the translation scripts, so no re-stamp is needed afterwards.
 """
 import html, json, os, re, sys, urllib.error, urllib.request
 
@@ -127,6 +134,9 @@ CATALOG = [
          img='w-loopface-garmin.jpg?v=2', px=760, alt='LoopFace on a Garmin watch: glucose 145 with a rising arrow, the time 10:08 and a glucose graph',
          line='Glanceable glucose for AAPS, xDrip+, Juggluco, Nightscout and more.'),
 ]
+# The page of each group, and the words of the link that leads there.
+CATEGORIES = {'sport': ('apps', 'See all apps'), 'widgets': ('widgets', 'See all widgets'),
+              'faces': ('watch-faces', 'See all watch faces')}
 # Pages that carry a rail but are not in the catalogue themselves.
 EXTRA_RAIL_PAGES = ['camremote']
 
@@ -167,8 +177,13 @@ def card(p):
 
 RAIL = re.compile(r'(<div class="rp-siblings" data-rail>\n)(.*?)([ \t]*</div>\s*<button type="button" class="rp-rail-btn rp-rail-btn--next")', re.S)
 HEADING = re.compile(r'(<h2>Other apps from Chan Digital</h2>\n([ \t]*)</div>\n)'
-                     r'(?:[ \t]*<a class="text-link" href="\.\./#products">[^<]*</a>\n)?')
-SEE_ALL = '<a class="text-link" href="../#products">See all apps</a>'
+                     r'(?:[ \t]*<a class="text-link" href="\.\./(?:#products|[a-z-]+/)">[^<]*</a>\n)?')
+
+
+def see_all(page):
+    group = next((p['group'] for p in CATALOG if p['page'] == page), None)
+    folder, words = CATEGORIES.get(group, ('#products', 'See all apps'))
+    return f'<a class="text-link" href="../{folder}{"" if folder.startswith("#") else "/"}">{words}</a>'
 
 
 def rails(apply):
@@ -180,12 +195,58 @@ def rails(apply):
         assert m, f'{page}: rail not found'
         new = s[:m.start(2)] + ''.join(card(p) for p in picked) + s[m.start(3):]
         assert HEADING.search(new), f'{page}: rail heading not found'
-        new = HEADING.sub(lambda h: h.group(1) + h.group(2) + SEE_ALL + '\n', new, count=1)
+        new = HEADING.sub(lambda h: h.group(1) + h.group(2) + see_all(page) + '\n', new, count=1)
         changed = new != s
         if apply and changed:
             open(path, 'w', encoding='utf-8').write(new)
         print(f"{page:14} {'updated' if apply and changed else 'would update' if changed else 'unchanged':12} "
               + ', '.join(p['name'] for p in picked))
+
+
+# ── category pages ──────────────────────────────────────────────────────
+
+def between(s, name, text):
+    """`s` with everything between the <name>:start and <name>:end comments replaced by `text`."""
+    new, n = re.subn(rf'(<!-- {name}:start[^\n]*-->\n).*?([ \t]*<!-- {name}:end -->)',
+                     lambda m: m.group(1) + text + m.group(2), s, flags=re.S)
+    assert n == 1, f'{name} markers: found {n}'
+    return new
+
+
+def categories(apply):
+    home = open(f'{SITE}/index.html', encoding='utf-8').read()
+    groups = {}
+    for group, (folder, _) in CATEGORIES.items():
+        start = home.index(f'data-group="{group}"')
+        end = home.find('<div class="catalog-group"', start)
+        cards = re.findall(r'[ \t]*<article class="product-card">.*?</article>\n',
+                           home[start:end if end > 0 else home.index('</section>', start)], re.S)
+        tiles = (''.join(cards).replace('href="./', 'href="../').replace('src="assets/', 'src="../assets/')
+                 .replace('<h4>', '<h3>').replace('</h4>', '</h3>'))
+        found = re.findall(r'product-card-link" href="([^"]+)"[^>]*>([^<]+)</a>', tiles)
+        known = {p['name'] for p in CATALOG if p['group'] == group}
+        names = {html.unescape(name) for _, name in found}
+        assert names == known, f'{folder}: home tiles and CATALOG differ: {names ^ known}'
+        groups[folder] = (tiles, found)
+    counts = {folder + '/': len(found) for folder, (_, found) in groups.items()}
+    counts['#products'] = sum(counts.values())
+    for folder, (tiles, found) in groups.items():
+        data = {'@context': 'https://schema.org', '@type': 'ItemList', 'itemListElement': [
+            {'@type': 'ListItem', 'position': i, 'name': html.unescape(name),
+             'url': href.replace('../', 'https://chandigital.in/')} for i, (href, name) in enumerate(found, 1)]}
+        path = f'{SITE}/{folder}/index.html'
+        s = open(path, encoding='utf-8').read()
+        new = between(s, 'tiles', tiles)
+        new = between(new, 'itemlist', '  <script type="application/ld+json">\n'
+                      + json.dumps(data, indent=2, ensure_ascii=False) + '\n  </script>\n')
+        # The switcher's counts, as on the home page's tabs.
+        new, n = re.subn(r'(<a class="catalog-tab" href="\.\./(#products|[a-z-]+/)"[^>]*?) data-count="\d*"',
+                         lambda m: f'{m.group(1)} data-count="{counts[m.group(2)]}"', new)
+        assert n == len(counts), f'{folder}: switcher links: found {n}'
+        if apply and new != s:
+            open(path, 'w', encoding='utf-8').write(new)
+        print(f"{folder:14} {len(found)} products, "
+              + ('unchanged' if new == s else 'updated' if apply else 'would update'))
 
 
 # ── ratings ──────────────────────────────────────────────────────────────────
@@ -257,12 +318,15 @@ def ratings(apply):
     if apply:
         for path, text in writes.items():
             open(path, 'w', encoding='utf-8').write(text)
+        categories(True)
 
 
 if __name__ == '__main__':
     job = sys.argv[1] if len(sys.argv) > 1 else ''
     if job == 'rails':
         rails('--apply' in sys.argv)
+    elif job == 'categories':
+        categories('--apply' in sys.argv)
     elif job == 'ratings':
         ratings('--apply' in sys.argv)
     else:

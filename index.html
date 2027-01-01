@@ -40,7 +40,7 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     >
-    <link rel="stylesheet" href="styles.css?v=0d96ce9c">
+    <link rel="stylesheet" href="styles.css?v=52ae492c">
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -312,7 +312,7 @@
       <section class="hero section">
         <canvas id="hero-canvas" class="hero-canvas" aria-hidden="true"></canvas>
         <div class="hero-copy">
-          <p class="eyebrow">Focused apps for Garmin</p>
+          <p class="eyebrow">Focused apps for <cd-nt class="notranslate" translate="no" id="hero-platform">Garmin</cd-nt></p>
           <h1>Chan Digital</h1>
           <p class="hero-lede hero-lede--em">
             Focused, high-performance software designed to help you get the absolute most out of your wearable.
@@ -327,7 +327,7 @@
 
         <!-- Live dot-matrix clock: the studio's medium (a watch dial) rendered
              in the site's own visual language, showing the visitor's time. -->
-        <div class="hero-clock-wrap" role="img" aria-label="A three-dimensional sports watch drawn from dots, gently swaying and showing your current time">
+        <div class="hero-clock-wrap" role="img" aria-label="A three-dimensional sports watch drawn from dots, showing your current time and changing between a round Garmin case and a square Amazfit one">
           <canvas id="clock-canvas" class="hero-clock" aria-hidden="true"></canvas>
         </div>
       </section>
@@ -398,13 +398,13 @@
              nothing else needs touching. -->
         <div class="catalog-tabs" role="group" aria-label="Show" hidden>
           <button type="button" class="catalog-tab" data-filter="all" aria-pressed="true">All</button>
-          <button type="button" class="catalog-tab" data-filter="sport" aria-pressed="false">Sport apps</button>
+          <button type="button" class="catalog-tab" data-filter="sport" aria-pressed="false">Apps</button>
           <button type="button" class="catalog-tab" data-filter="widgets" aria-pressed="false">Widgets</button>
           <button type="button" class="catalog-tab" data-filter="faces" aria-pressed="false">Watch faces</button>
         </div>
 
-        <div class="catalog-group" id="sport-apps" data-group="sport">
-          <h3 class="catalog-title">Sport apps</h3>
+        <div class="catalog-group" id="apps" data-group="sport">
+          <h3 class="catalog-title"><a href="./apps/">Apps</a></h3>
           <div class="product-grid">
             <article class="product-card">
               <img src="assets/w-roxzone-garmin.jpg" alt="ROXZONE app running on a Garmin watch" width="900" height="900" loading="lazy" decoding="async">
@@ -466,7 +466,7 @@
         </div>
 
         <div class="catalog-group" id="widgets" data-group="widgets">
-          <h3 class="catalog-title">Widgets</h3>
+          <h3 class="catalog-title"><a href="./widgets/">Widgets</a></h3>
           <div class="product-grid">
             <article class="product-card">
               <img src="assets/w-weatherhours.jpg?v=9c56c31d" alt="Close-up of Weather Hours on a Garmin watch: the next 12 hours of weather around a clock, with the temperature now, what it feels like, and today's high and low in the middle" width="800" height="800" loading="lazy" decoding="async">
@@ -522,7 +522,7 @@
         </div>
 
         <div class="catalog-group" id="watch-faces" data-group="faces">
-          <h3 class="catalog-title">Watch faces</h3>
+          <h3 class="catalog-title"><a href="./watch-faces/">Watch faces</a></h3>
           <div class="product-grid">
             <article class="product-card">
               <img src="assets/w-glucoseface.jpg?v=798c06e4" alt="Close-up of Beautiful Sugar on a Garmin fenix in the Neon colours: glucose 112 with its trend and graph, basal, reading age, insulin and carbs around the time" width="800" height="800" loading="lazy" decoding="async">
@@ -1185,6 +1185,12 @@
     // case, bezel, six screws, five buttons, ridged strap - showing the
     // visitor's live time in a dot-matrix font with a lavender seconds ring.
     //
+    // It is two watches. Every few seconds the dots flow from the round
+    // Garmin case into a rounded-square Amazfit one and back: the screws
+    // dissolve, five buttons become two, the seconds ring takes the new
+    // outline, and the name under the time and in the line above the
+    // headline (#hero-platform) changes with it.
+    //
     // Three behaviours give it presence. On load the dots fly in from a
     // scatter and assemble into the watch. At rest it sways slowly in 3D and
     // leans toward the cursor. And the cursor throws nearby body dots into
@@ -1219,8 +1225,57 @@
       function rnd(n) { var x = Math.sin(n * 127.1) * 43758.5453; return x - Math.floor(x); }
 
       function pt(x, y, z, r, a, c, screen) {
-        return { x: x, y: y, z: z, r: r, a: a, c: c || "i", s: screen || 0 };
+        return { x: x, y: y, z: z, r: r, a: a, c: c || "i", s: screen || 0,
+                 x2: x, y2: y, z2: z, a2: a };
       }
+
+      // A dot's place and strength in the second (Amazfit) body.
+      function alt(p, x2, y2, z2, a2) {
+        p.x2 = x2; p.y2 = y2; p.z2 = z2; p.a2 = a2;
+        return p;
+      }
+
+      // The second case: a rounded square, a little taller than wide.
+      // sq(f) is the point a fraction f of the way round its outline, from
+      // 3 o'clock, at unit size - evenly spaced along the edge, so a ring of
+      // dots keeps its spacing when it changes shape.
+      var sq = (function () {
+        var N = 1440, ex = 2 / 4.6, AX = 0.93, AY = 1.07;
+        var pts = [], len = [0], i, a, c, s;
+        for (i = 0; i <= N; i++) {
+          a = (i / N) * TAU; c = Math.cos(a); s = Math.sin(a);
+          pts.push([AX * (c < 0 ? -1 : 1) * Math.pow(Math.abs(c), ex),
+                    AY * (s < 0 ? -1 : 1) * Math.pow(Math.abs(s), ex)]);
+          if (i) {
+            var ddx = pts[i][0] - pts[i - 1][0], ddy = pts[i][1] - pts[i - 1][1];
+            len.push(len[i - 1] + Math.sqrt(ddx * ddx + ddy * ddy));
+          }
+        }
+        return function (f) {
+          f = ((f % 1) + 1) % 1;
+          var target = f * len[N], lo = 0, hi = N;
+          while (hi - lo > 1) {
+            var mid = (lo + hi) >> 1;
+            if (len[mid] <= target) { lo = mid; } else { hi = mid; }
+          }
+          var u = (target - len[lo]) / ((len[hi] - len[lo]) || 1);
+          return [pts[lo][0] + (pts[hi][0] - pts[lo][0]) * u,
+                  pts[lo][1] + (pts[hi][1] - pts[lo][1]) * u];
+        };
+      })();
+
+      // Garmin first, then a change every few seconds.
+      var FIRST = 6500, HOLD = 5200, MORPH = 1500;
+      function morphAt(age) {
+        if (reduced || age < FIRST) { return 0; }
+        var c = (age - FIRST) % (2 * (HOLD + MORPH));
+        if (c < MORPH) { return c / MORPH; }
+        if (c < MORPH + HOLD) { return 1; }
+        if (c < 2 * MORPH + HOLD) { return 1 - (c - MORPH - HOLD) / MORPH; }
+        return 0;
+      }
+      var platformEl = document.getElementById("hero-platform");
+      var shownName = "Garmin", shownOp = "";
 
       function buildGeometry() {
         geo = [];
@@ -1233,17 +1288,25 @@
           [0.92, 96, 1.7, 0.42, 0.02],
           [0.84, 72, 1.3, 0.3, 0.03]
         ];
+        // The same four rings on the square case, with a thinner bezel.
+        var ringAlt = [1.12, 1.07, 0.97, 0.9];
+        var sp;
         for (var q = 0; q < ringSpec.length; q++) {
           for (i = 0; i < ringSpec[q][1]; i++) {
             u = (i / ringSpec[q][1]) * TAU;
-            geo.push(pt(ringSpec[q][0] * Math.cos(u), ringSpec[q][0] * Math.sin(u),
-                        ringSpec[q][4], ringSpec[q][2] * k, ringSpec[q][3]));
+            sp = sq(i / ringSpec[q][1]);
+            geo.push(alt(pt(ringSpec[q][0] * Math.cos(u), ringSpec[q][0] * Math.sin(u),
+                            ringSpec[q][4], ringSpec[q][2] * k, ringSpec[q][3]),
+                         sp[0] * ringAlt[q], sp[1] * ringAlt[q], ringSpec[q][4], ringSpec[q][3]));
           }
         }
         // Six bezel screws between the rings, the Fenix signature.
         for (i = 0; i < 6; i++) {
           u = (i / 6) * TAU + TAU / 12;
-          geo.push(pt(1.0 * Math.cos(u), 1.0 * Math.sin(u), 0.06, 3.4 * k, 0.85));
+          sp = sq(i / 6 + 1 / 12);
+          // No screws on the square case: they sink into the bezel and fade.
+          geo.push(alt(pt(1.0 * Math.cos(u), 1.0 * Math.sin(u), 0.06, 3.4 * k, 0.85),
+                       sp[0] * 1.02, sp[1] * 1.02, 0.06, 0));
         }
         // Five buttons as twin-row stubs: Light, Up, Down left; Start, Back right.
         var btnAngles = [-TAU / 12, TAU / 12, TAU * 5 / 12, TAU / 2, TAU * 7 / 12];
@@ -1251,8 +1314,16 @@
           var bc = Math.cos(btnAngles[i]), bs = Math.sin(btnAngles[i]);
           for (var j = 0; j < 2; j++) {
             var br = 1.15 + j * 0.05;
-            geo.push(pt(bc * br - bs * 0.035, bs * br + bc * 0.035, 0, 2 * k, 0.7));
-            geo.push(pt(bc * br + bs * 0.035, bs * br - bc * 0.035, 0, 2 * k, 0.7));
+            // The square case keeps the two right-hand buttons; the three
+            // on the left fold into its edge.
+            var right = bc > 0;
+            var bx2 = right ? 1.07 + j * 0.05 : -0.99;
+            var by2 = right ? (bs < 0 ? -0.34 : 0.34) : bs * 0.9;
+            var ba2 = right ? 0.7 : 0;
+            geo.push(alt(pt(bc * br - bs * 0.035, bs * br + bc * 0.035, 0, 2 * k, 0.7),
+                         bx2, by2 + (right ? 0.035 : -0.035), 0, ba2));
+            geo.push(alt(pt(bc * br + bs * 0.035, bs * br - bc * 0.035, 0, 2 * k, 0.7),
+                         bx2, by2 - (right ? 0.035 : -0.035), 0, ba2));
           }
         }
         // Strap above and below: tapering edges, ridged interior, end cap.
@@ -1262,16 +1333,19 @@
             var xe = 0.43 - t * 0.02;
             var z = -t * 0.085;
             var a = 0.55 - t * 0.055;
-            geo.push(pt(-xe, y, z, 2 * k, a));
-            geo.push(pt(xe, y, z, 2 * k, a));
+            // A taller case pushes the strap out, and it is a little wider.
+            var y2 = y + side * 0.1;
+            geo.push(alt(pt(-xe, y, z, 2 * k, a), -xe * 1.16, y2, z, a));
+            geo.push(alt(pt(xe, y, z, 2 * k, a), xe * 1.16, y2, z, a));
             if (t % 2 === 0) {
               for (var xr = -xe + 0.11; xr < xe - 0.05; xr += 0.11) {
-                geo.push(pt(xr, y, z, 1.3 * k, 0.24));
+                geo.push(alt(pt(xr, y, z, 1.3 * k, 0.24), xr * 1.16, y2, z, 0.24));
               }
             }
           }
           for (var c2 = -3; c2 <= 3; c2++) {
-            geo.push(pt(c2 * 0.1, side * 1.71, -0.51, 1.8 * k, 0.22));
+            geo.push(alt(pt(c2 * 0.1, side * 1.71, -0.51, 1.8 * k, 0.22),
+                         c2 * 0.116, side * 1.81, -0.51, 0.22));
           }
         }
         // Scatter origins and stagger for the assembly entrance.
@@ -1282,6 +1356,7 @@
           geo[i].fy = Math.sin(ang) * rad;
           geo[i].fz = (rnd(i + 29) - 0.5) * 2.2;
           geo[i].delay = rnd(i + 3) * 650;
+          geo[i].mo = rnd(i + 61);      // this dot's place in the change-over
         }
         offX = new Array(geo.length);
         offY = new Array(geo.length);
@@ -1302,22 +1377,37 @@
         "6": [6, 8, 16, 30, 17, 17, 14],
         "7": [31, 1, 2, 4, 8, 8, 8],
         "8": [14, 17, 17, 14, 17, 17, 14],
-        "9": [14, 17, 17, 15, 1, 2, 12]
+        "9": [14, 17, 17, 15, 1, 2, 12],
+        // The letters of the two platform names.
+        "A": [14, 17, 17, 31, 17, 17, 17],
+        "F": [31, 16, 16, 30, 16, 16, 16],
+        "G": [14, 17, 16, 23, 17, 17, 14],
+        "I": [14, 4, 4, 4, 4, 4, 14],
+        "M": [17, 27, 21, 21, 17, 17, 17],
+        "N": [17, 25, 21, 19, 17, 17, 17],
+        "R": [30, 17, 17, 30, 20, 18, 17],
+        "T": [31, 4, 4, 4, 4, 4, 4],
+        "Z": [31, 1, 2, 4, 8, 16, 31]
       };
 
-      function pushDigit(out, ch, ox, oy, cw, chh) {
+      function pushGlyph(out, ch, ox, oy, cw, chh, r, a, c) {
         var rows = FONT[ch];
         if (!rows) { return; }
         for (var r0 = 0; r0 < 7; r0++) {
           for (var c0 = 0; c0 < 5; c0++) {
             if (rows[r0] & (16 >> c0)) {
-              out.push(pt(ox + c0 * cw, oy + r0 * chh, 0.05, 2.2 * k, 0.95, "i", 1));
+              out.push(pt(ox + c0 * cw, oy + r0 * chh, 0.05, r, a, c, 1));
             }
           }
         }
       }
 
-      function dynamicPoints() {
+      function pushDigit(out, ch, ox, oy, cw, chh) {
+        pushGlyph(out, ch, ox, oy, cw, chh, 2.2 * k, 0.95, "i");
+      }
+
+      // m runs from 0 (Garmin) to 1 (Amazfit).
+      function dynamicPoints(m) {
         var out = [];
         var now = new Date();
         var s = now.getSeconds();
@@ -1345,8 +1435,22 @@
           for (var i = 0; i <= s; i++) {
             var ang = (i / 60) * TAU - TAU / 4;
             var tip = i === s;
-            out.push(pt(0.78 * Math.cos(ang), 0.78 * Math.sin(ang), 0.04,
+            // On the square case the ring follows the screen's outline.
+            var rx = 0.78 * Math.cos(ang), ry = 0.78 * Math.sin(ang);
+            var rs = sq(i / 60 + 0.75);
+            out.push(pt(rx + (rs[0] * 0.84 - rx) * m, ry + (rs[1] * 0.84 - ry) * m, 0.04,
                         (tip ? 2.6 : 1.3) * k, tip ? 1 : 0.75, "l", 1));
+          }
+        }
+
+        // The platform's name under the time: one fades out, the other in.
+        var name = m < 0.5 ? "GARMIN" : "AMAZFIT";
+        var la = Math.abs(1 - 2 * m);
+        if (la > 0.02) {
+          var lw = 0.024, lh = 0.034, pitch = 5 * lw + 0.028;
+          var lx = -((name.length - 1) * pitch + 4 * lw) / 2;
+          for (var li = 0; li < name.length; li++) {
+            pushGlyph(out, name.charAt(li), lx + li * pitch, 0.35, lw, lh, 1.15 * k, 0.9 * la, "d");
           }
         }
         return out;
@@ -1398,7 +1502,15 @@
         var cy = Math.cos(rotY), sy = Math.sin(rotY);
         var cxr = Math.cos(rotX), sxr = Math.sin(rotX);
 
-        var dyn = dynamicPoints();
+        var m = morphAt(age);
+        var ms = m * m * (3 - 2 * m);
+        var dyn = dynamicPoints(ms);
+        if (platformEl) {
+          var wantName = ms < 0.5 ? "Garmin" : "Amazfit";
+          if (wantName !== shownName) { platformEl.textContent = wantName; shownName = wantName; }
+          var op = Math.abs(1 - 2 * ms).toFixed(2);
+          if (op !== shownOp) { platformEl.style.opacity = op; shownOp = op; }
+        }
         var screenIn = reduced ? 1 : Math.max(0, Math.min(1, (age - 900) / 600));
         var proj = [];
         var i, p, e;
@@ -1407,13 +1519,23 @@
           var isBody = i < geo.length;
           p = isBody ? geo[i] : dyn[i - geo.length];
 
-          var px3 = p.x, py3 = p.y, pz3 = p.z;
+          var px3 = p.x, py3 = p.y, pz3 = p.z, pa = p.a;
+          if (isBody && m > 0) {
+            // Between the two bodies: each dot leaves in its own moment and
+            // lifts off the case a little on the way.
+            var mi = m >= 1 ? 1 : Math.max(0, Math.min(1, m * 1.4 - p.mo * 0.4));
+            mi = mi * mi * (3 - 2 * mi);
+            px3 += (p.x2 - p.x) * mi;
+            py3 += (p.y2 - p.y) * mi;
+            pz3 += (p.z2 - p.z) * mi + Math.sin(Math.PI * mi) * (p.mo - 0.5) * 0.22;
+            pa += (p.a2 - p.a) * mi;
+          }
           if (isBody && !reduced) {
             // Assembly: fly in from the scatter, staggered per dot.
             e = easeOut(Math.max(0, Math.min(1, (age - p.delay) / 950)));
-            px3 = p.fx + (p.x - p.fx) * e;
-            py3 = p.fy + (p.y - p.fy) * e;
-            pz3 = p.fz + (p.z - p.fz) * e;
+            px3 = p.fx + (px3 - p.fx) * e;
+            py3 = p.fy + (py3 - p.fy) * e;
+            pz3 = p.fz + (pz3 - p.fz) * e;
             if (scrollP > 0) {
               // Disassembly runs the same journey in reverse, scroll-linked.
               var pd = Math.max(0, Math.min(1, scrollP * 1.35 - rnd(i + 91) * 0.35));
@@ -1472,7 +1594,7 @@
             sy2 += offY[i];
           }
 
-          var alpha = p.a * (p.s ? 0.82 + 0.18 * depth : 0.45 + 0.55 * depth);
+          var alpha = pa * (p.s ? 0.82 + 0.18 * depth : 0.45 + 0.55 * depth);
           if (!isBody) { alpha *= screenIn; }
           if (scrollP > 0) { alpha *= 1 - scrollP * (p.s ? 1 : 0.55); }
 
