@@ -2379,7 +2379,8 @@ a.catalog-tab {
 }
 
 /* The watch's buttons, as keys. */
-.guide kbd {
+.guide kbd,
+.rp-facts kbd {
   display: inline-block;
   min-width: 3.4em;
   margin-right: 2px;
@@ -2507,5 +2508,117 @@ a.catalog-tab {
 
   .guide-table--wide > div {
     grid-template-columns: 132px minmax(0, 1fr);
+  }
+}
+
+/* Product pages sold for two watches (the racket apps). Features are said
+   once; what differs sits in one block that follows the Garmin / Amazfit
+   switch. */
+.rp-band {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+  gap: 20px 72px;
+  align-items: center;
+  margin-bottom: 96px;
+  padding: 44px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.rp-band h2 {
+  margin: 6px 0 0;
+  font-size: clamp(1.5rem, 2.6vw, 1.9rem);
+  text-wrap: balance;
+}
+
+.rp-band > p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+.rp-platform {
+  margin-bottom: 96px;
+  scroll-margin-top: 96px;   /* clear of the fixed header when #amazfit is opened */
+}
+
+.rp-platform-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px 32px;
+  margin-bottom: 28px;
+}
+
+.rp-platform-head h2 {
+  margin: 6px 0 0;
+}
+
+.rp-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 72px;
+  margin: 0;
+}
+
+.rp-facts > div {
+  display: grid;
+  grid-template-columns: 124px minmax(0, 1fr);
+  gap: 16px;
+  padding: 15px 0;
+  border-top: 1px solid var(--line);
+  line-height: 1.5;
+}
+
+.rp-facts dt {
+  font-weight: 700;
+}
+
+.rp-facts dd {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.rp-facts a {
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.rp-platform .rp-cta-group {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 32px;
+}
+
+.rp-platform .rp-cta-group .button {
+  width: auto;
+}
+
+@media (max-width: 860px) {
+  .rp-band {
+    grid-template-columns: minmax(0, 1fr);
+    margin-bottom: 64px;
+    padding: 32px 0;
+  }
+
+  .rp-facts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .rp-platform {
+    margin-bottom: 64px;
+  }
+}
+
+@media (max-width: 480px) {
+  .rp-facts > div {
+    grid-template-columns: 104px minmax(0, 1fr);
+    gap: 12px;
   }
 }

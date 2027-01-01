@@ -110,7 +110,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles.css?v=4a96a4d1">
+  <link rel="stylesheet" href="../styles.css?v=c2d9d487">
 
   <script>
     // Geo decision before the body paints. Both regions' payment groups live in
@@ -825,36 +825,6 @@
       </div>
     </section>
 
-    <!-- Service box spotlight -->
-    <section class="section rp-spotlight" id="service-box">
-      <div>
-        <p class="eyebrow">Service box</p>
-        <h2>The serve, tracked every rally</h2>
-        <p>
-          A live court diagram along the bottom of the screen shows the side you are standing on, and a ball marks the box the serve comes from. The server switches boxes after every rally they win, and a new server starts in the right box - built to the World Squash singles rules.
-        </p>
-        <div class="rp-cta-group">
-          <a class="button button-primary" data-only="garmin" href="https://apps.garmin.com/apps/d7b2e447-49fa-4b8d-aeca-29335cc0c5ba" target="_blank" rel="noreferrer">Get Squash Go on Connect IQ</a>
-          <a class="button button-primary" data-only="amazfit" href="#unlock">Unlock full access</a>
-        </div>
-      </div>
-      <ul class="rp-spotlight-points">
-        <li>
-          <strong>Server at a glance</strong>
-          <span>Both scores sit in the centre with games won above and below. The receiver's score is dimmed, so the server stands out instantly.</span>
-        </li>
-        <li>
-          <strong>One tap to switch box</strong>
-          <span data-only="garmin">A new server may choose either box. Prefer the left? A single tap moves the serve to the other box.</span>
-          <span data-only="amazfit">A new server may choose either box. Prefer the left? Tap the ball and the serve moves to the other box.</span>
-        </li>
-        <li>
-          <strong>Game ball and match ball</strong>
-          <span>Banners appear when a player is one rally from the game or the match. Under <span class="notranslate" translate="no" data-mode-name="english">English</span> scoring only the server can be on game ball, and Squash Go knows it.</span>
-        </li>
-      </ul>
-    </section>
-
     <!-- Features -->
     <section class="section" id="features">
       <div class="section-heading">
@@ -870,57 +840,72 @@
           <span><span class="notranslate" translate="no" data-mode-name="par">PAR</span> to 11 or <span class="notranslate" translate="no" data-mode-name="english">English</span> to 9, best of 3 or 5. <span class="notranslate" translate="no" data-mode-name="pointstowin">Points to Win</span> from 5 to 50.</span>
         </div>
         <div class="rp-feature">
-          <strong>Service box tracking</strong>
-          <span>The ball marks the box the serve comes from and moves with every rally.</span>
+          <strong>Game ball and match ball</strong>
+          <span>Banners appear one rally from the game or the match. Under <span class="notranslate" translate="no" data-mode-name="english">English</span> scoring only the server can be on game ball, and Squash Go knows it.</span>
         </div>
         <div class="rp-feature">
-          <strong>One-gesture scoring</strong>
-          <span data-only="garmin">Swipe or press down for your rally, up for theirs. BACK undoes a mistap.</span>
-          <span data-only="amazfit">Inside the Squash workout, tap the bottom half for your rally and the top half for theirs. The undo button at the bottom takes back a mistap. Opened as an app, buttons and swipes work too.</span>
+          <strong>One press per rally</strong>
+          <span>A press, a tap or a swipe adds the rally, and undo takes back a mistap.</span>
         </div>
         <div class="rp-feature">
           <strong>Interval &amp; warm-up</strong>
           <span>A 90-second countdown between games, and a warm-up timer before the match.</span>
         </div>
         <div class="rp-feature">
-          <strong data-only="garmin">Garmin Connect</strong>
-          <strong data-only="amazfit">Activity recording</strong>
-          <span data-only="garmin">Saved as a squash activity with heart rate, calories and game scores. Last 20 matches on the watch.</span>
-          <span data-only="amazfit">Run Squash Go inside the watch's Squash workout: the watch records heart rate, calories and duration and syncs them to the Zepp app. Your recent matches stay on the watch under <span class="notranslate" translate="no" data-mode-name="pastgames">Past Games</span>.</span>
+          <strong>Summary and past matches</strong>
+          <span>Every game when the match ends, and your recent matches on the watch under <span class="notranslate" translate="no" data-mode-name="pastgames">Past Games</span>.</span>
         </div>
         <div class="rp-feature">
           <strong>Court themes</strong>
-          <span><span class="notranslate" translate="no" data-mode-name="glass">Glass Court</span>, <span class="notranslate" translate="no" data-mode-name="maple">Maple</span> and <span class="notranslate" translate="no" data-mode-name="club">Club Green</span><span data-only="garmin">, built for AMOLED and MIP screens</span>.</span>
+          <span><span class="notranslate" translate="no" data-mode-name="glass">Glass Court</span>, <span class="notranslate" translate="no" data-mode-name="maple">Maple</span> and <span class="notranslate" translate="no" data-mode-name="club">Club Green</span>.</span>
         </div>
       </div>
     </section>
 
-    <!-- Amazfit -->
-    <section class="section rp-spotlight" id="amazfit" data-only="amazfit">
+    <!-- Service box: one band, no cards -->
+    <section class="section rp-band" id="service-box">
       <div>
-        <p class="eyebrow">Amazfit &middot; Zepp OS</p>
-        <h2>Squash Go on Amazfit watches</h2>
-        <p>
-          Squash Go runs on Amazfit watches with Zepp OS 3.6 or newer, such as the Balance, Active 2, T-Rex 3, Cheetah and Bip 6. Get it from the Zepp App Store. The first 5 matches are free, then unlock it here with a one-time purchase.
-        </p>
-        <div class="rp-cta-group">
-          <a class="button button-primary" href="#unlock">Unlock full access</a>
+        <p class="eyebrow">Service box</p>
+        <h2>The serve, tracked every rally</h2>
+      </div>
+      <p>A court diagram shows the side you stand on, and a ball marks the box the serve comes from. The server switches boxes after every rally they win, and a new server starts in the right box, to the World Squash singles rules. Prefer the left? One tap moves the serve across.</p>
+    </section>
+
+    <!-- What differs by watch. Follows the Garmin / Amazfit switch, which is
+         repeated here; a link ending in #amazfit lands on this block. -->
+    <section class="section rp-platform" id="amazfit">
+      <div class="rp-platform-head">
+        <div>
+          <p class="eyebrow">On your watch</p>
+          <h2 data-only="garmin">Squash Go on a Garmin</h2>
+          <h2 data-only="amazfit">Squash Go on an Amazfit</h2>
+        </div>
+        <div class="plat-switch" role="group" aria-label="Watch">
+          <button type="button" class="plat-btn" data-plat-btn="garmin" aria-pressed="true">Garmin</button>
+          <button type="button" class="plat-btn" data-plat-btn="amazfit" aria-pressed="false">Amazfit</button>
         </div>
       </div>
-      <ul class="rp-spotlight-points">
-        <li>
-          <strong>Inside the Squash workout</strong>
-          <span>Add Squash Go as a Workout Extension page in the watch's Squash workout. The watch records heart rate, calories and duration and syncs them to the Zepp app, while Squash Go keeps the score - tap the top half for their rally, the bottom half for yours, and the ball to switch the service box.</span>
-        </li>
-        <li>
-          <strong>Or as a normal app</strong>
-          <span>Open it from the app list and score with taps, buttons or swipes. Used this way it keeps the score but does not record a workout.</span>
-        </li>
-        <li>
-          <strong>Where to find your claim code</strong>
-          <span>Open Squash Go and go to <span class="notranslate" translate="no" data-mode-name="about">About</span> in the main menu - it shows your claim code, license status and free matches left. The unlock screen at the end of the trial shows it too. One free match is a whole match, best of 3 or 5. A license unlocks one watch, so a Garmin purchase does not cover an Amazfit watch.</span>
-        </li>
-      </ul>
+      <dl class="rp-facts" data-only="garmin">
+        <div><dt>Score a rally</dt><dd><kbd class="notranslate" translate="no">DOWN</kbd> or swipe down for your rally, <kbd class="notranslate" translate="no">UP</kbd> or swipe up for theirs. <kbd class="notranslate" translate="no">BACK</kbd> undoes.</dd></div>
+        <div><dt>Recorded</dt><dd>Saved to Garmin Connect as a squash activity, with heart rate, calories and game scores.</dd></div>
+        <div><dt>Past matches</dt><dd>Your last 20, on the watch.</dd></div>
+        <div><dt>Free to try</dt><dd>24 hours, with everything on.</dd></div>
+        <div><dt>Get it</dt><dd>From the <a href="https://apps.garmin.com/apps/d7b2e447-49fa-4b8d-aeca-29335cc0c5ba" target="_blank" rel="noreferrer">Connect IQ Store</a>.</dd></div>
+      </dl>
+      <dl class="rp-facts" data-only="amazfit">
+        <div><dt>Watches</dt><dd>Zepp OS 3.6 or newer, such as the Balance, Active 2, T-Rex 3, Cheetah and Bip 6.</dd></div>
+        <div><dt>Set it up</dt><dd>In the watch's Squash workout, add Squash Go as a Workout Extension page. Start the workout and swipe to it.</dd></div>
+        <div><dt>Score a rally</dt><dd>Tap the bottom half for your rally, the top half for theirs, and the ball to switch the service box. The undo button takes back a mistap. Opened from the app list instead, buttons and swipes work too.</dd></div>
+        <div><dt>Recorded</dt><dd>The Squash workout records heart rate, calories and duration to the Zepp app. Opened from the app list, Squash Go keeps score without recording.</dd></div>
+        <div><dt>Free to try</dt><dd>Your first 5 matches, each a whole match, best of 3 or 5.</dd></div>
+        <div><dt>Claim code</dt><dd>Under <span class="notranslate" translate="no" data-mode-name="about">About</span> in the main menu. A license unlocks one watch, so a Garmin purchase does not cover an Amazfit.</dd></div>
+        <div><dt>Get it</dt><dd>From the Zepp App Store, in the Zepp app.</dd></div>
+      </dl>
+      <div class="rp-cta-group">
+        <a class="button button-primary" href="#unlock">Unlock full access</a>
+        <a class="button button-secondary" data-only="garmin" href="./faq/">FAQ</a>
+        <a class="button button-secondary" data-only="amazfit" href="./faq/#amazfit">Amazfit FAQ</a>
+      </div>
     </section>
 
     <!-- Sport-specific content -->

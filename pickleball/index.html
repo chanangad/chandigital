@@ -113,7 +113,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles.css?v=4a96a4d1">
+  <link rel="stylesheet" href="../styles.css?v=c2d9d487">
 
   <script>
     // Geo decision before the body paints. Both regions' payment groups live in
@@ -689,6 +689,10 @@
         <strong>24h</strong>
         <span>Free trial</span>
       </div>
+      <div data-only="amazfit">
+        <strong>5 matches</strong>
+        <span>Free to try</span>
+      </div>
     </div>
 
     <!-- Unlock -->
@@ -836,9 +840,8 @@
           <span>A court diagram shows whether to serve from the right or left, based on the serving team's score.</span>
         </div>
         <div class="rp-feature">
-          <strong>One-gesture scoring</strong>
-          <span data-only="garmin">Swipe down when your side wins the rally, up when they do - the watch decides point, server change or side-out.</span>
-          <span data-only="amazfit">Inside the Pickleball workout, tap the bottom half when your side wins the rally and the top half when they do - the watch decides point, server change or side-out. Opened as an app, buttons and swipes work too.</span>
+          <strong>One press per point</strong>
+          <span>A press, a tap or a swipe when the rally ends. The watch decides point, server change or side-out.</span>
         </div>
         <div class="rp-feature">
           <strong>Singles &amp; doubles</strong>
@@ -853,39 +856,47 @@
           <span>Games to 11, win by 2 - or set a straight-to-target game for quicker league play.</span>
         </div>
         <div class="rp-feature">
-          <strong>Activity recording</strong>
-          <span data-only="garmin">Average and max heart rate, calories and game time saved to Garmin Connect, with per-game scores in the activity.</span>
-          <span data-only="amazfit">Run Pickleball Go inside the watch's Pickleball workout: the watch records heart rate, calories and duration and syncs them to the Zepp app.</span>
+          <strong>Warm-up, summary and history</strong>
+          <span>Time your warm-up, see every game when the match ends, and find your recent matches on the watch.</span>
         </div>
       </div>
     </section>
 
-    <!-- Amazfit -->
-    <section class="section rp-spotlight" id="amazfit" data-only="amazfit">
-      <div>
-        <p class="eyebrow">Amazfit &middot; Zepp OS</p>
-        <h2>Pickleball Go on Amazfit watches</h2>
-        <p>
-          Pickleball Go runs on Amazfit watches with Zepp OS 3.6 or newer, such as the Balance, Active 2, T-Rex 3, Cheetah and Bip 6. Get it from the Zepp App Store. The first 5 matches are free - a match is one session, every game until <cd-nt class="notranslate" translate="no" data-app-term="MenuSaveExit">Save &amp; Exit</cd-nt> - then unlock it here with a one-time purchase.
-        </p>
-        <div class="rp-cta-group">
-          <a class="button button-primary" href="#unlock">Unlock full access</a>
+    <!-- What differs by watch. Follows the Garmin / Amazfit switch, which is
+         repeated here; a link ending in #amazfit lands on this block. -->
+    <section class="section rp-platform" id="amazfit">
+      <div class="rp-platform-head">
+        <div>
+          <p class="eyebrow">On your watch</p>
+          <h2 data-only="garmin">Pickleball Go on a Garmin</h2>
+          <h2 data-only="amazfit">Pickleball Go on an Amazfit</h2>
+        </div>
+        <div class="plat-switch" role="group" aria-label="Watch">
+          <button type="button" class="plat-btn" data-plat-btn="garmin" aria-pressed="true">Garmin</button>
+          <button type="button" class="plat-btn" data-plat-btn="amazfit" aria-pressed="false">Amazfit</button>
         </div>
       </div>
-      <ul class="rp-spotlight-points">
-        <li>
-          <strong>Inside the Pickleball workout</strong>
-          <span>Add Pickleball Go as a Workout Extension page in the watch's Pickleball workout. The watch records heart rate, calories and duration and syncs them to the Zepp app, while Pickleball Go keeps the score, the serve and the server number - tap the top half when they win the rally, the bottom half when you do.</span>
-        </li>
-        <li>
-          <strong>Or as a normal app</strong>
-          <span>Open it from the app list and score with taps, buttons or swipes. Used this way it keeps the score but does not record a workout.</span>
-        </li>
-        <li>
-          <strong>Where to find your claim code</strong>
-          <span>Open Pickleball Go and go to <strong><cd-nt class="notranslate" translate="no" data-app-term="About">About</cd-nt></strong> in the main menu - it shows your claim code, license status and free matches left. The unlock screen at the end of the trial shows it too. A license unlocks one watch, so a Garmin purchase does not cover an Amazfit watch.</span>
-        </li>
-      </ul>
+      <dl class="rp-facts" data-only="garmin">
+        <div><dt>Score a point</dt><dd><kbd class="notranslate" translate="no">DOWN</kbd> or swipe down when your side wins the rally, <kbd class="notranslate" translate="no">UP</kbd> or swipe up when they do. <kbd class="notranslate" translate="no">BACK</kbd> undoes.</dd></div>
+        <div><dt>Recorded</dt><dd>Saved to Garmin Connect as an activity, with heart rate, calories, game time and the score of each game.</dd></div>
+        <div><dt>Past matches</dt><dd>Your last 20, on the watch.</dd></div>
+        <div><dt>Free to try</dt><dd>24 hours, with everything on.</dd></div>
+        <div><dt>Get it</dt><dd>From the <a href="https://apps.garmin.com/apps/3664a87d-6d4e-4d39-9257-efb877f2db3f" target="_blank" rel="noreferrer">Connect IQ Store</a>.</dd></div>
+      </dl>
+      <dl class="rp-facts" data-only="amazfit">
+        <div><dt>Watches</dt><dd>Zepp OS 3.6 or newer, such as the Balance, Active 2, T-Rex 3, Cheetah and Bip 6.</dd></div>
+        <div><dt>Set it up</dt><dd>In the watch's Pickleball workout, add Pickleball Go as a Workout Extension page. Start the workout and swipe to it.</dd></div>
+        <div><dt>Score a point</dt><dd>Tap the bottom half when your side wins the rally, the top half when they do. Opened from the app list instead, buttons and swipes work too.</dd></div>
+        <div><dt>Recorded</dt><dd>The Pickleball workout records heart rate, calories and duration to the Zepp app. Opened from the app list, Pickleball Go keeps score without recording.</dd></div>
+        <div><dt>Free to try</dt><dd>Your first 5 matches. A match is one session, every game until <cd-nt class="notranslate" translate="no" data-app-term="MenuSaveExit">Save &amp; Exit</cd-nt>.</dd></div>
+        <div><dt>Claim code</dt><dd>Under <cd-nt class="notranslate" translate="no" data-app-term="About">About</cd-nt> in the main menu. A license unlocks one watch, so a Garmin purchase does not cover an Amazfit.</dd></div>
+        <div><dt>Get it</dt><dd>From the Zepp App Store, in the Zepp app.</dd></div>
+      </dl>
+      <div class="rp-cta-group">
+        <a class="button button-primary" href="#unlock">Unlock full access</a>
+        <a class="button button-secondary" data-only="garmin" href="./faq/">FAQ</a>
+        <a class="button button-secondary" data-only="amazfit" href="./faq/#amazfit">Amazfit FAQ</a>
+      </div>
     </section>
 
     <!-- Sport-specific content -->

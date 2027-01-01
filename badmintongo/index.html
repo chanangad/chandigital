@@ -113,7 +113,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles.css?v=4a96a4d1">
+  <link rel="stylesheet" href="../styles.css?v=c2d9d487">
 
   <script>
     // Geo decision before the body paints. Both regions' payment groups live in
@@ -840,9 +840,8 @@
           <span>A live court diagram shows the right or left service court, based on the server's score.</span>
         </div>
         <div class="rp-feature">
-          <strong>One-gesture scoring</strong>
-          <span data-only="garmin">Swipe down for your point, up for your opponent's - physical buttons work too, mid-rally sweat and all.</span>
-          <span data-only="amazfit">Inside the Badminton workout, tap the bottom half for your point and the top half for theirs. Opened as an app, buttons and swipes work too.</span>
+          <strong>One press per point</strong>
+          <span>A press, a tap or a swipe adds the point, mid-rally sweat and all.</span>
         </div>
         <div class="rp-feature">
           <strong>Singles &amp; doubles</strong>
@@ -853,44 +852,53 @@
           <span>Undo steps back through the full rally history, so a mistap never costs you a point.</span>
         </div>
         <div class="rp-feature">
-          <strong>Match timer</strong>
-          <span data-only="garmin">Rally scoring to 21, win by 2, capped at 30 - across a best-of-three match.</span>
-          <span data-only="amazfit">Rally scoring to 21 (or any target from 5 to 50), win by 2, capped at 30 - one game at a time, with <cd-nt class="notranslate" translate="no" data-app-term="MenuNextGame">Next Game</cd-nt> carrying on in the same workout.</span>
+          <strong>Rally scoring</strong>
+          <span>To 21, win by 2, capped at 30.</span>
         </div>
         <div class="rp-feature">
-          <strong>Activity recording</strong>
-          <span data-only="garmin">Average and max heart rate, calories and match time saved to Garmin Connect, with per-game scores in the activity.</span>
-          <span data-only="amazfit">Run Badminton Go inside the watch's Badminton workout: the watch records heart rate, calories and duration and syncs them to the Zepp app.</span>
+          <strong>Warm-up, summary and history</strong>
+          <span>Time your warm-up, see every game when the match ends, and find your recent matches on the watch.</span>
         </div>
       </div>
     </section>
 
-    <!-- Amazfit -->
-    <section class="section rp-spotlight" id="amazfit" data-only="amazfit">
-      <div>
-        <p class="eyebrow">Amazfit &middot; Zepp OS</p>
-        <h2>Badminton Go on Amazfit watches</h2>
-        <p>
-          Badminton Go runs on Amazfit watches with Zepp OS 3.6 or newer, such as the Balance, Active 2, T-Rex 3, Cheetah and Bip 6. Get it from the Zepp App Store. The first 5 matches are free, then unlock it here with a one-time purchase.
-        </p>
-        <div class="rp-cta-group">
-          <a class="button button-primary" href="#unlock">Unlock full access</a>
+    <!-- What differs by watch. Follows the Garmin / Amazfit switch, which is
+         repeated here; a link ending in #amazfit lands on this block. -->
+    <section class="section rp-platform" id="amazfit">
+      <div class="rp-platform-head">
+        <div>
+          <p class="eyebrow">On your watch</p>
+          <h2 data-only="garmin">Badminton Go on a Garmin</h2>
+          <h2 data-only="amazfit">Badminton Go on an Amazfit</h2>
+        </div>
+        <div class="plat-switch" role="group" aria-label="Watch">
+          <button type="button" class="plat-btn" data-plat-btn="garmin" aria-pressed="true">Garmin</button>
+          <button type="button" class="plat-btn" data-plat-btn="amazfit" aria-pressed="false">Amazfit</button>
         </div>
       </div>
-      <ul class="rp-spotlight-points">
-        <li>
-          <strong>Inside the Badminton workout</strong>
-          <span>Add Badminton Go as a Workout Extension page in the watch's Badminton workout. The watch records heart rate, calories and duration and syncs them to the Zepp app, while Badminton Go keeps the score - tap the top half for their point, the bottom half for yours.</span>
-        </li>
-        <li>
-          <strong>Or as a normal app</strong>
-          <span>Open it from the app list and score with taps, buttons or swipes. Used this way it keeps the score but does not record a workout.</span>
-        </li>
-        <li>
-          <strong>Where to find your claim code</strong>
-          <span>Open Badminton Go and go to <cd-nt class="notranslate" translate="no" data-app-term="AboutMenuItem">About</cd-nt> in the main menu - it shows your claim code, license status and free matches left. The unlock screen at the end of the trial shows it too. A license unlocks one watch, so a Garmin purchase does not cover an Amazfit watch.</span>
-        </li>
-      </ul>
+      <dl class="rp-facts" data-only="garmin">
+        <div><dt>Score a point</dt><dd><kbd class="notranslate" translate="no">DOWN</kbd> or swipe down for yours, <kbd class="notranslate" translate="no">UP</kbd> or swipe up for theirs. <kbd class="notranslate" translate="no">BACK</kbd> undoes.</dd></div>
+        <div><dt>Recorded</dt><dd>Saved to Garmin Connect as an activity, with heart rate, calories, match time and the score of each game.</dd></div>
+        <div><dt>Match</dt><dd>Best of three games.</dd></div>
+        <div><dt>Past matches</dt><dd>Your last 20, on the watch.</dd></div>
+        <div><dt>Free to try</dt><dd>24 hours, with everything on.</dd></div>
+        <div><dt>Get it</dt><dd>From the <a href="https://apps.garmin.com/apps/58a3a8cc-b48d-431e-8575-3e06cc450cb6" target="_blank" rel="noreferrer">Connect IQ Store</a>.</dd></div>
+      </dl>
+      <dl class="rp-facts" data-only="amazfit">
+        <div><dt>Watches</dt><dd>Zepp OS 3.6 or newer, such as the Balance, Active 2, T-Rex 3, Cheetah and Bip 6.</dd></div>
+        <div><dt>Set it up</dt><dd>In the watch's Badminton workout, add Badminton Go as a Workout Extension page. Start the workout and swipe to it.</dd></div>
+        <div><dt>Score a point</dt><dd>Tap the bottom half for your point, the top half for theirs. Opened from the app list instead, buttons and swipes work too.</dd></div>
+        <div><dt>Recorded</dt><dd>The Badminton workout records heart rate, calories and duration to the Zepp app. Opened from the app list, Badminton Go keeps score without recording.</dd></div>
+        <div><dt>Match</dt><dd>One game at a time, to 21 or any target from 5 to 50. <cd-nt class="notranslate" translate="no" data-app-term="MenuNextGame">Next Game</cd-nt> carries on in the same workout.</dd></div>
+        <div><dt>Free to try</dt><dd>Your first 5 matches.</dd></div>
+        <div><dt>Claim code</dt><dd>Under <cd-nt class="notranslate" translate="no" data-app-term="AboutMenuItem">About</cd-nt> in the main menu. A license unlocks one watch, so a Garmin purchase does not cover an Amazfit.</dd></div>
+        <div><dt>Get it</dt><dd>From the Zepp App Store, in the Zepp app.</dd></div>
+      </dl>
+      <div class="rp-cta-group">
+        <a class="button button-primary" href="#unlock">Unlock full access</a>
+        <a class="button button-secondary" data-only="garmin" href="./faq/">FAQ</a>
+        <a class="button button-secondary" data-only="amazfit" href="./faq/#amazfit">Amazfit FAQ</a>
+      </div>
     </section>
 
     <!-- Sport-specific content -->
