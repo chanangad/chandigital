@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>CGM on a Garmin Watch: Dexcom, Libre, iPhone and Android</title>
+  <meta name="description" content="How to see your CGM glucose on a Garmin watch face: what works with Dexcom, FreeStyle Libre, AAPS, Loop and Trio, on iPhone and on Android.">
+  <meta name="author" content="Chan Digital">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="canonical" href="https://chandigital.in/sugar/glucose-on-garmin/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Chan Digital">
+  <meta property="og:title" content="How to see your CGM glucose on a Garmin watch">
+  <meta property="og:description" content="How to see your CGM glucose on a Garmin watch face: what works with Dexcom, FreeStyle Libre, AAPS, Loop and Trio, on iPhone and on Android.">
+  <meta property="og:url" content="https://chandigital.in/sugar/glucose-on-garmin/">
+  <meta property="og:image" content="https://chandigital.in/assets/glucoseface-cover.jpg?v=ccbd9987">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://chandigital.in/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Watch faces",
+      "item": "https://chandigital.in/watch-faces/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Beautiful Sugar",
+      "item": "https://chandigital.in/sugar/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "Glucose on a Garmin",
+      "item": "https://chandigital.in/sugar/glucose-on-garmin/"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "How to see your CGM glucose on a Garmin watch",
+  "description": "How to see your CGM glucose on a Garmin watch face: what works with Dexcom, FreeStyle Libre, AAPS, Loop and Trio, on iPhone and on Android.",
+  "image": "https://chandigital.in/assets/glucoseface-cover.jpg",
+  "datePublished": "2027-01-02",
+  "dateModified": "2027-01-02",
+  "author": {
+    "@type": "Organization",
+    "name": "Chan Digital",
+    "url": "https://chandigital.in/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Chan Digital",
+    "url": "https://chandigital.in/"
+  },
+  "mainEntityOfPage": "https://chandigital.in/sugar/glucose-on-garmin/"
+}
+  </script>
+
+  <link rel="icon" href="../../assets/cd-circle-v2.ico?v=2" sizes="32x32">
+  <link rel="icon" href="../../assets/cd-circle-v2.svg" type="image/svg+xml">
+  <link rel="icon" type="image/png" sizes="192x192" href="../../assets/cd-circle-v2-192.png?v=2">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/cd-circle-v2-32.png?v=2">
+  <link rel="icon" type="image/png" sizes="16x16" href="../../assets/cd-circle-v2-16.png?v=2">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/cd-mark-180.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../styles.css?v=b165d38f">
+</head>
+<body class="category guide">
+
+  <header class="site-header">
+    <button class="nav-toggle" id="nav-toggle" type="button"
+            aria-expanded="false" aria-controls="nav-drawer" aria-label="Open menu">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
+    </button>
+    <a class="brand" href="../../" aria-label="Chan Digital home">
+      <img class="brand-logo" src="../../assets/cd-mark.svg" alt="" width="36" height="36">
+      <span>Chan Digital</span>
+    </a>
+    <nav class="site-nav" aria-label="Page navigation">
+      <a href="../">Beautiful Sugar</a>
+      <a href="../setup/">Setup</a>
+      <a href="../#unlock">Unlock</a>
+      <div class="lang-picker" data-lang-picker></div>
+    </nav>
+  </header>
+
+    <nav class="nav-drawer" id="nav-drawer" hidden aria-label="Menu">
+      <a href="../../">Chan Digital</a>
+      <a href="../">Beautiful Sugar</a>
+      <a href="../#unlock">Unlock</a>
+    </nav>
+
+  <main>
+
+    <section class="hero section category-hero">
+      <h1>See your glucose <em>on your Garmin</em></h1>
+      <p class="hero-lede">If you wear a CGM, a Garmin watch face can show your reading, its trend and a graph. How it gets there depends on your sensor and your phone.</p>
+    </section>
+
+    <section class="section guide-step guide-step--wide">
+      <div>
+        <h2>Find your sensor and phone</h2>
+        <table class="guide-grid">
+          <thead>
+            <tr><th scope="col">You use</th><th scope="col">On Android</th><th scope="col">On iPhone</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Dexcom G6, G7 or ONE+</th><td data-on="Android"><cd-nt class="notranslate" translate="no">Dexcom Share</cd-nt>, switched on in your Dexcom app.</td><td data-on="iPhone"><cd-nt class="notranslate" translate="no">Dexcom Share</cd-nt>, switched on in your Dexcom app.</td></tr>
+            <tr><th scope="row">FreeStyle Libre 2, 2+, 3 or 3+</th><td data-on="Android"><cd-nt class="notranslate" translate="no">Juggluco</cd-nt>. In the EU, <cd-nt class="notranslate" translate="no">xDrip+</cd-nt> can read the Libre 2 and 2+ too.</td><td data-on="iPhone"><cd-nt class="notranslate" translate="no">Nightscout</cd-nt>, with <a href="https://nightscout.github.io/uploader/uploaders/#abbott-freestyle-libre" target="_blank" rel="noreferrer">your Libre readings sent to it</a>.</td></tr>
+            <tr><th scope="row">A looping system</th><td data-on="Android"><cd-nt class="notranslate" translate="no">AAPS</cd-nt>, with insulin, carbs and basal.</td><td data-on="iPhone"><cd-nt class="notranslate" translate="no">Nightscout</cd-nt>, for <cd-nt class="notranslate" translate="no">Loop</cd-nt>, <cd-nt class="notranslate" translate="no">Trio</cd-nt> and <cd-nt class="notranslate" translate="no">iAPS</cd-nt>.</td></tr>
+            <tr><th scope="row">Another CGM</th><td data-on="Android"><cd-nt class="notranslate" translate="no">xDrip+</cd-nt> or <cd-nt class="notranslate" translate="no">Juggluco</cd-nt>, if it reads your sensor.</td><td data-on="iPhone"><cd-nt class="notranslate" translate="no">Nightscout</cd-nt>, if your readings reach it.</td></tr>
+          </tbody>
+        </table>
+        <p><cd-nt class="notranslate" translate="no">Dexcom Share</cd-nt> and <cd-nt class="notranslate" translate="no">Nightscout</cd-nt> need your phone to be online. The Android apps pass the reading to your watch without internet.</p>
+      </div>
+    </section>
+
+    <section class="section guide-step">
+      <div>
+        <h2>Pick a watch face</h2>
+        <p>We make two. Both read all of these, and both are free for the first 7 days.</p>
+        <dl class="guide-table guide-table--wide">
+          <div><dt><a href="../">Beautiful Sugar</a></dt><dd>A big time first, with your glucose and graph below it and four spots you choose. Then a one-time unlock.</dd></div>
+          <div><dt><a href="https://loopface.app/" target="_blank" rel="noreferrer">LoopFace</a></dt><dd>More loop data on one screen, with six spots you choose. Then you pay what you like, once.</dd></div>
+        </dl>
+      </div>
+      <img class="guide-shot" src="../../assets/guide-glucose-face.jpg" alt="Beautiful Sugar on a Garmin watch: glucose 112 with its change, trend arrow and graph, insulin, carbs, basal and heart rate around the time" width="720" height="720" loading="lazy" decoding="async">
+    </section>
+
+    <section class="section guide-step">
+      <div>
+        <h2>Connect it to your app</h2>
+        <p>Install the face from the <cd-nt class="notranslate" translate="no">Connect IQ Store</cd-nt>. In its settings, set the data source to the app you found in step 1.</p>
+        <p>Keep your phone nearby with Garmin Connect running. The first reading can take 5 minutes.</p>
+        <p>The steps inside each app are in the set-up guides for <a href="../setup/">Beautiful Sugar</a> and <a href="https://loopface.app/docs/" target="_blank" rel="noreferrer">LoopFace</a>.</p>
+      </div>
+      <img class="guide-shot" src="../../assets/w-loopface-garmin.jpg" alt="LoopFace on a Garmin watch: glucose 145 rising, with insulin, carbs, basal and a two-hour graph around the time" width="720" height="720" loading="lazy" decoding="async">
+    </section>
+
+    <section class="section guide-step">
+      <div>
+        <h2>Know what it can't do</h2>
+        <dl class="guide-table">
+          <div><dt>It lags</dt><dd>Garmin lets a watch face fetch data about every 5 minutes, so it can be a few minutes behind your CGM app.</dd></div>
+          <div><dt>It can go old</dt><dd>If no new reading arrives, Beautiful Sugar turns the last one grey, crosses it out and shows its age.</dd></div>
+          <div><dt>No alarms</dt><dd>A watch face cannot sound or vibrate. Keep the alerts on in your CGM app.</dd></div>
+        </dl>
+        <p>These watch faces are not medical devices. Check your CGM app or a meter before you treat.</p>
+      </div>
+      <img class="guide-shot" src="../../assets/guide-glucose-old.jpg" alt="Beautiful Sugar with an old reading: the number is grey and crossed out, with its age beside it" width="720" height="720" loading="lazy" decoding="async">
+    </section>
+
+    <section class="section guide-end">
+      <div>
+        <h2>Try it with your own data</h2>
+        <p>Everything is on for the first 7 days, so you can see it working before you pay.</p>
+        <div class="guide-actions">
+          <a class="button button-primary" href="https://apps.garmin.com/apps/97c10314-5a3b-45a6-b2d4-a07ae73fc9fe" target="_blank" rel="noreferrer">Get Beautiful Sugar</a>
+          <a class="button button-secondary" href="../setup/">Set-up guide</a>
+        </div>
+      </div>
+      <p class="guide-more">Not sure which route fits you? Email <button type="button" class="copy-email-inline copy-email-btn" data-email="contact@chandigital.in" data-label="contact@chandigital.in">contact@chandigital.in</button> with your sensor, phone and watch.</p>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 Chan Digital. All rights reserved.</p>
+    <div class="footer-links">
+      <a href="../../">Chan Digital</a>
+      <a href="../privacy/">Privacy</a>
+      <a href="../../terms/">Terms</a>
+      <a href="../../refund/">Refund</a>
+    </div>
+    <p class="legal-note">Garmin and Connect IQ are trademarks of Garmin Ltd. Beautiful Sugar is an independent watch face not affiliated with or endorsed by Garmin, <cd-nt class="notranslate" translate="no" data-app-term="Source_aaps">AAPS</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Source_xdrip">xDrip+</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Source_juggluco">Juggluco</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Source_dexcom">Dexcom Share</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Source_spike">Spike</cd-nt> or <cd-nt class="notranslate" translate="no" data-app-term="Source_nightscout">Nightscout</cd-nt>. It is not a medical device and must not be used to make treatment decisions. Dexcom is a trademark of Dexcom, Inc. FreeStyle Libre is a trademark of Abbott.</p>
+  </footer>
+
+  <script src="../i18n-terms.js?v=e05f8440"></script>
+  <script src="../../assets/i18n.js?v=ff772ccf"></script>
+  <script>
+    // Mobile menu drawer. Desktop hides the button and drawer via CSS.
+    (function () {
+      var toggle = document.getElementById("nav-toggle");
+      var drawer = document.getElementById("nav-drawer");
+      if (!toggle || !drawer) { return; }
+
+      function setOpen(open) {
+        drawer.hidden = !open;
+        toggle.setAttribute("aria-expanded", open ? "true" : "false");
+        toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+      }
+
+      toggle.addEventListener("click", function (event) {
+        event.stopPropagation();
+        setOpen(drawer.hidden);
+      });
+
+      drawer.addEventListener("click", function (event) {
+        if (event.target.tagName === "A") { setOpen(false); }
+      });
+
+      document.addEventListener("click", function (event) {
+        if (drawer.hidden) { return; }
+        if (!drawer.contains(event.target) && !toggle.contains(event.target)) { setOpen(false); }
+      });
+
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" && !drawer.hidden) { setOpen(false); toggle.focus(); }
+      });
+
+      window.addEventListener("resize", function () {
+        if (window.innerWidth > 720 && !drawer.hidden) { setOpen(false); }
+      });
+    })();
+  </script>
+  <script>
+    // Email is always copied to the clipboard, never handed to a mail app,
+    // so the behaviour is identical everywhere it appears.
+    (function () {
+      var nodes = document.querySelectorAll(".copy-email-btn");
+      if (!nodes.length) { return; }
+      nodes.forEach(function (btn) {
+        var resetTimer = null;
+        btn.addEventListener("click", function () {
+          var email = btn.getAttribute("data-email");
+          var label = btn.getAttribute("data-label") || btn.textContent;
+          var show = function (text) {
+            clearTimeout(resetTimer);
+            btn.textContent = text;
+            resetTimer = setTimeout(function () { btn.textContent = label; }, 1800);
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(email).then(
+              function () { show("Copied " + email); },
+              function () { show("Copy failed - " + email); }
+            );
+          } else {
+            var temp = document.createElement("textarea");
+            temp.value = email;
+            temp.setAttribute("readonly", "");
+            temp.style.position = "absolute";
+            temp.style.left = "-9999px";
+            document.body.appendChild(temp);
+            temp.select();
+            try { document.execCommand("copy"); show("Copied " + email); }
+            catch (e) { show("Copy failed - " + email); }
+            document.body.removeChild(temp);
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

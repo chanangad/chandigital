@@ -2627,3 +2627,95 @@ a.catalog-tab {
     gap: 12px;
   }
 }
+
+/* A guide step without a picture, and its three-column table (the glucose
+   guide: sensor, Android, iPhone). On a phone each row becomes a block. */
+.guide-step--wide {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.guide-grid {
+  width: 100%;
+  margin: 24px 0 20px;
+  border-collapse: collapse;
+  line-height: 1.5;
+  text-align: left;
+}
+
+.guide-grid th,
+.guide-grid td {
+  width: 36%;
+  padding: 16px 32px 16px 0;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+
+.guide-grid th:first-child {
+  width: 28%;
+}
+
+.guide-grid thead th {
+  padding-top: 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.guide-grid tbody th {
+  font-weight: 700;
+}
+
+.guide-grid td {
+  color: var(--muted);
+}
+
+.guide-grid cd-nt {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.guide-grid a,
+.guide-step p a,
+.guide dt a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 640px) {
+  .guide-grid thead {
+    display: none;
+  }
+
+  .guide-grid tr,
+  .guide-grid tbody th,
+  .guide-grid td {
+    display: block;
+    width: auto;
+  }
+
+  .guide-grid tr {
+    padding: 16px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .guide-grid tbody th,
+  .guide-grid tbody td {
+    padding: 0;
+    border: 0;
+  }
+
+  .guide-grid tbody th:first-child {
+    width: auto;
+    margin-bottom: 6px;
+  }
+
+  .guide-grid td::before {
+    content: attr(data-on) ": ";
+    color: var(--ink);
+  }
+
+  .guide-grid td + td {
+    margin-top: 4px;
+  }
+}
