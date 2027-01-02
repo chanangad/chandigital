@@ -63,7 +63,7 @@
       "name": "What can it show?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Any of these: Heart Rate, Steps, Calories, Floors Climbed, Body Battery, Watch Battery, Stress, Pulse Ox, Solar Intensity, Sunrise/Sunset, VO2 Max, Temperature, Notifications, Hydration and Beers. The right ring can also show the seconds. Set a spot to None to leave it empty."
+        "text": "Any of these: Heart Rate, Steps, Calories, Floors Climbed, Body Battery, Watch Battery, Stress, Pulse Ox, Solar Intensity, Sunrise/Sunset, VO2 Max, Temperature, Notifications, Intensity Minutes, Recovery Time, Sleep Score, Breathing Rate, Chance of Rain, Distance, Weekly Run Distance, Weekly Cycling Distance, Hydration and Beers. The right ring can also show the seconds. Set a spot to None to leave it empty."
       }
     },
     {
@@ -71,7 +71,15 @@
       "name": "What do the arcs and rings mean?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "They show how far along you are. Steps and floors fill towards your goals on the watch, heart rate towards your maximum, and Body Battery, Stress and Watch Battery towards 100. Calories fill towards 2,500 unless you change the calorie goal in the settings on your phone."
+        "text": "They show how far along you are. Steps and floors fill towards your goals on the watch, and heart rate fills towards your maximum. These fill towards 100: Body Battery, Stress, Watch Battery. Four goals are yours to change in the settings on your phone. They start at 2,500 calories a day, a distance of 10 a day, 30 a week for running and 100 a week for cycling. Distances are in kilometres or miles, as your watch is set."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I open a screen from the watch face?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Touch and hold a spot, and the watch opens the screen for it. This needs a touch watch with Connect IQ 4.2 or later."
       }
     },
     {
@@ -87,7 +95,15 @@
       "name": "Can I change the colours?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. Colours has twelve themes: Classic, Sunset, Ocean, Forest, Berry, Fire, Ice, Neon, Rainbow, Retro, Gold and Mono. You can also set the colours of the left and right arcs, the hours, the minutes and the icons. On AMOLED watches, Background can be Stone or Black."
+        "text": "Yes. Colours has twelve themes: Classic, Sunset, Ocean, Forest, Berry, Fire, Ice, Neon, Rainbow, Retro, Gold and Mono. AMOLED watches have four more: Magma, Acid, Tide and Bolt. You can also set the colours of the left and right arcs, the hours, the minutes and the icons. On AMOLED watches, Background can be Stone or Black."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I show the month or my name beside the time?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. To see the month instead of the weekday, change this setting: Date. To see your name, type up to six letters, A to Z, in the settings on your phone. The name appears in this style: Digital. The date then moves to the ring on the right. Some older watches don't have the name setting."
       }
     },
     {
@@ -111,7 +127,7 @@
       "name": "Why does a spot show two dashes?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Your watch has no reading for it. Some watches don't measure everything: Solar Intensity, for example, needs a solar watch. Hydration and Beers show dashes when their app isn't on the watch."
+        "text": "Your watch has no reading for it. Some watches don't measure everything. This one, for example, needs a solar watch: Solar Intensity. Older watches don't have these: Sleep Score, Weekly Run Distance, Weekly Cycling Distance. Data from our other apps shows dashes when the app isn't on the watch."
       }
     },
     {
@@ -135,7 +151,7 @@
       "name": "Which watches does it work on?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Garmin watches with round screens, both AMOLED and MIP: Fenix 5, 6, 7, 8, 9 and E, Epix 2 and Epix Pro, Enduro, Forerunner 70, 165, 170, 245, 255, 265, 570, 645, 745, 935, 945, 955, 965 and 970, Venu, Venu 2, 3 and 4, Vivoactive 3 Music, 4, 5 and 6, MARQ, Descent, the D2 range, and Approach S50, S70 and S72. The Connect IQ Store shows whether your exact model is supported. Instinct, Venu Sq, Venu X1 and Forerunner 55 are not."
+        "text": "Garmin watches with round screens, both AMOLED and MIP: Fenix 5, 6, 7, 8, 9 and E, Epix 2 and Epix Pro, Enduro, Forerunner 70, 165, 170, 245, 255, 265, 570, 645, 745, 935, 945, 955, 965 and 970, Venu, Venu 2, 3 and 4, Vivoactive 3 Music, 4, 5 and 6, Instinct 3 AMOLED, MARQ, Descent, the D2 range, and Approach S50, S70 and S72. It also works on the square Venu Sq, Venu Sq 2 and Venu X1. The Connect IQ Store shows whether your exact model is supported. The other Instinct watches and Forerunner 55 are not."
       }
     },
     {
@@ -259,12 +275,17 @@
 
       <div class="faq-item">
         <p class="faq-q">What can it show?</p>
-        <p class="faq-a">Any of these: <cd-nt class="notranslate" translate="no" data-app-term="Field_heart">Heart Rate</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Field_steps">Steps</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Field_calories">Calories</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Field_floors">Floors Climbed</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Field_body_battery">Body Battery</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Field_battery">Watch Battery</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Field_stress">Stress</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Field_pulse_ox">Pulse Ox</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Field_solar">Solar Intensity</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Field_sun">Sunrise/Sunset</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Field_vo2">VO2 Max</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Field_temperature">Temperature</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Field_notifications">Notifications</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Field_water">Hydration</cd-nt> and <cd-nt class="notranslate" translate="no" data-app-term="Field_beers">Beers</cd-nt>. The right ring can also show the seconds. Set a spot to <cd-nt class="notranslate" translate="no" data-app-term="Field_none">None</cd-nt> to leave it empty.</p>
+        <p class="faq-a">Any of these: <cd-nt class="notranslate" translate="no" data-app-term="Field_heart">Heart Rate</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Field_steps">Steps</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Field_calories">Calories</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Field_floors">Floors Climbed</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Field_body_battery">Body Battery</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Field_battery">Watch Battery</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Field_stress">Stress</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Field_pulse_ox">Pulse Ox</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Field_solar">Solar Intensity</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Field_sun">Sunrise/Sunset</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Field_vo2">VO2 Max</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Field_temperature">Temperature</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Field_notifications">Notifications</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Field_intensity">Intensity Minutes</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Field_recovery">Recovery Time</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Field_sleep">Sleep Score</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Field_breathing">Breathing Rate</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Field_rain">Chance of Rain</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Field_distance">Distance</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Field_run_week">Weekly Run Distance</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Field_bike_week">Weekly Cycling Distance</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Field_water">Hydration</cd-nt> and <cd-nt class="notranslate" translate="no" data-app-term="Field_beers">Beers</cd-nt>. The right ring can also show the seconds. Set a spot to <cd-nt class="notranslate" translate="no" data-app-term="Field_none">None</cd-nt> to leave it empty.</p>
       </div>
 
       <div class="faq-item">
         <p class="faq-q">What do the arcs and rings mean?</p>
-        <p class="faq-a">They show how far along you are. Steps and floors fill towards your goals on the watch, heart rate towards your maximum, and <cd-nt class="notranslate" translate="no" data-app-term="Field_body_battery">Body Battery</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Field_stress">Stress</cd-nt> and <cd-nt class="notranslate" translate="no" data-app-term="Field_battery">Watch Battery</cd-nt> towards 100. Calories fill towards 2,500 unless you change the calorie goal in the settings on your phone.</p>
+        <p class="faq-a">They show how far along you are. Steps and floors fill towards your goals on the watch, and heart rate fills towards your maximum. These fill towards 100: <cd-nt class="notranslate" translate="no" data-app-term="Field_body_battery">Body Battery</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Field_stress">Stress</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Field_battery">Watch Battery</cd-nt>. Four goals are yours to change in the settings on your phone. They start at 2,500 calories a day, a distance of 10 a day, 30 a week for running and 100 a week for cycling. Distances are in kilometres or miles, as your watch is set.</p>
+      </div>
+
+      <div class="faq-item">
+        <p class="faq-q">Can I open a screen from the watch face?</p>
+        <p class="faq-a">Yes. Touch and hold a spot, and the watch opens the screen for it. This needs a touch watch with Connect IQ 4.2 or later.</p>
       </div>
 
       <div class="faq-item">
@@ -274,7 +295,12 @@
 
       <div class="faq-item">
         <p class="faq-q">Can I change the colours?</p>
-        <p class="faq-a">Yes. <cd-nt class="notranslate" translate="no" data-app-term="Setting_theme">Colours</cd-nt> has twelve themes: <cd-nt class="notranslate" translate="no" data-app-term="Theme_classic">Classic</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Theme_sunset">Sunset</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Theme_ocean">Ocean</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Theme_forest">Forest</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Theme_berry">Berry</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Theme_fire">Fire</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Theme_ice">Ice</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Theme_neon">Neon</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Theme_rainbow">Rainbow</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Theme_retro">Retro</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Theme_gold">Gold</cd-nt> and <cd-nt class="notranslate" translate="no" data-app-term="Theme_mono">Mono</cd-nt>. You can also set the colours of the left and right arcs, the hours, the minutes and the icons. On AMOLED watches, <cd-nt class="notranslate" translate="no" data-app-term="Setting_background">Background</cd-nt> can be <cd-nt class="notranslate" translate="no" data-app-term="Back_stone">Stone</cd-nt> or <cd-nt class="notranslate" translate="no" data-app-term="Back_black">Black</cd-nt>.</p>
+        <p class="faq-a">Yes. <cd-nt class="notranslate" translate="no" data-app-term="Setting_theme">Colours</cd-nt> has twelve themes: <cd-nt class="notranslate" translate="no" data-app-term="Theme_classic">Classic</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Theme_sunset">Sunset</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Theme_ocean">Ocean</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Theme_forest">Forest</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Theme_berry">Berry</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Theme_fire">Fire</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Theme_ice">Ice</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Theme_neon">Neon</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Theme_rainbow">Rainbow</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Theme_retro">Retro</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Theme_gold">Gold</cd-nt> and <cd-nt class="notranslate" translate="no" data-app-term="Theme_mono">Mono</cd-nt>. AMOLED watches have four more: <cd-nt class="notranslate" translate="no" data-app-term="Theme_magma">Magma</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Theme_acid">Acid</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Theme_tide">Tide</cd-nt> and <cd-nt class="notranslate" translate="no" data-app-term="Theme_bolt">Bolt</cd-nt>. You can also set the colours of the left and right arcs, the hours, the minutes and the icons. On AMOLED watches, <cd-nt class="notranslate" translate="no" data-app-term="Setting_background">Background</cd-nt> can be <cd-nt class="notranslate" translate="no" data-app-term="Back_stone">Stone</cd-nt> or <cd-nt class="notranslate" translate="no" data-app-term="Back_black">Black</cd-nt>.</p>
+      </div>
+
+      <div class="faq-item">
+        <p class="faq-q">Can I show the month or my name beside the time?</p>
+        <p class="faq-a">Yes. To see the month instead of the weekday, change this setting: <cd-nt class="notranslate" translate="no" data-app-term="Setting_dateShows">Date</cd-nt>. To see your name, type up to six letters, A to Z, in the settings on your phone. The name appears in this style: <cd-nt class="notranslate" translate="no" data-app-term="Style_digital">Digital</cd-nt>. The date then moves to the ring on the right. Some older watches don't have the name setting.</p>
       </div>
 
       <div class="faq-item">
@@ -289,7 +315,7 @@
 
       <div class="faq-item">
         <p class="faq-q">Why does a spot show two dashes?</p>
-        <p class="faq-a">Your watch has no reading for it. Some watches don't measure everything: <cd-nt class="notranslate" translate="no" data-app-term="Field_solar">Solar Intensity</cd-nt>, for example, needs a solar watch. <cd-nt class="notranslate" translate="no" data-app-term="Field_water">Hydration</cd-nt> and <cd-nt class="notranslate" translate="no" data-app-term="Field_beers">Beers</cd-nt> show dashes when their app isn't on the watch.</p>
+        <p class="faq-a">Your watch has no reading for it. Some watches don't measure everything. This one, for example, needs a solar watch: <cd-nt class="notranslate" translate="no" data-app-term="Field_solar">Solar Intensity</cd-nt>. Older watches don't have these: <cd-nt class="notranslate" translate="no" data-app-term="Field_sleep">Sleep Score</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Field_run_week">Weekly Run Distance</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Field_bike_week">Weekly Cycling Distance</cd-nt>. Data from our other apps shows dashes when the app isn't on the watch.</p>
       </div>
 
       <div class="faq-item">
@@ -304,7 +330,7 @@
 
       <div class="faq-item">
         <p class="faq-q">Which watches does it work on?</p>
-        <p class="faq-a">Garmin watches with round screens, both AMOLED and MIP: Fenix 5, 6, 7, 8, 9 and E, Epix 2 and Epix Pro, Enduro, Forerunner 70, 165, 170, 245, 255, 265, 570, 645, 745, 935, 945, 955, 965 and 970, Venu, Venu 2, 3 and 4, Vivoactive 3 Music, 4, 5 and 6, MARQ, Descent, the D2 range, and Approach S50, S70 and S72. The Connect IQ Store shows whether your exact model is supported. Instinct, Venu Sq, Venu X1 and Forerunner 55 are not.</p>
+        <p class="faq-a">Garmin watches with round screens, both AMOLED and MIP: Fenix 5, 6, 7, 8, 9 and E, Epix 2 and Epix Pro, Enduro, Forerunner 70, 165, 170, 245, 255, 265, 570, 645, 745, 935, 945, 955, 965 and 970, Venu, Venu 2, 3 and 4, Vivoactive 3 Music, 4, 5 and 6, Instinct 3 AMOLED, MARQ, Descent, the D2 range, and Approach S50, S70 and S72. It also works on the square Venu Sq, Venu Sq 2 and Venu X1. The Connect IQ Store shows whether your exact model is supported. The other Instinct watches and Forerunner 55 are not.</p>
       </div>
 
       <div class="faq-item">
@@ -337,7 +363,7 @@
     <p class="legal-note">Garmin, Connect IQ and <cd-nt class="notranslate" translate="no">Body Battery</cd-nt> are trademarks of Garmin Ltd. Katana is an independent watch face not affiliated with or endorsed by Garmin. It is not a medical device.</p>
   </footer>
 
-  <script src="../i18n-terms.js?v=feff10e4"></script>
+  <script src="../i18n-terms.js?v=f3b7549c"></script>
   <script src="../../assets/i18n.js?v=cf6b3c61"></script>
   <script>
     // Mobile menu drawer. Desktop hides the button and drawer via CSS.

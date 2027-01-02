@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Katana: Digital, Analog and Hybrid Watch Face for Garmin</title>
-  <meta name="description" content="A watch face inspired by Garmin's stock Fenix watch face, in digital, analog and hybrid. Arcs and rings fill as your numbers rise, and you pick what each spot shows. Twelve colour themes. Currently free in beta.">
+  <meta name="description" content="A watch face inspired by Garmin's stock Fenix watch face, in digital, analog and hybrid. Arcs and rings fill as your numbers rise, and you pick what each spot shows. Round and square watches. Currently free in beta.">
   <meta name="keywords" content="Katana watch face, digital watch face Garmin, analog watch face Garmin, hybrid watch face Garmin, data watch face, MIP watch face Garmin, AMOLED watch face Garmin, Fenix watch face, Forerunner watch face, free Garmin watch face, Body Battery watch face">
   <meta name="author" content="Chan Digital">
   <meta name="robots" content="index, follow">
@@ -41,7 +41,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Chan Digital">
   <meta property="og:title" content="Katana: a digital, analog and hybrid watch face for Garmin">
-  <meta property="og:description" content="A watch face inspired by Garmin's stock Fenix watch face, in digital, analog and hybrid. Arcs and rings fill as your numbers rise, and you pick what each spot shows. Twelve colour themes. Currently free in beta.">
+  <meta property="og:description" content="A watch face inspired by Garmin's stock Fenix watch face, in digital, analog and hybrid. Arcs and rings fill as your numbers rise, and you pick what each spot shows. Round and square watches. Currently free in beta.">
   <meta property="og:url" content="https://chandigital.in/katana/">
   <meta property="og:image" content="https://chandigital.in/assets/katana-cover.jpg?v=aa9b3e32">
   <meta property="og:image:width" content="1440">
@@ -51,7 +51,7 @@
 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Katana: a digital, analog and hybrid watch face for Garmin">
-  <meta name="twitter:description" content="A watch face inspired by Garmin's stock Fenix watch face, in digital, analog and hybrid. Arcs and rings fill as your numbers rise, and you pick what each spot shows. Twelve colour themes. Currently free in beta.">
+  <meta name="twitter:description" content="A watch face inspired by Garmin's stock Fenix watch face, in digital, analog and hybrid. Arcs and rings fill as your numbers rise, and you pick what each spot shows. Round and square watches. Currently free in beta.">
   <meta name="twitter:image" content="https://chandigital.in/assets/katana-cover.jpg?v=aa9b3e32">
 
   <script type="application/ld+json">
@@ -60,7 +60,7 @@
   "@type": "SoftwareApplication",
   "name": "Katana",
   "alternateName": "Katana Watch Face",
-  "description": "Watch face inspired by Garmin's stock Fenix watch face, in digital, analog and hybrid. Arcs and rings fill as the numbers rise, and each spot shows the data you pick. Twelve colour themes, with a dimmed always-on dial on AMOLED watches.",
+  "description": "Watch face inspired by Garmin's stock Fenix watch face, in digital, analog and hybrid. Arcs and rings fill as the numbers rise, and each spot shows the data you pick. Up to sixteen colour themes, with a dimmed always-on dial on AMOLED watches.",
   "url": "https://chandigital.in/katana/",
   "applicationCategory": "LifestyleApplication",
   "applicationSubCategory": "Watch face",
@@ -85,8 +85,11 @@
   "featureList": [
     "Three styles: Digital, Analog and Hybrid",
     "Arcs and rings that fill as the value rises",
-    "Data: Heart Rate, Steps, Calories, Floors Climbed, Body Battery, Watch Battery, Stress, Pulse Ox, Solar Intensity, Sunrise/Sunset, VO2 Max, Temperature, Notifications, Hydration and Beers",
-    "Twelve colour themes, plus separate colours for the arcs, hours, minutes and icons",
+    "Data: Heart Rate, Steps, Calories, Floors Climbed, Body Battery, Watch Battery, Stress, Pulse Ox, Solar Intensity, Sunrise/Sunset, VO2 Max, Temperature, Notifications, Intensity Minutes, Recovery Time, Sleep Score, Breathing Rate, Chance of Rain, Distance, Weekly Run Distance, Weekly Cycling Distance, Hydration and Beers",
+    "Touch and hold a spot to open its screen on the watch",
+    "Sixteen colour themes on AMOLED watches and twelve on MIP watches, plus separate colours for the arcs, hours, minutes and icons",
+    "The weekday, the month or your name beside the time",
+    "Drawn separately for round and square watches",
     "Always-on display on AMOLED watches: the whole face dimmed, or only the time and date",
     "Settings on the watch or on your phone"
   ]
@@ -248,6 +251,8 @@
 
     @media (max-width: 980px) {
       .rp-features { grid-template-columns: repeat(2, 1fr); }
+      /* Nine cells in two columns: the last one takes the whole row. */
+      .rp-feature:last-child:nth-child(odd) { grid-column: 1 / -1; }
     }
     @media (max-width: 720px) {
       .rp-features { grid-template-columns: 1fr; margin-bottom: 64px; }
@@ -430,20 +435,32 @@
           <span>They fill as the value rises: steps towards your goal, <cd-nt class="notranslate" translate="no" data-app-term="Field_body_battery">Body Battery</cd-nt> towards 100. The right ring shows the seconds unless you choose something else.</span>
         </div>
         <div class="rp-feature">
-          <strong>15 kinds of data</strong>
-          <span><cd-nt class="notranslate" translate="no" data-app-term="Field_heart">Heart Rate</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Field_steps">Steps</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Field_calories">Calories</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Field_floors">Floors Climbed</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Field_body_battery">Body Battery</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Field_battery">Watch Battery</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Field_stress">Stress</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Field_pulse_ox">Pulse Ox</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Field_solar">Solar Intensity</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Field_sun">Sunrise/Sunset</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Field_vo2">VO2 Max</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Field_temperature">Temperature</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Field_notifications">Notifications</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Field_water">Hydration</cd-nt> and <cd-nt class="notranslate" translate="no" data-app-term="Field_beers">Beers</cd-nt>.</span>
+          <strong>Your goals</strong>
+          <span>Steps and floors use the goals on your watch. For calories, distance, and weekly running and cycling, set your goals on your phone.</span>
         </div>
         <div class="rp-feature">
-          <strong>Your colours</strong>
-          <span>Twelve colour themes. You can also give the left and right arcs their own colours, and colour the hours, minutes and icons.</span>
+          <strong>23 kinds of data</strong>
+          <span><cd-nt class="notranslate" translate="no" data-app-term="Field_heart">Heart Rate</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Field_steps">Steps</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Field_calories">Calories</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Field_floors">Floors Climbed</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Field_body_battery">Body Battery</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Field_battery">Watch Battery</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Field_stress">Stress</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Field_pulse_ox">Pulse Ox</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Field_solar">Solar Intensity</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Field_sun">Sunrise/Sunset</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Field_vo2">VO2 Max</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Field_temperature">Temperature</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Field_notifications">Notifications</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Field_intensity">Intensity Minutes</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Field_recovery">Recovery Time</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Field_sleep">Sleep Score</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Field_breathing">Breathing Rate</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Field_rain">Chance of Rain</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Field_distance">Distance</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Field_run_week">Weekly Run Distance</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Field_bike_week">Weekly Cycling Distance</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Field_water">Hydration</cd-nt> and <cd-nt class="notranslate" translate="no" data-app-term="Field_beers">Beers</cd-nt>.</span>
         </div>
         <div class="rp-feature">
-          <strong><cd-nt class="notranslate" translate="no" data-app-term="Setting_aodDial">Always-on dial</cd-nt></strong>
-          <span>On AMOLED watches, the whole watch face stays on, dimmed. Turn this setting off to see only the time and the date. On MIP watches the full watch face is always on.</span>
+          <strong>Touch and hold</strong>
+          <span>Touch and hold a spot to open its screen on the watch. This needs a touch watch with Connect IQ 4.2 or later.</span>
         </div>
         <div class="rp-feature">
           <strong>Data from our other apps</strong>
           <span><cd-nt class="notranslate" translate="no" data-app-term="Field_water">Hydration</cd-nt> shows your count from Drink Water! and <cd-nt class="notranslate" translate="no" data-app-term="Field_beers">Beers</cd-nt> shows what you have earned in Earn Your Beer, if those apps are on your watch.</span>
+        </div>
+        <div class="rp-feature">
+          <strong>Your colours</strong>
+          <span>Sixteen colour themes on AMOLED watches, twelve on MIP. You can also give the left and right arcs their own colours, and colour the hours, minutes and icons.</span>
+        </div>
+        <div class="rp-feature">
+          <strong>Your name</strong>
+          <span>Your name can stand beside the time. Type up to six letters in the settings on your phone. It appears in this style: <cd-nt class="notranslate" translate="no" data-app-term="Style_digital">Digital</cd-nt>. Some older watches don&#39;t have this.</span>
+        </div>
+        <div class="rp-feature">
+          <strong><cd-nt class="notranslate" translate="no" data-app-term="Setting_aodDial">Always-on dial</cd-nt></strong>
+          <span>On AMOLED watches, the whole watch face stays on, dimmed. Turn this setting off to see only the time and the date. On MIP watches the full watch face is always on.</span>
         </div>
       </div>
     </section>
@@ -459,20 +476,28 @@
 
       <div class="bs-looks">
         <figure class="bs-look">
-          <a href="../assets/katana-styles.jpg?v=f85d7e79" target="_blank" rel="noopener"><img src="../assets/katana-styles.jpg?v=f85d7e79" alt="Three Garmin watches showing Katana in the Digital, Analog and Hybrid styles" width="1200" height="900" loading="lazy" decoding="async"></a>
+          <a href="../assets/katana-styles.jpg?v=945fe7d3" target="_blank" rel="noopener"><img src="../assets/katana-styles.jpg?v=945fe7d3" alt="Three Garmin watches showing Katana in the Digital, Analog and Hybrid styles" width="1200" height="900" loading="lazy" decoding="async"></a>
           <figcaption><strong>Styles</strong><span><cd-nt class="notranslate" translate="no" data-app-term="Style_digital">Digital</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Style_analog">Analog</cd-nt> and <cd-nt class="notranslate" translate="no" data-app-term="Style_hybrid">Hybrid</cd-nt>.</span></figcaption>
         </figure>
         <figure class="bs-look">
-          <a href="../assets/katana-themes.jpg?v=4178889a" target="_blank" rel="noopener"><img src="../assets/katana-themes.jpg?v=4178889a" alt="The Digital style in all twelve colour themes, from Classic to Mono" width="1200" height="900" loading="lazy" decoding="async"></a>
-          <figcaption><strong><cd-nt class="notranslate" translate="no" data-app-term="Setting_theme">Colours</cd-nt></strong><span><cd-nt class="notranslate" translate="no" data-app-term="Theme_classic">Classic</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Theme_sunset">Sunset</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Theme_ocean">Ocean</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Theme_forest">Forest</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Theme_berry">Berry</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Theme_fire">Fire</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Theme_ice">Ice</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Theme_neon">Neon</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Theme_rainbow">Rainbow</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Theme_retro">Retro</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Theme_gold">Gold</cd-nt> and <cd-nt class="notranslate" translate="no" data-app-term="Theme_mono">Mono</cd-nt>.</span></figcaption>
+          <a href="../assets/katana-themes.jpg?v=18f04fd9" target="_blank" rel="noopener"><img src="../assets/katana-themes.jpg?v=18f04fd9" alt="The Digital style in all sixteen colour themes, from Classic to Bolt" width="1200" height="900" loading="lazy" decoding="async"></a>
+          <figcaption><strong><cd-nt class="notranslate" translate="no" data-app-term="Setting_theme">Colours</cd-nt></strong><span><cd-nt class="notranslate" translate="no" data-app-term="Theme_classic">Classic</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Theme_sunset">Sunset</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Theme_ocean">Ocean</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Theme_forest">Forest</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Theme_berry">Berry</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Theme_fire">Fire</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Theme_ice">Ice</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Theme_neon">Neon</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Theme_rainbow">Rainbow</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Theme_retro">Retro</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Theme_gold">Gold</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Theme_mono">Mono</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Theme_magma">Magma</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Theme_acid">Acid</cd-nt>, <cd-nt class="notranslate" translate="no" data-app-term="Theme_tide">Tide</cd-nt> and <cd-nt class="notranslate" translate="no" data-app-term="Theme_bolt">Bolt</cd-nt>. The last four are for AMOLED watches.</span></figcaption>
         </figure>
         <figure class="bs-look">
-          <a href="../assets/katana-always-on.jpg?v=049beb4d" target="_blank" rel="noopener"><img src="../assets/katana-always-on.jpg?v=049beb4d" alt="Three Garmin watches: the Analog style awake, the same face dimmed, and only the time and date" width="1200" height="900" loading="lazy" decoding="async"></a>
+          <a href="../assets/katana-beside.jpg?v=ea8d7114" target="_blank" rel="noopener"><img src="../assets/katana-beside.jpg?v=ea8d7114" alt="The Digital style with the weekday, the month and the name Sophia beside the time" width="1200" height="900" loading="lazy" decoding="async"></a>
+          <figcaption><strong>Beside the time</strong><span>The weekday, the month or your name. With your name there, the date moves to the right.</span></figcaption>
+        </figure>
+        <figure class="bs-look">
+          <a href="../assets/katana-always-on.jpg?v=4600c411" target="_blank" rel="noopener"><img src="../assets/katana-always-on.jpg?v=4600c411" alt="Three Garmin watches: the Analog style awake, the same face dimmed, and only the time and date" width="1200" height="900" loading="lazy" decoding="async"></a>
           <figcaption><strong>Always-on</strong><span>The normal watch face, the dimmed watch face, and only the time and date.</span></figcaption>
         </figure>
         <figure class="bs-look">
-          <a href="../assets/katana-mip.jpg?v=f95b70c6" target="_blank" rel="noopener"><img src="../assets/katana-mip.jpg?v=f95b70c6" alt="The Digital, Analog and Hybrid styles drawn for a MIP screen" width="1200" height="900" loading="lazy" decoding="async"></a>
+          <a href="../assets/katana-mip.jpg?v=2196eb81" target="_blank" rel="noopener"><img src="../assets/katana-mip.jpg?v=2196eb81" alt="The Digital, Analog and Hybrid styles drawn for a MIP screen" width="1200" height="900" loading="lazy" decoding="async"></a>
           <figcaption><strong>MIP screens</strong><span>Drawn separately for MIP watches, with colours those screens show clearly.</span></figcaption>
+        </figure>
+        <figure class="bs-look">
+          <a href="../assets/katana-square.jpg?v=370a1067" target="_blank" rel="noopener"><img src="../assets/katana-square.jpg?v=370a1067" alt="The Digital, Analog and Hybrid styles on a square screen, with straight gauges at the sides" width="1200" height="900" loading="lazy" decoding="async"></a>
+          <figcaption><strong>Square screens</strong><span>Drawn separately for square watches, with straight gauges at the sides.</span></figcaption>
         </figure>
       </div>
     </section>
@@ -581,7 +606,7 @@
     <p class="legal-note">Garmin, Connect IQ and <cd-nt class="notranslate" translate="no">Body Battery</cd-nt> are trademarks of Garmin Ltd. Katana is an independent watch face not affiliated with or endorsed by Garmin. It is not a medical device.</p>
   </footer>
 
-  <script src="./i18n-terms.js?v=feff10e4"></script>
+  <script src="./i18n-terms.js?v=f3b7549c"></script>
   <script src="../assets/i18n.js?v=cf6b3c61"></script>
   <script>
     // Arrows for the "More from Chan Digital" rail. The rail itself scrolls on
