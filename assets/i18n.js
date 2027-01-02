@@ -270,6 +270,103 @@ function applyWrittenLinks(code) {
   });
 }
 
+// Headings written by hand, for the racket apps' pages (the ones sold for
+// Garmin and Amazfit). Google misreads short ones: "court diagram" came out as
+// a law court's. Keyed by the English heading, so a heading that is reworded
+// here or on the page simply goes back to Google until its entry follows.
+const WRITTEN_HEADINGS = {
+  de: {
+    "Features": "Funktionen",
+    "On your watch": "Auf der Uhr",
+    "How it works": "So funktioniert's",
+    "Everything you need on the padel court": "Alles Wichtige für den Padel-Platz",
+    "Everything you need on the tennis court": "Alles Wichtige für den Tennisplatz",
+    "Everything you need on the pickleball court": "Alles Wichtige für den Pickleball-Platz",
+    "Everything you need on the badminton court": "Alles Wichtige für das Badminton-Feld",
+    "Everything you need on the squash court": "Alles Wichtige für den Squash-Court",
+    "Everything you need at the table": "Alles Wichtige für die Tischtennisplatte",
+    "Seven match formats": "Sieben Spielformate",
+    "Match formats": "Spielformate",
+    "Four scoring modes": "Vier Zählweisen",
+    "Live court diagram": "Spielfeld in Echtzeit",
+    "Visual serve indicator": "Aufschlag immer im Blick",
+    "One press per point": "Ein Tastendruck pro Punkt",
+    "Singles & doubles": "Einzel und Doppel",
+    "Undo last point": "Letzten Punkt zurücknehmen",
+    "Warm-up": "Aufwärmen",
+    "Summary and past matches": "Zusammenfassung und frühere Spiele",
+    "Warm-up, summary and past matches": "Aufwärmen, Zusammenfassung und frühere Spiele",
+    "Game length": "Satzlänge",
+    "Your game length": "Satzlänge frei wählbar",
+    "Rally scoring": "Rally-Point-Zählweise",
+    "The serve switches itself": "Der Aufschlag wechselt automatisch",
+    "PAR or English scoring": "PAR oder englische Zählweise",
+    "Game ball and match ball": "Satzball und Matchball",
+    "Interval & warm-up": "Satzpause und Aufwärmen",
+    "Court colours": "Spielfeldfarben",
+    "Americano and Mexicano": "Americano und Mexicano",
+    "Point-count rounds, scored for you": "Punkterunden, automatisch gezählt",
+    "Service box": "Aufschlagbox",
+    "Shows where every serve comes from": "Zeigt, woher jeder Aufschlag kommt",
+    "Padel scoring, whichever way your club plays it": "Padel-Zählweisen für jeden Club",
+    "Real tennis scoring, on your wrist": "Echte Tennis-Zählweise am Handgelenk",
+    "Pickleball's serving rules, handled": "Aufschlagregeln beim Pickleball, automatisch umgesetzt",
+    "Badminton rally scoring, served right": "Badminton-Zählweise mit dem richtigen Aufschlagfeld",
+    "Squash scoring, whichever way your club plays it": "Squash-Zählweisen für jeden Club",
+    "Table tennis serving, counted for you": "Aufschlagwechsel beim Tischtennis, automatisch gezählt",
+    "Score a point": "Punkt zählen",
+    "Recorded": "Aufzeichnung",
+    "Past matches": "Frühere Spiele",
+    "Free to try": "Kostenlos testen",
+    "Download": "Download",
+    "Watches": "Uhren",
+    "Set it up": "Einrichten",
+    "Claim code": "Einlösecode",
+    "Match": "Match",
+    "Padel Go on a Garmin": "Padel Go auf Garmin",
+    "Padel Go on an Amazfit": "Padel Go auf Amazfit",
+    "Tennis Go on a Garmin": "Tennis Go auf Garmin",
+    "Tennis Go on an Amazfit": "Tennis Go auf Amazfit",
+    "Pickleball Go on a Garmin": "Pickleball Go auf Garmin",
+    "Pickleball Go on an Amazfit": "Pickleball Go auf Amazfit",
+    "Badminton Go on a Garmin": "Badminton Go auf Garmin",
+    "Badminton Go on an Amazfit": "Badminton Go auf Amazfit",
+    "Squash Go on a Garmin": "Squash Go auf Garmin",
+    "Squash Go on an Amazfit": "Squash Go auf Amazfit",
+    "Table Tennis Go on a Garmin": "Table Tennis Go auf Garmin",
+    "Table Tennis Go on an Amazfit": "Table Tennis Go auf Amazfit",
+  }
+};
+const WRITTEN_SPOTS = "h2, .eyebrow, .rp-feature > strong, .rp-facts dt";
+let writtenSpots = null;
+
+function applyWrittenHeadings(code) {
+  if (!writtenSpots) {
+    writtenSpots = [];
+    if (document.querySelector(".rp-platform")) {
+      document.querySelectorAll(WRITTEN_SPOTS).forEach((el) => {
+        writtenSpots.push({ el: el, key: el.textContent.trim().replace(/\s+/g, " "), html: el.innerHTML, on: false });
+      });
+    }
+  }
+  const words = WRITTEN_HEADINGS[code] || {};
+  writtenSpots.forEach((spot) => {
+    const word = Object.prototype.hasOwnProperty.call(words, spot.key) ? words[spot.key] : "";
+    if (word) {
+      spot.el.textContent = word;
+      shieldElement(spot.el);
+      spot.on = true;
+    } else if (spot.on) {
+      // Back to English for Google to translate, the app's name still shielded.
+      spot.el.innerHTML = spot.html.replace(/^([A-Z][A-Za-z ]* Go)(?= on an? )/,
+        '<cd-nt class="notranslate" translate="no">$1</cd-nt>');
+      spot.el.classList.remove("notranslate");
+      spot.el.removeAttribute("translate");
+      spot.on = false;
+    }
+  });
+}
+
 function setLang(code) {
   const previous = getStoredLang();
   storeLang(code);
@@ -282,6 +379,7 @@ function setLang(code) {
   applyAppTerms(code);
   applyModeNames(code);
   applyWrittenLinks(code);
+  applyWrittenHeadings(code);
   if (code === "en" && previous !== "en") {
     // Google's TranslateElement sets a googtrans cookie on change events,
     // which would auto-re-translate on reload. Clear it before reloading.
@@ -618,6 +716,7 @@ function refreshFooterYear() {
 document.addEventListener("DOMContentLoaded", () => {
   refreshFooterYear();
   applyAppTerms(getStoredLang());
+  applyWrittenHeadings(getStoredLang());
   shieldForTranslation();
   buildLangPicker();
   applyModeNames(getStoredLang());
