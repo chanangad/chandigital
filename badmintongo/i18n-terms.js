@@ -14,10 +14,15 @@ window.CD_I18N.terms = {
     "HistoryTitle": "Minulé hry",
     "MenuNextGame": "Další hra",
     "MenuSaveExit": "Uložit a ukončit",
+    "MenuStartGame": "Začít hru",
+    "MenuWarmUp": "Rozcvička",
+    "Mode": "Režim",
     "ModeDoubles": "Čtyřhra",
     "ModeSingles": "Dvouhra",
     "PointsToWinMenuItem": "Body k vítězství",
-    "RefreshLicense": "Obnovit licenci"
+    "RefreshLicense": "Obnovit licenci",
+    "WhoServes": "Kdo podává?",
+    "YourSide": "Vaše strana?"
   },
   "da": {
     "AboutMenuItem": "Om",
@@ -27,10 +32,15 @@ window.CD_I18N.terms = {
     "HistoryTitle": "Tidligere kampe",
     "MenuNextGame": "Næste spil",
     "MenuSaveExit": "Gem og afslut",
+    "MenuStartGame": "Start kamp",
+    "MenuWarmUp": "Opvarmning",
+    "Mode": "Tilstand",
     "ModeDoubles": "Double",
     "ModeSingles": "Single",
     "PointsToWinMenuItem": "Point for sejr",
-    "RefreshLicense": "Opdater licens"
+    "RefreshLicense": "Opdater licens",
+    "WhoServes": "Hvem server?",
+    "YourSide": "Din side?"
   },
   "de": {
     "AboutMenuItem": "Info",
@@ -40,10 +50,15 @@ window.CD_I18N.terms = {
     "HistoryTitle": "Frühere Spiele",
     "MenuNextGame": "Nächstes Spiel",
     "MenuSaveExit": "Speichern & Beenden",
+    "MenuStartGame": "Spiel starten",
+    "MenuWarmUp": "Aufwärmen",
+    "Mode": "Modus",
     "ModeDoubles": "Doppel",
     "ModeSingles": "Einzel",
     "PointsToWinMenuItem": "Punkte zum Sieg",
-    "RefreshLicense": "Lizenz aktualisieren"
+    "RefreshLicense": "Lizenz aktualisieren",
+    "WhoServes": "Wer schlägt auf?",
+    "YourSide": "Deine Seite?"
   },
   "en": {
     "AboutMenuItem": "About",
@@ -54,10 +69,15 @@ window.CD_I18N.terms = {
     "HistoryTitle": "Past Games",
     "MenuNextGame": "Next Game",
     "MenuSaveExit": "Save & Exit",
+    "MenuStartGame": "Start Game",
+    "MenuWarmUp": "Warm-Up",
+    "Mode": "Mode",
     "ModeDoubles": "Doubles",
     "ModeSingles": "Singles",
     "PointsToWinMenuItem": "Points to Win",
-    "RefreshLicense": "Refresh License"
+    "RefreshLicense": "Refresh License",
+    "WhoServes": "Who serves?",
+    "YourSide": "Your side?"
   },
   "es": {
     "AboutMenuItem": "Acerca de",
@@ -68,10 +88,15 @@ window.CD_I18N.terms = {
     "HistoryTitle": "Partidos anteriores",
     "MenuNextGame": "Siguiente juego",
     "MenuSaveExit": "Guardar y salir",
+    "MenuStartGame": "Empezar partido",
+    "MenuWarmUp": "Calentamiento",
+    "Mode": "Modo",
     "ModeDoubles": "Dobles",
     "ModeSingles": "Individual",
     "PointsToWinMenuItem": "Puntos para ganar",
-    "RefreshLicense": "Actualizar licencia"
+    "RefreshLicense": "Actualizar licencia",
+    "WhoServes": "¿Quién saca?",
+    "YourSide": "¿Tu lado?"
   },
   "fi": {
     "AboutMenuItem": "Tietoja",
@@ -82,10 +107,15 @@ window.CD_I18N.terms = {
     "HistoryTitle": "Aiemmat pelit",
     "MenuNextGame": "Seuraava peli",
     "MenuSaveExit": "Tallenna ja lopeta",
+    "MenuStartGame": "Aloita peli",
+    "MenuWarmUp": "Lämmittely",
+    "Mode": "Tila",
     "ModeDoubles": "Nelinpeli",
     "ModeSingles": "Yksinpeli",
     "PointsToWinMenuItem": "Voittopisteet",
-    "RefreshLicense": "Päivitä lisenssi"
+    "RefreshLicense": "Päivitä lisenssi",
+    "WhoServes": "Kuka syöttää?",
+    "YourSide": "Puolesi?"
   },
   "fr": {
     "AboutMenuItem": "À propos",
@@ -96,10 +126,14 @@ window.CD_I18N.terms = {
     "HistoryTitle": "Parties passées",
     "MenuNextGame": "Jeu suivant",
     "MenuSaveExit": "Enregistrer et quitter",
+    "MenuStartGame": "Démarrer",
+    "MenuWarmUp": "Échauffement",
     "ModeDoubles": "Double",
     "ModeSingles": "Simple",
     "PointsToWinMenuItem": "Points pour gagner",
-    "RefreshLicense": "Actualiser la licence"
+    "RefreshLicense": "Actualiser la licence",
+    "WhoServes": "Qui sert ?",
+    "YourSide": "Votre côté ?"
   },
   "hu": {
     "AboutMenuItem": "Névjegy",
@@ -110,10 +144,15 @@ window.CD_I18N.terms = {
     "HistoryTitle": "Korábbi meccsek",
     "MenuNextGame": "Következő játék",
     "MenuSaveExit": "Mentés és kilépés",
+    "MenuStartGame": "Játék indítása",
+    "MenuWarmUp": "Bemelegítés",
+    "Mode": "Mód",
     "ModeDoubles": "Páros",
     "ModeSingles": "Egyes",
     "PointsToWinMenuItem": "Nyerő pontszám",
-    "RefreshLicense": "Licenc frissítése"
+    "RefreshLicense": "Licenc frissítése",
+    "WhoServes": "Ki adogat?",
+    "YourSide": "Az oldalad?"
   },
   "id": {
     "AboutMenuItem": "Tentang",
@@ -123,10 +162,14 @@ window.CD_I18N.terms = {
     "HistoryTitle": "Game Sebelumnya",
     "MenuNextGame": "Permainan berikutnya",
     "MenuSaveExit": "Simpan & keluar",
+    "MenuStartGame": "Mulai permainan",
+    "MenuWarmUp": "Pemanasan",
     "ModeDoubles": "Ganda",
     "ModeSingles": "Tunggal",
     "PointsToWinMenuItem": "Poin untuk menang",
-    "RefreshLicense": "Perbarui lisensi"
+    "RefreshLicense": "Perbarui lisensi",
+    "WhoServes": "Siapa yang serve?",
+    "YourSide": "Sisi Anda?"
   },
   "it": {
     "AboutMenuItem": "Info",
@@ -136,10 +179,15 @@ window.CD_I18N.terms = {
     "HistoryTitle": "Partite passate",
     "MenuNextGame": "Prossimo gioco",
     "MenuSaveExit": "Salva ed esci",
+    "MenuStartGame": "Inizia partita",
+    "MenuWarmUp": "Riscaldamento",
+    "Mode": "Modalità",
     "ModeDoubles": "Doppio",
     "ModeSingles": "Singolo",
     "PointsToWinMenuItem": "Punti per vincere",
-    "RefreshLicense": "Aggiorna licenza"
+    "RefreshLicense": "Aggiorna licenza",
+    "WhoServes": "Chi serve?",
+    "YourSide": "Il tuo lato?"
   },
   "ja": {
     "AboutMenuItem": "情報",
@@ -150,10 +198,15 @@ window.CD_I18N.terms = {
     "HistoryTitle": "過去の試合",
     "MenuNextGame": "次のゲーム",
     "MenuSaveExit": "保存して終了",
+    "MenuStartGame": "ゲーム開始",
+    "MenuWarmUp": "ウォームアップ",
+    "Mode": "モード",
     "ModeDoubles": "ダブルス",
     "ModeSingles": "シングルス",
     "PointsToWinMenuItem": "勝利ポイント",
-    "RefreshLicense": "ライセンス更新"
+    "RefreshLicense": "ライセンス更新",
+    "WhoServes": "サーブは誰？",
+    "YourSide": "あなたの側は？"
   },
   "ko": {
     "AboutMenuItem": "정보",
@@ -164,10 +217,15 @@ window.CD_I18N.terms = {
     "HistoryTitle": "지난 경기",
     "MenuNextGame": "다음 게임",
     "MenuSaveExit": "저장 후 종료",
+    "MenuStartGame": "게임 시작",
+    "MenuWarmUp": "워밍업",
+    "Mode": "모드",
     "ModeDoubles": "복식",
     "ModeSingles": "단식",
     "PointsToWinMenuItem": "승리 점수",
-    "RefreshLicense": "라이선스 갱신"
+    "RefreshLicense": "라이선스 갱신",
+    "WhoServes": "누가 서브?",
+    "YourSide": "코트 선택?"
   },
   "nl": {
     "AboutMenuItem": "Over",
@@ -177,10 +235,15 @@ window.CD_I18N.terms = {
     "HistoryTitle": "Eerdere games",
     "MenuNextGame": "Volgend spel",
     "MenuSaveExit": "Opslaan & sluiten",
+    "MenuStartGame": "Start partij",
+    "MenuWarmUp": "Warming-up",
+    "Mode": "Modus",
     "ModeDoubles": "Dubbel",
     "ModeSingles": "Enkel",
     "PointsToWinMenuItem": "Punten om te winnen",
-    "RefreshLicense": "Licentie vernieuwen"
+    "RefreshLicense": "Licentie vernieuwen",
+    "WhoServes": "Wie serveert?",
+    "YourSide": "Jouw kant?"
   },
   "no": {
     "AboutMenuItem": "Om",
@@ -190,10 +253,15 @@ window.CD_I18N.terms = {
     "HistoryTitle": "Tidligere kamper",
     "MenuNextGame": "Neste spill",
     "MenuSaveExit": "Lagre og avslutt",
+    "MenuStartGame": "Start spill",
+    "MenuWarmUp": "Oppvarming",
+    "Mode": "Modus",
     "ModeDoubles": "Double",
     "ModeSingles": "Single",
     "PointsToWinMenuItem": "Poeng for seier",
-    "RefreshLicense": "Oppdater lisens"
+    "RefreshLicense": "Oppdater lisens",
+    "WhoServes": "Hvem server?",
+    "YourSide": "Din side?"
   },
   "pl": {
     "AboutMenuItem": "O aplikacji",
@@ -203,10 +271,15 @@ window.CD_I18N.terms = {
     "HistoryTitle": "Poprzednie gry",
     "MenuNextGame": "Następna gra",
     "MenuSaveExit": "Zapisz i wyjdź",
+    "MenuStartGame": "Rozpocznij grę",
+    "MenuWarmUp": "Rozgrzewka",
+    "Mode": "Tryb",
     "ModeDoubles": "Debel",
     "ModeSingles": "Singiel",
     "PointsToWinMenuItem": "Punkty do wygranej",
-    "RefreshLicense": "Odśwież licencję"
+    "RefreshLicense": "Odśwież licencję",
+    "WhoServes": "Kto serwuje?",
+    "YourSide": "Twoja strona?"
   },
   "pt-BR": {
     "AboutMenuItem": "Sobre",
@@ -217,10 +290,15 @@ window.CD_I18N.terms = {
     "HistoryTitle": "Jogos anteriores",
     "MenuNextGame": "Próximo jogo",
     "MenuSaveExit": "Salvar e sair",
+    "MenuStartGame": "Iniciar jogo",
+    "MenuWarmUp": "Aquecimento",
+    "Mode": "Modo",
     "ModeDoubles": "Duplas",
     "ModeSingles": "Simples",
     "PointsToWinMenuItem": "Pontos para vencer",
-    "RefreshLicense": "Atualizar licença"
+    "RefreshLicense": "Atualizar licença",
+    "WhoServes": "Quem saca?",
+    "YourSide": "Seu lado?"
   },
   "pt-PT": {
     "AboutMenuItem": "Sobre",
@@ -231,10 +309,15 @@ window.CD_I18N.terms = {
     "HistoryTitle": "Jogos anteriores",
     "MenuNextGame": "Jogo seguinte",
     "MenuSaveExit": "Guardar e sair",
+    "MenuStartGame": "Iniciar jogo",
+    "MenuWarmUp": "Aquecimento",
+    "Mode": "Modo",
     "ModeDoubles": "Duplas",
     "ModeSingles": "Simples",
     "PointsToWinMenuItem": "Pontos para ganhar",
-    "RefreshLicense": "Atualizar licença"
+    "RefreshLicense": "Atualizar licença",
+    "WhoServes": "Quem serve?",
+    "YourSide": "Seu lado?"
   },
   "sv": {
     "AboutMenuItem": "Om",
@@ -244,10 +327,15 @@ window.CD_I18N.terms = {
     "HistoryTitle": "Tidigare matcher",
     "MenuNextGame": "Nästa spel",
     "MenuSaveExit": "Spara och avsluta",
+    "MenuStartGame": "Starta spel",
+    "MenuWarmUp": "Uppvärmning",
+    "Mode": "Läge",
     "ModeDoubles": "Dubbel",
     "ModeSingles": "Singel",
     "PointsToWinMenuItem": "Poäng för vinst",
-    "RefreshLicense": "Uppdatera licens"
+    "RefreshLicense": "Uppdatera licens",
+    "WhoServes": "Vem servar?",
+    "YourSide": "Din sida?"
   },
   "th": {
     "AboutMenuItem": "เกี่ยวกับ",
@@ -258,10 +346,15 @@ window.CD_I18N.terms = {
     "HistoryTitle": "เกมที่ผ่านมา",
     "MenuNextGame": "เกมถัดไป",
     "MenuSaveExit": "บันทึกและออก",
+    "MenuStartGame": "เริ่มเกม",
+    "MenuWarmUp": "วอร์มอัป",
+    "Mode": "โหมด",
     "ModeDoubles": "คู่",
     "ModeSingles": "เดี่ยว",
     "PointsToWinMenuItem": "แต้มที่ต้องชนะ",
-    "RefreshLicense": "รีเฟรชใบอนุญาต"
+    "RefreshLicense": "รีเฟรชใบอนุญาต",
+    "WhoServes": "ใครเสิร์ฟ?",
+    "YourSide": "ฝั่งของคุณ?"
   },
   "zh-CN": {
     "AboutMenuItem": "关于",
@@ -272,10 +365,15 @@ window.CD_I18N.terms = {
     "HistoryTitle": "历史对局",
     "MenuNextGame": "下一局",
     "MenuSaveExit": "保存并退出",
+    "MenuStartGame": "开始比赛",
+    "MenuWarmUp": "热身",
+    "Mode": "模式",
     "ModeDoubles": "双打",
     "ModeSingles": "单打",
     "PointsToWinMenuItem": "获胜分数",
-    "RefreshLicense": "刷新许可证"
+    "RefreshLicense": "刷新许可证",
+    "WhoServes": "谁发球？",
+    "YourSide": "你的场区？"
   },
   "zh-TW": {
     "AboutMenuItem": "關於",
@@ -286,10 +384,15 @@ window.CD_I18N.terms = {
     "HistoryTitle": "歷史對局",
     "MenuNextGame": "下一局",
     "MenuSaveExit": "儲存並退出",
+    "MenuStartGame": "開始比賽",
+    "MenuWarmUp": "熱身",
+    "Mode": "模式",
     "ModeDoubles": "雙打",
     "ModeSingles": "單打",
     "PointsToWinMenuItem": "獲勝分數",
-    "RefreshLicense": "重新整理授權"
+    "RefreshLicense": "重新整理授權",
+    "WhoServes": "誰發球？",
+    "YourSide": "你的場區？"
   }
 };
 // END APP TERMS
