@@ -2719,3 +2719,21 @@ a.catalog-tab {
     margin-top: 4px;
   }
 }
+
+/* Guides in scripts the site's font does not cover: no tightened letters, and
+   Thai needs room for its marks above and below the line. */
+.guide:lang(ja) :is(h1, h2),
+.guide:lang(ko) :is(h1, h2),
+.guide:lang(zh) :is(h1, h2),
+.guide:lang(th) :is(h1, h2) {
+  letter-spacing: 0;
+  line-height: 1.25;
+}
+
+.guide:lang(th) :is(h1, h2) {
+  line-height: 1.45;
+}
+
+.guide:lang(ko) {
+  word-break: keep-all;
+}

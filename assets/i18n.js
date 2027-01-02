@@ -255,7 +255,8 @@ function applyModeNames(code) {
 // The English page names them with <link rel="alternate" hreflang="de">:
 // choosing that language in the picker opens the written page instead of
 // translating this one. A link to such a page carries the other address as
-// data-href-de="...", used while the site is shown in that language.
+// data-href-de="...", used while the site is shown in that language. A page
+// written in every language has data-written="/{lang}/..." instead.
 function writtenPage(code) {
   if (code === "en") return "";
   const link = document.querySelector('link[rel="alternate"][hreflang="' + code + '"]');
@@ -264,9 +265,10 @@ function writtenPage(code) {
 }
 
 function applyWrittenLinks(code) {
-  document.querySelectorAll("a[data-href-de]").forEach((el) => {
+  document.querySelectorAll("a[data-href-de], a[data-written]").forEach((el) => {
     if (!el.dataset.hrefEn) el.dataset.hrefEn = el.getAttribute("href");
-    el.setAttribute("href", el.getAttribute("data-href-" + code) || el.dataset.hrefEn);
+    const every = code !== "en" && el.dataset.written ? el.dataset.written.replace("{lang}", code.toLowerCase()) : "";
+    el.setAttribute("href", el.getAttribute("data-href-" + code) || every || el.dataset.hrefEn);
   });
 }
 
